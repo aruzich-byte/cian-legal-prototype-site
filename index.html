@@ -59,7 +59,7 @@ h2{font-size:28px;line-height:36px;font-weight:700;letter-spacing:-.5px}
 .pr.lg{cursor:pointer}.pr.lg b{font-weight:400;display:inline-flex;gap:4px;align-items:center}
 .pr.lg:hover b{color:var(--blue)}
 .dot{width:8px;height:8px;border-radius:99px;display:inline-block}
-.d-ok{background:var(--ok)}.d-info{background:var(--info)}.d-warn{background:var(--warn)}.d-err{background:var(--err)}.d-none{background:var(--ask)}
+.d-ok{background:var(--ok)}.d-info{background:var(--info)}.d-warn{background:#707786}.d-err{background:var(--err)}.d-none{background:var(--ask)}
 .cta{margin-top:24px;display:flex;flex-direction:column;gap:8px}
 .bp{height:44px;border-radius:4px;background:var(--blue);color:#fff;font-weight:700;font-size:16px}
 .bs{height:44px;border-radius:4px;background:var(--sec);color:var(--blue);font-weight:700;font-size:16px;padding:0 20px}
@@ -73,13 +73,13 @@ h2{font-size:28px;line-height:36px;font-weight:700;letter-spacing:-.5px}
 .pop p+p{margin-top:8px}
 .ibtn:hover .pop,.ibtn:focus-within .pop,.ibtn[aria-expanded=true] .pop{display:block}
 .label{display:inline-flex;align-items:center;height:28px;border-radius:4px;padding:0 10px;font-size:14px;font-weight:700;line-height:20px;color:#fff}
-.l-ok{background:var(--ok)}.l-info{background:var(--info)}.l-warn{background:#e07800}.l-err{background:var(--err)}.l-none{background:#707a95}
+.l-ok{background:var(--ok)}.l-info{background:var(--info)}.l-warn{background:#707786}.l-err{background:var(--err)}.l-none{background:#707a95}
 .lg-src{margin-top:8px;font-size:14px;line-height:20px;color:var(--t2)}
 .lg-v{margin-top:24px;font-size:16px;line-height:24px}
 .lg-grid{margin-top:24px;display:grid;grid-template-columns:1fr 1fr;column-gap:40px}
 .it{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
 .it .st{flex:none;padding-top:4px;display:flex}
-.st.ok{color:var(--ok)}.st.info{color:var(--info)}.st.warn{color:var(--warn)}.st.err{color:var(--err)}.st.ask{color:var(--ask)}.calm .st.ok{color:#6f7888}.calm .st.warn{color:var(--info)}
+.st.ok{color:var(--ok)}.st.info{color:var(--info)}.st.warn{color:var(--warn)}.st.err{color:var(--err)}.st.ask{color:var(--ask)}.calm .st.ok,.nd .st.ok{color:#6f7888}.calm .st.warn{color:var(--info)}
 .it .h{font-size:14px;line-height:20px;color:var(--t2);margin-top:2px}
 .it .h button{color:var(--blue)}
 .lg-f{margin-top:24px;display:flex;align-items:center;gap:24px}
@@ -283,7 +283,7 @@ const ord={err:0,warn:1,info:2,ask:3,ok:4};
 
 const QMAP=[[/^Долги/,'ext','Проверить на сайте ФССП'],[/доверенност/,'q','Собственник будет на сделке сам?'],[/^Среди собственников есть дети/,'q','Опека уже дала разрешение на продажу?'],[/^Прописанные/,'q','Есть ли прописанные?'],[/^Собственники и обременения/,'q','Сколько собственников и есть ли обременения?'],[/^Перепланировка/,'q','Была ли перепланировка?'],
  [/в дар/,'q','Кто подарил квартиру?'],[/маткапитал/i,'q','Выделены ли доли детям?'],[/наличные/,'q','Почему только наличные?'],[/^Совместная/,'q','Второй собственник согласен на продажу?'],[/^В залоге/,'q','Какой банк и сколько осталось по ипотеке?'],[/^Альтернатив/,'q','На каком этапе ваша покупка?'],[/^Доля/,'q','Другие собственники отказались покупать долю?'],[/наследств/,'q','Кто ещё вступал в наследство?'],[/приватизац/,'q','Кто отказался от приватизации?']];
-const PILL={simple:'Простая сделка',mortgage:'Типовая сделка',check:'Есть вопросы',share:'Есть вопросы',privat:'Есть вопросы',nodata:'Нет данных Росреестра'};
+const PILL={simple:'Простая сделка',mortgage:'Типовая сделка',check:'Есть нюансы',share:'Есть нюансы',nodata:'Нет данных Росреестра'};
 const S={scn:'simple',pos:'about',side:true};
 
 // ---------- Чат с черновиком ----------
@@ -318,21 +318,23 @@ function render(){
  const asks=[...(d.ask||[]),...ASK_ALWAYS];
  const qs=[...d.rows,...asks].filter(r=>r[1]!=='ok').sort((x,y)=>ord[x[1]]-ord[y[1]]).map(r=>QMAP.find(m=>m[0].test(r[2]))).filter(m=>m&&m[1]==='q').map(m=>m[2]).slice(0,3);
  const draft=qs.length?'Здравствуйте! '+qs.join(' '):'';DRAFT=draft;
- const top=d.src?key4(d.rows):[...(d.ask||[]),...d.rows].slice(0,4);
- const src=d.src?typo(`По данным Росреестра на ${d.src}`):'';
+ const nd=!d.src;document.body.classList.toggle('nd',nd);
+ const top=nd?ad:key4(d.rows);
+ const src=typo(nd?'По данным объявления':`По данным Росреестра на ${d.src}`);
  const info=`<button class="ibtn" aria-label="Как мы проверяем" aria-expanded="false">i<span class="pop" role="tooltip"><p>${esc('Циан проверил квартиру по выписке из Росреестра и данным объявления. Так видно, сколько собственников, давно ли они владеют квартирой и есть ли обременения.')}</p><p>${esc('Прописанных и долги продавца по выписке не проверить. Их стоит уточнить у продавца.')}</p></span></button>`;
  const box=$('#legal');
- box.innerHTML=`<div class="lg-h"><h2 id="lg-title">Юридическая чистота${d.src?info:""}</h2><span class="label l-${v[0]}">${PILL[key]}</span></div>
+ box.innerHTML=`<div class="lg-h"><h2 id="lg-title">Юридическая чистота${d.src?info:""}</h2>${nd?'':`<span class="label l-${v[0]}">${PILL[key]}</span>`}</div>
   ${src?`<p class="lg-src">${src}</p>`:''}
-  <p class="lg-v">${esc(v[2])}</p>
+  ${nd?'':`<p class="lg-v">${esc(v[2])}</p>`}
   <div class="lg-grid">${top.map(r=>item(r)).join('')}</div>
-  <div class="lg-f"><button class="lnk" id="lgall" aria-haspopup="dialog">Смотреть всё</button></div>`;
+  <div class="lg-f"><button class="lnk" id="lgall" aria-haspopup="dialog">${nd?'Вопросы для продавца':'Смотреть всё'}</button></div>`;
  const grp=(t,n,rows)=>rows.length?`<p class="grp">${t}<small>${n}</small></p>${rows.map(r=>item(r)).join('')}`:'';
- $('#dlgb').innerHTML=`<h2 id="dlg-t">Юридическая чистота</h2>
+ $('#dlgb').innerHTML=(nd?`<h2 id="dlg-t">Вопросы для продавца</h2><div style="margin-top:16px"></div>${asks.map(r=>item(r)).join('')}
+  `:`<h2 id="dlg-t">Юридическая чистота</h2>
   <div style="display:flex;gap:12px;align-items:center;margin-top:16px"><span class="label l-${v[0]}">${PILL[key]}</span>${src?`<span class="lg-src" style="margin:0">${src}</span>`:''}</div>
   <p class="lg-v" style="margin-top:16px">${esc(v[2])}</p>
   ${grp('По данным Росреестра','',eg)}${grp('Продавец указал в объявлении','',ad)}${grp('Уточните у продавца','',asks)}
-  <div class="dfoot"><p>${esc('Отправим продавцу черновик с главными вопросами, его можно поправить')}</p>${draft?`<button class="bs lq"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M16 7.02005C16 10.8971 12.4183 14.0401 8 14.0401C7.19913 14.0401 6.42575 13.9368 5.6962 13.7446L3.28668e-05 16L1.39465 10.9816C0.514736 9.85409 0 8.48982 0 7.02005C0 3.14298 3.58172 0 8 0C12.4183 0 16 3.14298 16 7.02005ZM4.29289 6.31091C4.68342 5.91927 5.31658 5.91927 5.70711 6.31091C6.09763 6.70256 6.09763 7.33753 5.70711 7.72918C5.31658 8.12082 4.68342 8.12082 4.29289 7.72918C3.90237 7.33753 3.90237 6.70256 4.29289 6.31091ZM10.2929 7.72918C10.6834 8.12082 11.3166 8.12082 11.7071 7.72918C12.0976 7.33753 12.0976 6.70256 11.7071 6.31091C11.3166 5.91927 10.6834 5.91927 10.2929 6.31091C9.90237 6.70256 9.90237 7.33753 10.2929 7.72918ZM8.70711 7.72918C9.09763 7.33753 9.09763 6.70256 8.70711 6.31091C8.31658 5.91927 7.68342 5.91927 7.29289 6.31091C6.90237 6.70256 6.90237 7.33753 7.29289 7.72918C7.68342 8.12082 8.31658 8.12082 8.70711 7.72918Z"/></svg>Уточнить у продавца</button>`:''}</div>`;
+  `)+`<div class="dfoot"><p>${esc('Отправим продавцу черновик с главными вопросами, его можно поправить')}</p>${draft?`<button class="bs lq"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M16 7.02005C16 10.8971 12.4183 14.0401 8 14.0401C7.19913 14.0401 6.42575 13.9368 5.6962 13.7446L3.28668e-05 16L1.39465 10.9816C0.514736 9.85409 0 8.48982 0 7.02005C0 3.14298 3.58172 0 8 0C12.4183 0 16 3.14298 16 7.02005ZM4.29289 6.31091C4.68342 5.91927 5.31658 5.91927 5.70711 6.31091C6.09763 6.70256 6.09763 7.33753 5.70711 7.72918C5.31658 8.12082 4.68342 8.12082 4.29289 7.72918C3.90237 7.33753 3.90237 6.70256 4.29289 6.31091ZM10.2929 7.72918C10.6834 8.12082 11.3166 8.12082 11.7071 7.72918C12.0976 7.33753 12.0976 6.70256 11.7071 6.31091C11.3166 5.91927 10.6834 5.91927 10.2929 6.31091C9.90237 6.70256 9.90237 7.33753 10.2929 7.72918ZM8.70711 7.72918C9.09763 7.33753 9.09763 6.70256 8.70711 6.31091C8.31658 5.91927 7.68342 5.91927 7.29289 6.31091C6.90237 6.70256 6.90237 7.33753 7.29289 7.72918C7.68342 8.12082 8.31658 8.12082 8.70711 7.72918Z"/></svg>Уточнить у продавца</button>`:''}</div>`;
  $$('.lq').forEach(b=>b.onclick=()=>{if(ov.classList.contains('on'))closeDlg();openChat(draft)});
  $('#lgall').onclick=openDlg;
  $$('.ibtn').forEach(b=>b.onclick=e=>{e.stopPropagation();b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true')});
