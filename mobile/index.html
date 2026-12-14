@@ -251,6 +251,12 @@ h2{font-size:22px;line-height:27px;font-weight:600;letter-spacing:.07px;margin:0
 .lsheet .lqc{width:fit-content}
 #legal-slot.lgc .lqc{display:none}
 #legal-slot.nodata [data-info]{display:none}
+/* Вариант 4: мягкая палитра — оранжевый риск становится серым */
+.soft .p-warn{background:#e4e7ec;color:#14171d}
+.soft .pts .d-warn:before{background:#a3abb9}
+.soft .st.warn{color:#a3abb9}
+.soft .v-warn{background:#f3f5f8}
+.soft .ck-warn{background:#f3f5f8;color:#6f7888}
 </style>
 </head>
 <body>
@@ -526,7 +532,7 @@ h2{font-size:22px;line-height:27px;font-weight:600;letter-spacing:.07px;margin:0
  <section>
   <h3>Блок «Юридическая чистота»</h3>
   <p class="pl">Вариант блока</p>
-  <select id="lgVar" class="hide"><option value="v1">Вариант 1</option><option value="v2">Вариант 2</option><option value="v3">Вариант 3</option></select>
+  <select id="lgVar" class="hide"><option value="v1">Вариант 1</option><option value="v2">Вариант 2</option><option value="v3">Вариант 3</option><option value="v4">Вариант 4</option></select>
   <p class="pl">Сценарий данных</p>
   <select id="scn" class="hide"></select>
   <p class="pl">Где стоит блок</p>
@@ -685,7 +691,7 @@ const row=r=>{const[,s,t,h,l]=r;return `<div class="lrow"><span class="st ${s}">
 function renderLegal(){
  const d0=LEGAL[$('#scn').value],box=$('#legal-slot');
  const d={...d0,rows:[...d0.rows]};
- box.classList.toggle('nodata',!d0.src);
+ box.classList.toggle('nodata',!d0.src);$('#phone').classList.toggle('soft',$('#lgVar').value==='v4');
  // Синхронизируем факты из макета (хайлайты, «Проверено в Росреестре», «Юр. особенности») со сценарием
  const m=d.mk;$('#hl-own').classList.toggle('hide',!m);$('#hl-enc').classList.toggle('hide',!m);
  if(m){$('#hl-own p').textContent=m[0];$('#hl-enc p').textContent=m[1];$('#mk-own').textContent=m[2];$('#mk-enc').textContent=m[3];$('#mk-mat').textContent=m[4]}
@@ -731,9 +737,10 @@ function renderLegal(){
   $('#lgopen').onclick=()=>{$('#lsheet').scrollTop=0;$('#lsheet').classList.add('on')};bindQ(box);
   return;
  }
- if($('#lgVar').value==='v2'){
+ if($('#lgVar').value==='v2'||$('#lgVar').value==='v4'){
   // Вариант 2 в подаче Автотеки: «Рекомендация» → плашка-вердикт → пояснение → главные пункты → «Подробнее»
-  const PILL={simple:'Простая сделка',mortgage:'Обычная сделка',check:'Есть вопросы',share:'Есть вопросы',privat:'Есть вопросы',nodata:'Нет данных Росреестра'};
+  const soft=$('#lgVar').value==='v4',W=soft?'Есть нюансы':'Есть вопросы';
+  const PILL={simple:'Простая сделка',mortgage:'Обычная сделка',check:W,share:W,privat:W,nodata:'Нет данных Росреестра'};
   const key=$('#scn').value,bad=all.filter(r=>r[1]!=='ok');
   const pts=key4([...(d.ask||[]),...d.rows]);
   const lead=d.src?`По данным Росреестра на ${d.src}`:'Росреестр ещё не прислал выписку по этой квартире';
@@ -741,7 +748,7 @@ function renderLegal(){
    <p class="lead">${esc(lead)}</p>
    ${1?`<ul class="pts">${pts.map(r=>`<li class="d-${r[1]}">${esc(r[2])}</li>`).join('')}</ul>`:''}
    <button class="lnk" id="lgopen" aria-haspopup="dialog" style="margin-top:8px">Смотреть всё</button></div>`;
-  $('#lsbody').innerHTML=src+(d.src?vbox:'')+groups+tail;bindQ($('#lsbody'));
+  $('#lsbody').innerHTML=src+(d.src?(soft?vbox.replace('>Есть вопросы<','>'+W+'<'):vbox):'')+groups+tail;bindQ($('#lsbody'));
   $('#lgopen').onclick=()=>{$('#lsheet').scrollTop=0;$('#lsheet').classList.add('on')};bindQ(box);
   return;
  }
