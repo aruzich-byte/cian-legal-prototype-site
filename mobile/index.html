@@ -157,7 +157,7 @@ h2{font-size:22px;line-height:27px;font-weight:600;letter-spacing:.07px;margin:0
 .lg .src svg,.lsheet .src svg{color:#2d960c}.lg .src.none svg,.lsheet .src.none svg{color:#a3abb9}
 /* Service Banner из макета 150:21037 */
 .verdict{border-radius:12px;padding:16px;margin-bottom:8px;display:flex;flex-direction:column;gap:8px;color:#0d162e}
-.lg .src{margin-bottom:16px}.lg.nodata .lgh{margin-bottom:12px}.lg.nodata .ck .ico{background:var(--surf);color:#6f7888}.lg.nodata .st{color:#6f7888}.lg .lgpill{margin:0 0 16px}.lg .verdict{margin-bottom:16px}.lg #lgopen{margin-top:12px}
+.lg .src{margin-bottom:12px}.lg.nodata .lgh{margin-bottom:12px}.lg.nodata .ck .ico{background:var(--surf);color:#6f7888}.lg.nodata .st{color:#6f7888}.lg .lgpill{margin:0 0 12px}.lg .verdict{margin-bottom:12px}.lg>.cks{gap:6px}.lg #lgopen{margin-top:8px}
 .verdict b{font-weight:600;font-size:16px;line-height:20px;letter-spacing:-.32px}
 .verdict p{font-size:14px;line-height:17px;letter-spacing:-.24px}
 .v-ok{background:#ebf9e6}.v-info{background:#e4f1ff}.v-warn{background:#fff0d9}.v-err{background:#ffe9eb}.v-none{background:#f3f5f8}
@@ -725,14 +725,14 @@ function renderLegal(){
  const moreLbl=nd?'Какие вопросы задать продавцу':'Смотреть всё';
  const compactHints=S.facts==='icons';
  if(S.full==='sheet'){
-  box.innerHTML=`${head}${list(top,compactHints)}<button class="lnk" id="lgopen" aria-haspopup="dialog" style="margin-top:12px">${moreLbl}</button>`;
+  box.innerHTML=`${head}${list(top,compactHints)}<button class="lnk" id="lgopen" aria-haspopup="dialog" style="margin-top:8px">${moreLbl}</button>`;
   $('#lsbody').innerHTML=nd?list(asks,true)+tail:srcP+vbox+groups+tail;bindQ($('#lsbody'));
   $('#lgopen').onclick=()=>{$('#lsheet').scrollTop=0;$('#lsheet').classList.add('on')};
  }else{
   // Раскрытие на странице: показанные пункты остаются на месте, остальное дописывается ниже группами
   const rEg=eg.filter(r=>!top.includes(r)),rAd=ad.filter(r=>!top.includes(r)),rAsk=asks.filter(r=>!top.includes(r));
   const more=nd?grp('Уточните у продавца',asks):grp(top.some(r=>r[0]==='egrn')?'Ещё по данным Росреестра':'По данным Росреестра',rEg)+grp(top.some(r=>r[0]==='ad')?'Ещё в объявлении':'Продавец указал в объявлении',rAd)+grp('Уточните у продавца',rAsk);
-  box.innerHTML=`${head}${list(top,lgOpen||compactHints)}${lgOpen?more:''}${qs.length&&lgOpen?tail:''}<button class="lnk" aria-expanded="${lgOpen}" id="lgmore" style="margin-top:${lgOpen?16:12}px">${lgOpen?'Свернуть':moreLbl}</button>`;
+  box.innerHTML=`${head}${list(top,lgOpen||compactHints)}${lgOpen?more:''}${qs.length&&lgOpen?tail:''}<button class="lnk" aria-expanded="${lgOpen}" id="lgmore" style="margin-top:${lgOpen?16:8}px">${lgOpen?'Свернуть':moreLbl}</button>`;
   $('#lgmore').onclick=()=>{lgOpen=!lgOpen;renderLegal()};
  }
  $('#lsheet .lhd h2').textContent=nd?'Вопросы продавцу':title;
