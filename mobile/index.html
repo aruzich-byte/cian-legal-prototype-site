@@ -220,7 +220,7 @@ h2{font-size:22px;line-height:27px;font-weight:600;letter-spacing:.07px;margin:0
 .panel{position:fixed;left:0;top:0;bottom:0;width:420px;overflow-y:auto;padding:24px 16px;background:light-dark(#f6f7f9,#1a1d23);display:flex;flex-direction:column;gap:16px;font-size:14px;line-height:1.45;z-index:20;box-shadow:1px 0 0 light-dark(#e1e5ee,#2a2e36)}
 .pclose{display:none}
 @media (min-width:761px){.stage{padding-left:436px;padding-right:16px}}
-.panel h1{font-size:22px;line-height:1.2;margin:0}
+.panel h1{font-size:22px;line-height:28px;margin:0}.phead{display:flex;flex-direction:column;gap:8px;margin-bottom:8px}.pjira{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;font-size:14px;line-height:20px;color:#0054fd;text-decoration:none}.pjira:hover span:nth-of-type(1){text-decoration:underline}.pjira .pjk{color:light-dark(#707786,#a3abb9)}
 .panel section{background:light-dark(#fff,#1f2229);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:6px}
 .panel h3{margin:0;font-size:15px}
 .panel label{display:flex;gap:10px;align-items:flex-start;min-height:32px;line-height:22px}
@@ -536,10 +536,10 @@ h2{font-size:22px;line-height:27px;font-weight:600;letter-spacing:.07px;margin:0
 <!-- ============ ПАНЕЛЬ ПРОТОТИПА ============ -->
 <aside class="panel" id="panel">
  <button class="pclose" id="pclose" aria-label="Закрыть настройки">✕</button>
- <h1>Карточка объявления, продажа</h1>
+ <header class="phead"><h1>Юридическая безопасность сделки в городской продаже</h1>
+  <a class="pjira" href="https://jira.cian.tech/browse/DSGT-4924" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="4" fill="#0052cc"/><path d="M8 3.5 12.5 8 8 12.5 3.5 8Z" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg><span>Задача в Jira</span><span class="pjk">DSGT-4924</span></a></header>
  <section>
-  <h3>Блок «Юридическая чистота»</h3>
-  <button class="sbtn" id="goslot" style="min-height:40px;padding:8px;margin:22px 0 34px">Прокрутить к блоку</button>
+  <button class="sbtn" id="goslot" style="min-height:40px;padding:8px;margin:0 0 34px">Прокрутить к блоку</button>
   <p class="pl pl0">Состояние</p>
   <select id="scn" class="hide"></select>
   <div class="pgap"></div>
