@@ -714,8 +714,8 @@ function renderLegal(){
   const key=$('#scn').value,soft=$('#lgVar').value==='v5',W=soft?'Есть нюансы':'Есть вопросы';
   const PILL={simple:'Простая сделка',mortgage:'Обычная сделка',check:W,share:W,privat:W,nodata:'Нет данных Росреестра'};
   const top=key4([...(d.ask||[]),...d.rows]);
-  const it=r=>{const[,st,t]=r;return `<div class="ck"><span class="ico ck-${st}">${st==="ask"?ICO.help:st==='warn'||st==='err'?ICO.warn:themeIco(t)}</span><p>${esc(t)}</p></div>`};
-  const it2=r=>{const[,st,t,h]=r;return `<div class="ck${h||act(r)?' top':''}"><span class="ico ck-${st}">${st==="ask"?ICO.help:st==='warn'||st==='err'?ICO.warn:themeIco(t)}</span><div><p>${esc(t)}</p>${h?`<p class="s14 t2">${esc(h)}</p>`:''}${act(r)}</div></div>`};
+  const it=r=>{const[,st,t]=r;return `<div class="ck"><span class="ico ck-${st}">${st==="ask"||(soft&&st==="warn")?ICO.help:st==='warn'||st==='err'?ICO.warn:themeIco(t)}</span><p>${esc(t)}</p></div>`};
+  const it2=r=>{const[,st,t,h]=r;return `<div class="ck${h||act(r)?' top':''}"><span class="ico ck-${st}">${st==="ask"||(soft&&st==="warn")?ICO.help:st==='warn'||st==='err'?ICO.warn:themeIco(t)}</span><div><p>${esc(t)}</p>${h?`<p class="s14 t2">${esc(h)}</p>`:''}${act(r)}</div></div>`};
   const g3=(eg.length?`<p class="lgrp">По данным Росреестра</p><div class="cks">${eg.map(it2).join('')}</div>`:'')+`<p class="lgrp">Продавец указал в объявлении</p><div class="cks">${ad.map(it2).join('')}</div><p class="lgrp">Уточните у продавца</p><div class="cks">${asks.map(it2).join('')}</div>`;
   if(!d.src){
    box.innerHTML=`<h2 class="hh" style="margin:0 0 6px">Данных Росреестра пока нет<button class="info i12" data-info aria-label="О проверке"><svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M6 4C6.55229 4 7 3.55228 7 3C7 2.44772 6.55229 2 6 2C5.44772 2 5 2.44772 5 3C5 3.55228 5.44772 4 6 4Z"/><path d="M5 5L5 10H7L7 5H5Z"/></svg></button></h2>
