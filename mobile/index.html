@@ -10,7 +10,7 @@
 --t1:#14171d;--t2:#6f7888;--link:#014adf;--blue:#0054fd;--surf:#f3f5f8;--sec:#e4f1ff;--line:#d3d8e1}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--page);color:var(--pink);font:16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;touch-action:manipulation;background:var(--page);color:var(--pink);font:16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",system-ui,sans-serif;overflow-x:clip}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 p{margin:0}
@@ -151,6 +151,7 @@ h2{font-size:22px;line-height:27px;font-weight:600;letter-spacing:.07px;margin:0
 .slot code{font:12px/1.4 ui-monospace,Menlo,monospace;background:#fff;border-radius:4px;padding:1px 4px}
 /* ---------- Блок «Юридическая проверка» ---------- */
 .lg h2{margin:0 0 4px}
+.lgpill{margin:4px 0 12px}.pts li .h{font-weight:400;font-size:14px;line-height:18px;color:var(--t2);margin-top:2px}.pts li .lact{font-weight:400}.lg .lead3{margin:-4px 0 12px;color:var(--t2);font-size:14px;line-height:18px}.lg .pts{margin-top:0}.lg>.cks{margin-top:0}
 .lg .src,.lsheet .src{display:flex;gap:6px;align-items:center;color:var(--t2);font-size:14px;line-height:17px;margin-bottom:12px}
 .lg .src svg,.lsheet .src svg{color:#2d960c}.lg .src.none svg,.lsheet .src.none svg{color:#a3abb9}
 /* Service Banner из макета 150:21037 */
@@ -214,7 +215,9 @@ h2{font-size:22px;line-height:27px;font-weight:600;letter-spacing:.07px;margin:0
 .sheet.on{opacity:1;pointer-events:auto}
 .sheet>div{background:#fff;width:100%;border-radius:16px 16px 0 0;padding:20px 20px 34px;display:flex;flex-direction:column;gap:12px}
 /* ---------- Панель прототипа ---------- */
-.panel{width:320px;flex:none;display:flex;flex-direction:column;gap:16px;font-size:14px;line-height:1.45}
+.panel{position:fixed;left:0;top:0;bottom:0;width:320px;overflow-y:auto;padding:24px 16px;background:light-dark(#f6f7f9,#1a1d23);display:flex;flex-direction:column;gap:16px;font-size:14px;line-height:1.45;z-index:20;box-shadow:1px 0 0 light-dark(#e1e5ee,#2a2e36)}
+.pclose{display:none}
+@media (min-width:761px) and (max-width:1120px){.stage{justify-content:flex-start;padding-left:352px}}
 .panel h1{font-size:28px;line-height:1.1;margin:0}
 .panel section{background:light-dark(#fff,#1f2229);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}
 .panel h3{margin:0;font-size:15px}
@@ -229,8 +232,10 @@ h2{font-size:22px;line-height:27px;font-weight:600;letter-spacing:.07px;margin:0
 .muted{opacity:.7;font-size:13px}
 @media (max-width:760px){
  .stage{display:block;padding:0}
- .phone{width:100%;max-width:430px;height:100dvh;border-radius:0;box-shadow:none;margin:0 auto}
- .panel{width:auto;padding:24px 16px}
+ .phone{width:100%;max-width:none;height:100dvh;border-radius:0;box-shadow:none;margin:0}
+ .panel{width:min(340px,88vw);transform:translateX(-100%);transition:transform .25s ease;z-index:60;box-shadow:none}
+ .panel.on{transform:none;box-shadow:0 0 40px #0005}
+ .pclose{display:block;align-self:flex-end;width:36px;height:36px;border-radius:99px;background:light-dark(#e4e7ec,#2a2e36);font-size:18px;line-height:36px;text-align:center;margin-bottom:-8px}
  .slide{width:calc(100vw - 40px);max-width:390px;height:auto;aspect-ratio:1}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
@@ -527,24 +532,21 @@ h2{font-size:22px;line-height:27px;font-weight:600;letter-spacing:.07px;margin:0
 </div>
 
 <!-- ============ ПАНЕЛЬ ПРОТОТИПА ============ -->
-<aside class="panel">
+<aside class="panel" id="panel">
+ <button class="pclose" id="pclose" aria-label="Закрыть настройки">✕</button>
  <h1>Карточка объявления, продажа</h1>
  <section>
   <h3>Блок «Юридическая чистота»</h3>
-  <p class="pl">Вариант блока</p>
-  <select id="lgVar" class="hide"><option value="v1">Вариант 1</option><option value="v2">Вариант 2</option><option value="v3">Вариант 3</option><option value="v4">Вариант 4</option><option value="v5">Вариант 5</option></select>
-  <p class="pl">Сценарий данных</p>
+  <p class="pl">Заголовок</p>
+  <select id="lgTitle" class="hide"><option>Юридическая чистота</option><option selected>Юридическая чистота квартиры</option><option>Циан проверил квартиру</option></select>
+  <p class="pl">Полный список</p>
+  <select id="lgFull" class="hide"><option value="page">Раскрывается на странице</option><option value="sheet" selected>Открывается отдельным экраном</option></select>
+  <p class="pl">Тип сделки</p>
+  <select id="lgType" class="hide"><option value="pill" selected>Значком</option><option value="banner">Плашкой с объяснением</option></select>
+  <p class="pl">Состояние</p>
   <select id="scn" class="hide"></select>
-  <p class="pl">Где стоит блок</p>
-  <select id="slotPos" class="hide">
-   <option value="legal-zone" selected>Вместо юр. блоков макета</option>
-   <option value="after-highlights">После «Важно знать»</option>
-   <option value="after-meta">После просмотров</option>
-   <option value="after-house">После «О доме»</option>
-   <option value="before-valuation">Перед оценкой</option>
-  </select>
-  <label><input type="checkbox" id="slotOn" checked> Показать блок</label>
-  <label><input type="checkbox" id="mkOn"> Показать рядом юр. блоки из макета</label>
+  <p class="pl">Фактоиды</p>
+  <select id="lgFacts" class="hide"><option value="dots">Точки</option><option value="icons">Иконки</option><option value="tiles" selected>Иконки на плашках</option></select>
   <button class="sbtn" id="goslot" style="min-height:40px;padding:8px">Прокрутить к блоку</button>
  </section>
 </aside>
@@ -588,10 +590,8 @@ $('#sub').onclick=()=>toast('Вы подписаны на новости дом�
 $('#addnote').onclick=e=>{e.stopPropagation();const f=$('#notefield');f.classList.toggle('hide');if(!f.classList.contains('hide')){f.focus();e.target.textContent='Готово'}else{e.target.textContent=f.value?'Изменить':'Добавить';if(f.value)toast('Заметка сохранена')}};
 // Слот
 const slot=$('#legal-slot');
-const place=()=>{const a=$(`[data-anchor="${$('#slotPos').value}"]`);a.after(slot);const on=$('#slotOn').checked;slot.classList.toggle('hide',!on);$$('.mk-legal').forEach(x=>x.classList.toggle('hide',on&&!$('#mkOn').checked))};
-$('#slotPos').onchange=place;$('#slotOn').onchange=place;$('#mkOn').onchange=place;place();
-$('#goslot').onclick=()=>{if(slot.classList.contains('hide')){$('#slotOn').checked=true;place()}screen.scrollTo({top:slot.offsetTop-100,behavior:'smooth'});if(innerWidth<=760)phone.scrollIntoView()};
-
+$('[data-anchor="legal-zone"]').after(slot);$$('.mk-legal').forEach(x=>x.classList.add('hide'));
+$('#goslot').onclick=()=>{screen.scrollTo({top:slot.offsetTop-100,behavior:'smooth'});$('.panel').classList.remove('on')};
 
 // ---------- Чат: подсказки над полем ввода, одна из них — вопросы по документам ----------
 let DRAFT='';
@@ -637,7 +637,7 @@ const LEGAL={
    ['ad','info','Альтернативная сделка','Продавец одновременно покупает другое жильё. Сроки зависят от всей цепочки, заложите запас по времени.'],
    ['ad','ok','Продавец согласен на ипотеку'],
    ['ad','ok','Без маткапитала'],['ad','ok','Все собственники взрослые']]},
- check:{name:'Есть что уточнить',src:'14 нояб.',mk:['2 собственника','Без обременений','2','Нет','Использовался'],
+ check:{name:'Есть нюансы',src:'14 нояб.',mk:['2 собственника','Без обременений','2','Нет','Использовался'],
   v:['warn','Есть вопросы','До задатка обсудите с продавцом 4 пункта: дарение, маткапитал, расчёт наличными и низкую цену'],
   rows:[['egrn','warn','Получена в дар 2 года назад','Если дарил не близкий родственник, дарение могут оспорить'],
    ['egrn','info','Совместная собственность','Обычно это супруги. Для продажи нужно согласие обоих.'],
@@ -656,15 +656,6 @@ const LEGAL={
    ['egrn','ok','Жилое помещение','Квартира, а не апартаменты: можно прописаться'],
    ['ad','warn','Продавец просит только наличные','Банки редко дают ипотеку на долю'],
    ['ad','ok','Прямая продажа'],
-   ['ad','ok','Без маткапитала'],['ad','ok','Все собственники взрослые']]},
- privat:{name:'Приватизация',src:'14 нояб.',mk:['1 собственник','Без обременений','1','Нет','Не использовался'],
-  v:['warn','Есть вопросы','Квартиру получили по приватизации: уточните, кто от неё отказался. Остальное в порядке.'],
-  rows:[['egrn','warn','Получена по приватизации в 1997 году','Те, кто отказался от приватизации, могут жить в квартире и после продажи'],
-   ['egrn','ok','Один собственник','Вся квартира, а не доля'],
-   ['egrn','ok','Без обременений и арестов'],
-   ['egrn','ok','Жилое помещение','Квартира, а не апартаменты: можно прописаться'],
-   ['ad','ok','Прямая продажа'],
-   ['ad','ok','Продавец согласен на ипотеку'],
    ['ad','ok','Без маткапитала'],['ad','ok','Все собственники взрослые']]},
  nodata:{name:'Нет данных Росреестра',src:null,mk:null,
   v:['none','Нет данных Росреестра','Росреестр ещё не прислал выписку по этой квартире. Главное уточните у продавца'],
@@ -689,94 +680,71 @@ const QMAP=[[/^Долги/,'ext','Проверить на сайте ФССП'],
 const act=r=>{if(r[1]==='ok')return '';const m=QMAP.find(x=>x[0].test(r[2]));return m&&m[1]==='ext'?`<button class="lnk lact" data-toast="Откроется сайт ФССП">${m[2]}</button>`:''};
 const row=r=>{const[,s,t,h,l]=r;return `<div class="lrow"><span class="st ${s}">${ICO[ST[s]]}</span><div><p>${esc(t)}</p>${h?`<p class="h">${esc(h)}${l?` <button data-toast="Статья: ${esc(l)}">${esc(l)}</button>`:''}</p>`:''}${act(r)}</div></div>`};
 function renderLegal(){
+ const S={title:$('#lgTitle').value,full:$('#lgFull').value,type:$('#lgType').value,facts:$('#lgFacts').value};
  const d0=LEGAL[$('#scn').value],box=$('#legal-slot');
  const d={...d0,rows:[...d0.rows]};
- box.classList.toggle('nodata',!d0.src);$('#phone').classList.toggle('soft',['v4','v5'].includes($('#lgVar').value));
+ // Палитра всегда мягкая (Катя 14.12): риски серым, значок «Есть нюансы»
+ const soft=true;
+ box.classList.toggle('nodata',!d0.src);$('#phone').classList.toggle('soft',soft);
  // Синхронизируем факты из макета (хайлайты, «Проверено в Росреестре», «Юр. особенности») со сценарием
  const m=d.mk;$('#hl-own').classList.toggle('hide',!m);$('#hl-enc').classList.toggle('hide',!m);
  if(m){$('#hl-own p').textContent=m[0];$('#hl-enc p').textContent=m[1];$('#mk-own').textContent=m[2];$('#mk-enc').textContent=m[3];$('#mk-mat').textContent=m[4]}
  else{$('#mk-own').textContent='—';$('#mk-enc').textContent='—'}
  const eg=d.rows.filter(r=>r[0]==='egrn'),ad=d.rows.filter(r=>r[0]==='ad'),asks=[...(d.ask||[]),...ASK_ALWAYS];
- const all=[...d.rows].sort((a,b)=>ord[a[1]]-ord[b[1]]);
- const issues=d.rows.filter(r=>r[1]!=='ok').length;
- const n=d.rows.length,sum=issues?`Проверили ${n} пунктов, ${issues} стоит обсудить`:`Проверили ${n} пунктов, замечаний нет`;
- const v=d.v;
- const src=`<p class="src ${d.src?'':'none'}">${d.src?typo(`По данным Росреестра на ${d.src}`):'Данных Росреестра пока нет'}</p>`;
- const vbox=`<div class="verdict v-${v[0]}"><b>${esc(v[1])}</b><p>${esc(v[2])}</p></div>`;
- const groups=(eg.length?`<p class="lgrp">По данным Росреестра</p>${eg.map(row).join('')}`:'')+`<p class="lgrp">Продавец указал в объявлении</p>${ad.map(row).join('')}<p class="lgrp">Уточните у продавца</p>${asks.map(row).join('')}`;
+ const v=d.v,label=v[0]==='warn'?'Есть нюансы':v[1];
+ // Иконка статуса: в серой палитре риски (warn) получают вопросик
+ const sIco=s=>ICO[s==='warn'&&soft?'help':ST[s]];
+ const tIco=(s,t)=>s==='ask'||(s==='warn'&&soft)?ICO.help:s==='warn'||s==='err'?ICO.warn:themeIco(t);
+ const hint=(r,on)=>on&&r[3]?`<p class="h">${esc(r[3])}${r[4]?` <button data-toast="Статья: ${esc(r[4])}">${esc(r[4])}</button>`:''}</p>`:'';
+ // Фактоиды в трёх видах: точки, иконки статуса, иконки на плашках
+ const list=(rows,h)=>{if(!rows.length)return '';
+  if(S.facts==='dots')return `<ul class="pts">${rows.map(r=>`<li class="d-${r[1]}">${esc(r[2])}${hint(r,h)}${h?act(r):''}</li>`).join('')}</ul>`;
+  if(S.facts==='icons')return rows.map(r=>`<div class="lrow"><span class="st ${r[1]}">${sIco(r[1])}</span><div><p>${esc(r[2])}</p>${hint(r,h)}${h?act(r):''}</div></div>`).join('');
+  return `<div class="cks">${rows.map(r=>`<div class="ck${h&&(r[3]||act(r))?' top':''}"><span class="ico ck-${r[1]}">${tIco(r[1],r[2])}</span><div><p>${esc(r[2])}</p>${hint(r,h)}${h?act(r):''}</div></div>`).join('')}</div>`};
+ const grp=(t,rows)=>rows.length?`<p class="lgrp">${t}</p>${list(rows,true)}`:'';
+ const groups=grp('По данным Росреестра',eg)+grp('Продавец указал в объявлении',ad)+grp('Уточните у продавца',asks);
  const tail=`<button class="lqsend"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M16 7.02005C16 10.8971 12.4183 14.0401 8 14.0401C7.19913 14.0401 6.42575 13.9368 5.6962 13.7446L3.28668e-05 16L1.39465 10.9816C0.514736 9.85409 0 8.48982 0 7.02005C0 3.14298 3.58172 0 8 0C12.4183 0 16 3.14298 16 7.02005ZM4.29289 6.31091C4.68342 5.91927 5.31658 5.91927 5.70711 6.31091C6.09763 6.70256 6.09763 7.33753 5.70711 7.72918C5.31658 8.12082 4.68342 8.12082 4.29289 7.72918C3.90237 7.33753 3.90237 6.70256 4.29289 6.31091ZM10.2929 7.72918C10.6834 8.12082 11.3166 8.12082 11.7071 7.72918C12.0976 7.33753 12.0976 6.70256 11.7071 6.31091C11.3166 5.91927 10.6834 5.91927 10.2929 6.31091C9.90237 6.70256 9.90237 7.33753 10.2929 7.72918ZM8.70711 7.72918C9.09763 7.33753 9.09763 6.70256 8.70711 6.31091C8.31658 5.91927 7.68342 5.91927 7.29289 6.31091C6.90237 6.70256 6.90237 7.33753 7.29289 7.72918C7.68342 8.12082 8.31658 8.12082 8.70711 7.72918Z" fill-rule="evenodd" clip-rule="evenodd"/></svg>Уточнить у продавца</button>`;
  // Черновик первого сообщения: до 3 главных вопросов по сценарию, сначала риски, потом «уточните»
  const qs=[...d.rows,...asks].filter(r=>r[1]!=='ok').sort((x,y)=>ord[x[1]]-ord[y[1]]).map(r=>QMAP.find(m=>m[0].test(r[2]))).filter(m=>m&&m[1]==='q').map(m=>m[2]);qs.splice(3);
  DRAFT=qs.length?'Здравствуйте! '+qs.join(' '):'';
  const bindQ=root=>root.querySelectorAll('.lqsend').forEach(btn=>btn.onclick=e=>{e.stopPropagation();openChat(DRAFT)});
- if($('#lgVar').value==='v3'||$('#lgVar').value==='v5'){
-  // Вариант 3: тон и объём как у Домклика (Циан всё проверил), вёрстка из компонентов страницы
-  const key=$('#scn').value,soft=$('#lgVar').value==='v5',W=soft?'Есть нюансы':'Есть вопросы';
-  const PILL={simple:'Простая сделка',mortgage:'Обычная сделка',check:W,share:W,privat:W,nodata:'Нет данных Росреестра'};
-  const top=key4([...(d.ask||[]),...d.rows]);
-  const it=r=>{const[,st,t]=r;return `<div class="ck"><span class="ico ck-${st}">${st==="ask"||(soft&&st==="warn")?ICO.help:st==='warn'||st==='err'?ICO.warn:themeIco(t)}</span><p>${esc(t)}</p></div>`};
-  const it2=r=>{const[,st,t,h]=r;return `<div class="ck${h||act(r)?' top':''}"><span class="ico ck-${st}">${st==="ask"||(soft&&st==="warn")?ICO.help:st==='warn'||st==='err'?ICO.warn:themeIco(t)}</span><div><p>${esc(t)}</p>${h?`<p class="s14 t2">${esc(h)}</p>`:''}${act(r)}</div></div>`};
-  const g3=(eg.length?`<p class="lgrp">По данным Росреестра</p><div class="cks">${eg.map(it2).join('')}</div>`:'')+`<p class="lgrp">Продавец указал в объявлении</p><div class="cks">${ad.map(it2).join('')}</div><p class="lgrp">Уточните у продавца</p><div class="cks">${asks.map(it2).join('')}</div>`;
-  if(!d.src){
-   box.innerHTML=`<h2 class="hh" style="margin:0 0 6px">Данных Росреестра пока нет<button class="info i12" data-info aria-label="О проверке"><svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M6 4C6.55229 4 7 3.55228 7 3C7 2.44772 6.55229 2 6 2C5.44772 2 5 2.44772 5 3C5 3.55228 5.44772 4 6 4Z"/><path d="M5 5L5 10H7L7 5H5Z"/></svg></button></h2>
-   <p class="lead3">${esc(v[2])}</p>
-   <div class="cks">${(d.ask||[]).map(it).join('')}</div>
-   <p class="lgrp" style="margin-top:20px">Продавец указал в объявлении</p>
-   <div class="cks">${d.rows.slice(0,3).map(it).join('')}</div>
-   <button class="lnk" id="lgopen" aria-haspopup="dialog" style="margin-top:8px">Смотреть всё</button>`;
-   $('#lsbody').innerHTML=src+g3+tail;bindQ($('#lsbody'));
-   $('#lgopen').onclick=()=>{$('#lsheet').scrollTop=0;$('#lsheet').classList.add('on')};bindQ(box);
-   return;
-  }
-  box.innerHTML=`<h2 class="hh" style="margin:0 0 6px">Циан проверил квартиру<button class="info i12" data-info aria-label="О проверке"><svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M6 4C6.55229 4 7 3.55228 7 3C7 2.44772 6.55229 2 6 2C5.44772 2 5 2.44772 5 3C5 3.55228 5.44772 4 6 4Z"/><path d="M5 5L5 10H7L7 5H5Z"/></svg></button></h2>
-   <p class="lead3">${d.src?typo(`По данным Росреестра на ${d.src}`):'Данных Росреестра пока нет, проверили только объявление'}</p>
-   <span class="pill p-${v[0]}" style="margin:12px 0 4px">${PILL[key]}</span>
-   <div class="cks">${top.map(it).join('')}</div>
-   <button class="lnk" id="lgopen" aria-haspopup="dialog" style="margin-top:8px">Смотреть всё</button>`;
-  $('#lsbody').innerHTML=src+(soft?vbox.replace('>Есть вопросы<','>'+W+'<'):vbox)+g3+tail;bindQ($('#lsbody'));
-  $('#lgopen').onclick=()=>{$('#lsheet').scrollTop=0;$('#lsheet').classList.add('on')};bindQ(box);
-  return;
+ // Шапка блока
+ const title=!d.src&&S.title==='Циан проверил квартиру'?'Юридическая чистота':S.title;
+ const srcTxt=d.src?typo(`По данным Росреестра на ${d.src}`):'';
+ const srcP=srcTxt?`<p class="src">${srcTxt}</p>`:'';
+ const vbox=`<div class="verdict v-${v[0]}"><b>${esc(label)}</b><p>${esc(v[2])}</p></div>`;
+ const pill=`<span class="pill p-${v[0]}">${esc(label)}</span>`;
+ const head=`<h2 class="lgh">${esc(title)}<button class="info i12" data-info aria-label="О проверке"><svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M6 4C6.55229 4 7 3.55228 7 3C7 2.44772 6.55229 2 6 2C5.44772 2 5 2.44772 5 3C5 3.55228 5.44772 4 6 4Z"/><path d="M5 5L5 10H7L7 5H5Z"/></svg></button></h2>`+
+  (S.type==='pill'?`${srcP}<div class="lgpill">${pill}</div>${d.src?'':`<p class="lead3">${esc(v[2])}</p>`}`:`${srcP}${vbox}`);
+ // Компактный список: 4 проверяемых критерия (риск из объявления вместо «Прямая продажа»), без данных — «Собственники и обременения» первым
+ const top=key4([...(d.ask||[]),...d.rows]);
+ const compactHints=S.facts==='icons';
+ if(S.full==='sheet'){
+  box.innerHTML=`${head}${list(top,compactHints)}<button class="lnk" id="lgopen" aria-haspopup="dialog" style="margin-top:8px">Смотреть всё</button>`;
+  $('#lsbody').innerHTML=srcP+vbox+groups+tail;bindQ($('#lsbody'));
+  $('#lgopen').onclick=()=>{$('#lsheet').scrollTop=0;$('#lsheet').classList.add('on')};
+ }else{
+  // Раскрытие на странице: показанные пункты остаются на месте, остальное дописывается ниже группами
+  const rEg=eg.filter(r=>!top.includes(r)),rAd=ad.filter(r=>!top.includes(r)),rAsk=asks.filter(r=>!top.includes(r));
+  const more=grp(top.some(r=>r[0]==='egrn')?'Ещё по данным Росреестра':'По данным Росреестра',rEg)+grp(top.some(r=>r[0]==='ad')?'Ещё в объявлении':'Продавец указал в объявлении',rAd)+grp('Уточните у продавца',rAsk);
+  box.innerHTML=`${head}${list(top,lgOpen||compactHints)}${lgOpen?more:''}${qs.length&&lgOpen?tail:''}<button class="lnk" aria-expanded="${lgOpen}" id="lgmore" style="margin-top:${lgOpen?16:8}px">${lgOpen?'Свернуть':'Смотреть всё'}</button>`;
+  $('#lgmore').onclick=()=>{lgOpen=!lgOpen;renderLegal()};
  }
- if($('#lgVar').value==='v2'||$('#lgVar').value==='v4'){
-  // Вариант 2 в подаче Автотеки: «Рекомендация» → плашка-вердикт → пояснение → главные пункты → «Подробнее»
-  const soft=$('#lgVar').value==='v4',W=soft?'Есть нюансы':'Есть вопросы';
-  const PILL={simple:'Простая сделка',mortgage:'Обычная сделка',check:W,share:W,privat:W,nodata:'Нет данных Росреестра'};
-  const key=$('#scn').value,bad=all.filter(r=>r[1]!=='ok');
-  const pts=key4([...(d.ask||[]),...d.rows]);
-  const lead=d.src?`По данным Росреестра на ${d.src}`:'Росреестр ещё не прислал выписку по этой квартире';
-  box.innerHTML=`<div class="rec"><h2>Юридическая чистота квартиры<button class="info i12" data-info aria-label="О проверке"><svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M6 4C6.55229 4 7 3.55228 7 3C7 2.44772 6.55229 2 6 2C5.44772 2 5 2.44772 5 3C5 3.55228 5.44772 4 6 4Z"/><path d="M5 5L5 10H7L7 5H5Z"/></svg></button></h2><span class="pill p-${v[0]}">${PILL[key]}</span>
-   <p class="lead">${esc(lead)}</p>
-   ${1?`<ul class="pts">${pts.map(r=>`<li class="d-${r[1]}">${esc(r[2])}</li>`).join('')}</ul>`:''}
-   <button class="lnk" id="lgopen" aria-haspopup="dialog" style="margin-top:8px">Смотреть всё</button></div>`;
-  $('#lsbody').innerHTML=src+(d.src?(soft?vbox.replace('>Есть вопросы<','>'+W+'<'):vbox):'')+groups+tail;bindQ($('#lsbody'));
-  $('#lgopen').onclick=()=>{$('#lsheet').scrollTop=0;$('#lsheet').classList.add('on')};bindQ(box);
-  return;
- }
- // Вариант 1: свёрнуто — пункты Росреестра (кроме «Жилое помещение»), по важности. Раскрытие только дописывает ниже, без лишних заголовков
- const egS=[...eg].sort((a,b)=>ord[a[1]]-ord[b[1]]),adS=[...ad].sort((a,b)=>ord[a[1]]-ord[b[1]]);
- const badAd=adS.filter(r=>r[1]==='warn'||r[1]==='err').slice(0,1);
- const top=eg.length?[...egS.filter(r=>!/^Жилое/.test(r[2])),...badAd]:[...(d.ask||[]),...adS.slice(0,2)];
- const restEg=egS.filter(r=>!top.includes(r)),restAd=adS.filter(r=>!top.includes(r));
- const more=restEg.map(row).join('')+(restAd.length?(eg.length?`<p class="lgrp">Продавец указал в объявлении</p>`:'')+restAd.map(row).join(''):'')+`<p class="lgrp">Уточните у продавца</p>${asks.filter(r=>!top.includes(r)).map(row).join('')}`;
- const body=top.map(row).join('')+(lgOpen?more:'');
- const rest=d.rows.length+asks.length-Math.min(4,d.rows.length);
- box.innerHTML=`<h2 class="hh">Юридическая чистота<button class="info i12" data-info aria-label="О проверке"><svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M6 4C6.55229 4 7 3.55228 7 3C7 2.44772 6.55229 2 6 2C5.44772 2 5 2.44772 5 3C5 3.55228 5.44772 4 6 4Z"/><path d="M5 5L5 10H7L7 5H5Z"/></svg></button></h2>${src}${vbox}${body}
-  ${qs.length&&lgOpen?tail:''}<button class="lnk" aria-expanded="${lgOpen}" id="lgmore" style="margin-top:${lgOpen?16:8}px">${lgOpen?'Свернуть':'Смотреть всё'}</button>`;
- $('#lgmore').onclick=()=>{lgOpen=!lgOpen;renderLegal()};
- box.classList.toggle('lgc',$('#lgVar').value==='v1'&&!lgOpen);bindQ(box);
+ $('#lsheet .lhd h2').textContent=title;
+ box.classList.add('lg');bindQ(box);
 }
 document.addEventListener('click',e=>{if(e.target.closest('[data-info]')){e.stopPropagation();$('#isheet').classList.add('on')}},true);
 $('#isheet').querySelectorAll('p').forEach(p=>p.textContent=typo(p.textContent));
 $('#iclose').onclick=()=>$('#isheet').classList.remove('on');
 $('#isheet').onclick=e=>{if(e.target.id==='isheet')e.target.classList.remove('on')};
-$('#lgVar').onchange=()=>{lgOpen=false;renderLegal()};
+['#lgTitle','#lgFull','#lgType','#lgFacts'].forEach(id=>$(id).onchange=()=>{lgOpen=false;$('#lsheet').classList.remove('on');renderLegal()});
 $('#lsclose').onclick=()=>$('#lsheet').classList.remove('on');
 document.addEventListener('click',e=>{const m=e.target.closest('.bar .bigbtn');if(m&&m===MSG()&&$('#lsheet').classList.contains('on')&&$('#lsbody')._send&&$('#lsbody').querySelector('.lqc input:checked')){e.stopPropagation();e.preventDefault();$('#lsbody')._send()}},true);
 new MutationObserver(()=>{const mb=MSG();if(!mb||!mb.dataset.orig)return;if($('#lsheet').classList.contains('on')){$('#lsbody')._upd&&$('#lsbody')._upd()}else mb.innerHTML=mb.dataset.orig}).observe($('#lsheet'),{attributes:true,attributeFilter:['class']});
 document.addEventListener('click',e=>{const b=e.target.closest('.hdr .ib[aria-label="Назад"]');if(b&&$('#lsheet').classList.contains('on')){e.stopPropagation();e.preventDefault();$('#lsheet').classList.remove('on')}},true);
 $('#lsheet').onclick=e=>{if(e.target.id==='lsheet')e.target.classList.remove('on')};
 $('#scn').innerHTML=Object.entries(LEGAL).map(([k,v])=>`<option value="${k}">${v.name}</option>`).join('');
-$('#scn').onchange=()=>{lgOpen=false;renderLegal()};
+$('#scn').value='simple';$('#scn').onchange=()=>{lgOpen=false;renderLegal()};
 renderLegal();
 // Селекторы панели → чипсы (селект остаётся скрытым источником значения)
 $$('.panel select').forEach(sel=>{const box=document.createElement('div');box.className='pchips';
@@ -784,6 +752,10 @@ $$('.panel select').forEach(sel=>{const box=document.createElement('div');box.cl
   b.onclick=()=>{sel.value=o.value;sel.dispatchEvent(new Event('change'));sync()};box.append(b)});
  const sync=()=>box.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===sel.value));
  sel.after(box);sync()});
+// Телефон: панель настроек по тройному тапу по пустой области
+{let taps=[];document.addEventListener('pointerup',e=>{if(innerWidth>760||e.target.closest('button,a,input,select,textarea,label,.gal'))return;
+ const t=Date.now();taps=taps.filter(x=>t-x<600);taps.push(t);if(taps.length>=3){taps=[];$('#panel').classList.toggle('on')}});
+ $('#pclose').onclick=()=>$('#panel').classList.remove('on');}
 // Ипотечный калькулятор (аннуитет, ставка 5,5%)
 {const num=v=>+String(v).replace(/\D/g,'')||0,fmt=n=>n.toLocaleString('ru-RU');
  const P=$('#c-price'),F=$('#c-first'),T=$('#c-term');
