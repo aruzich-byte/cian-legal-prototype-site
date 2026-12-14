@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<title>КО продажи, десктоп · блок «Юридическая чистота»</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:root{--t1:#152242;--t2:#707a95;--line:#c9d1e5;--blue:#0468ff;--sec:#e6f0ff;--surf:#f3f5f8;--ok:#2d960c;--info:#0468ff;--warn:#f08c00;--err:#e0202f;--ask:#a3abb9}
+body{font:16px/24px Lato,"Helvetica Neue",Arial,sans-serif;color:var(--t1);background:#fff;min-width:1440px}
+button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+img{display:block}
+.wrap{width:1440px;margin:0 auto;position:relative}
+.hdr{border-bottom:1px solid #e1e5ee}
+.crumbs{padding:16px 56px 0;display:flex;gap:8px;align-items:center;font-size:14px;line-height:20px;color:var(--t2)}
+.crumbs i{font-style:normal;color:#b6bdcf}
+.upd{padding:16px 56px 0;display:flex;gap:16px;font-size:14px;line-height:20px;color:var(--t2)}
+.page{display:flex;gap:56px;padding:24px 56px 80px;align-items:flex-start}
+.main{width:848px;flex:none}
+.side{width:424px;flex:none;position:sticky;top:16px;display:flex;flex-direction:column;gap:8px}
+.badge{display:inline-flex;gap:4px;align-items:center;height:24px;padding:0 8px;border-radius:99px;background:#d9e8ff;color:#005ede;font-size:14px;line-height:20px}
+h1{font-size:36px;line-height:40px;font-weight:700;margin-top:8px}
+h1 a{color:var(--blue);text-decoration:none}
+.addr{margin-top:24px;font-size:14px;line-height:20px}.addr a{color:var(--blue);text-decoration:none;margin-left:8px}
+.metro{display:flex;gap:24px;margin-top:8px;font-size:14px;line-height:20px}.metro span{display:flex;gap:8px;align-items:center;white-space:nowrap}.metro em{font-style:normal;color:var(--t2)}
+.m{width:16px;height:16px;color:#ef161e;font-weight:900;font-size:13px;line-height:16px}
+.btns{display:flex;gap:8px;margin-top:24px}
+.sb{height:28px;border:1px solid var(--line);border-radius:4px;padding:0 12px;font-size:14px;font-weight:700;line-height:20px;letter-spacing:-.2px;display:inline-flex;gap:6px;align-items:center}
+.gal{margin-top:40px;border-radius:4px;overflow:hidden}
+.fact{margin-top:40px}
+.desc{margin-top:40px}.desc p+p{margin-top:16px}
+.more{color:var(--blue);font-size:14px;font-weight:700;line-height:20px;margin-top:16px;display:inline-block}
+.tiles{margin-top:40px;position:relative}
+.tdoc{position:absolute;left:464px;top:0;width:188px;height:120px;border-radius:8px;text-align:left}
+.tdoc span{position:absolute;left:16px;top:16px;width:120px;min-height:48px;background:#f3f5f8;font-size:16px;line-height:24px;font-weight:700;letter-spacing:-.2px;color:var(--t1)}
+.tdoc:hover span{color:var(--blue)}
+h2{font-size:28px;line-height:36px;font-weight:700;letter-spacing:-.5px}
+.sec{margin-top:64px}
+.cols{display:flex;gap:40px}.cols>div{flex:1}
+.fhead{display:flex;align-items:center;gap:8px;height:36px}.fhead h2{flex:1}
+.fi{display:flex;padding:12px 0;border-bottom:1px solid var(--line)}.fi span:first-child{flex:1;color:var(--t2)}.fi span:last-child{text-align:right}
+.list{margin-top:40px}
+.fill28{height:28px;padding:0 12px;border-radius:4px;background:var(--sec);color:var(--blue);font-size:14px;font-weight:700;line-height:20px}
+/* ---------- Сайдбар ---------- */
+.card{background:#fff;border-radius:8px;box-shadow:0 0 1px #00000026,0 2px 12px #00000014;padding:24px}
+.price{display:flex;align-items:center;gap:8px}.price b{font-size:36px;line-height:40px;font-weight:900}
+.price .dyn{width:30px;height:24px;border-radius:4px;background:#eef1f6;display:grid;place-items:center;color:var(--t2)}
+.price .heart{margin-left:auto;color:#e0202f}
+.lnk{color:var(--blue);font-size:14px;line-height:20px;text-decoration:none}
+.bidl{margin-top:8px;font-size:14px;line-height:20px}
+.bid{display:flex;gap:8px;margin-top:8px}.bid input{flex:1;height:44px;border:1px solid var(--line);border-radius:4px;padding:0 12px;font:inherit;color:var(--t1)}
+.bid button{width:44px;height:44px;border-radius:4px;background:var(--sec);color:var(--blue);display:grid;place-items:center}
+.rows{margin-top:24px;width:376px}
+.par{margin-top:24px;display:flex;flex-direction:column;gap:8px}
+.pr{display:flex;align-items:baseline;gap:4px;font-size:14px;line-height:20px}.pr i{flex:1;border-bottom:1px dotted #c9d1e5;transform:translateY(-4px)}
+.pr.lg{cursor:pointer}.pr.lg b{font-weight:400;display:inline-flex;gap:4px;align-items:center}
+.pr.lg:hover b{color:var(--blue)}
+.dot{width:8px;height:8px;border-radius:99px;display:inline-block}
+.d-ok{background:var(--ok)}.d-info{background:var(--info)}.d-warn{background:var(--warn)}.d-err{background:var(--err)}.d-none{background:var(--ask)}
+.cta{margin-top:24px;display:flex;flex-direction:column;gap:8px}
+.bp{height:44px;border-radius:4px;background:var(--blue);color:#fff;font-weight:700;font-size:16px}
+.bs{height:44px;border-radius:4px;background:var(--sec);color:var(--blue);font-weight:700;font-size:16px;padding:0 20px}
+.bs.lq{display:inline-flex;gap:8px;align-items:center}
+.author{margin:-16px -16px -16px}
+/* ---------- Блок «Юридическая чистота», десктоп ---------- */
+.lg-h{display:flex;align-items:center;gap:16px}
+.lg-h h2{display:flex;align-items:center;gap:8px}
+.ibtn{width:20px;height:20px;border-radius:99px;background:var(--sec);color:var(--blue);font-size:13px;font-weight:900;line-height:20px;position:relative}
+.pop{position:absolute;left:-16px;top:30px;width:360px;background:#fff;border-radius:8px;box-shadow:0 0 1px #00000040,0 8px 24px #00000026;padding:16px;font-size:14px;line-height:20px;font-weight:400;color:var(--t1);text-align:left;letter-spacing:0;z-index:5;display:none}
+.pop p+p{margin-top:8px}
+.ibtn:hover .pop,.ibtn:focus-within .pop,.ibtn[aria-expanded=true] .pop{display:block}
+.label{display:inline-flex;align-items:center;height:28px;border-radius:4px;padding:0 10px;font-size:14px;font-weight:700;line-height:20px;color:#fff}
+.l-ok{background:var(--ok)}.l-info{background:var(--info)}.l-warn{background:#e07800}.l-err{background:var(--err)}.l-none{background:#707a95}
+.lg-src{margin-top:8px;font-size:14px;line-height:20px;color:var(--t2)}
+.lg-v{margin-top:24px;font-size:16px;line-height:24px}
+.lg-grid{margin-top:24px;display:grid;grid-template-columns:1fr 1fr;column-gap:40px}
+.it{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.it .st{flex:none;padding-top:4px;display:flex}
+.st.ok{color:var(--ok)}.st.info{color:var(--info)}.st.warn{color:var(--warn)}.st.err{color:var(--err)}.st.ask{color:var(--ask)}
+.it .h{font-size:14px;line-height:20px;color:var(--t2);margin-top:2px}
+.it .h button{color:var(--blue)}
+.lg-f{margin-top:24px;display:flex;align-items:center;gap:24px}
+.lg-f .lnk{font-size:16px;font-weight:700;line-height:24px}
+.lg-f .bs{height:40px;font-size:14px}
+/* Модальное окно со всеми пунктами */
+.ov{position:fixed;inset:0;background:#0d162ecc;display:none;align-items:flex-start;justify-content:center;z-index:20;overflow-y:auto;padding:56px 0}
+.ov.on{display:flex}
+.dlg{width:720px;background:#fff;border-radius:8px;position:relative;padding:40px 40px 0}
+.dlg .x{position:absolute;right:16px;top:16px;width:32px;height:32px;border-radius:99px;display:grid;place-items:center;color:var(--t2)}
+.dlg .x:hover{background:var(--surf)}
+.dlg h2{padding-right:32px}
+.grp{margin-top:32px;font-size:20px;line-height:28px;font-weight:700}
+.grp small{font-size:14px;line-height:20px;font-weight:400;color:var(--t2);margin-left:8px}
+.dlg .it:last-child{border-bottom:0}
+.dfoot{position:sticky;bottom:0;background:#fff;margin:24px -40px 0;padding:16px 40px 24px;border-top:1px solid #e1e5ee;display:flex;gap:16px;align-items:center;border-radius:0 0 8px 8px}
+.dfoot p{font-size:14px;line-height:20px;color:var(--t2);flex:1}
+.ext{display:inline-block;margin-top:4px;color:var(--blue);font-size:14px;line-height:20px;font-weight:700}
+/* Чат с черновиком */
+.chat{position:fixed;right:24px;bottom:0;width:376px;background:#fff;border-radius:8px 8px 0 0;box-shadow:0 0 1px #00000040,0 8px 32px #00000033;z-index:15;display:none;flex-direction:column}
+.chat.on{display:flex}
+.ch-h{display:flex;gap:12px;align-items:center;padding:12px 16px;border-bottom:1px solid #e1e5ee}
+.ch-h .av{width:40px;height:40px;border-radius:99px;background:url(img/author.png) -40px -298px/456px 396px}
+.ch-h b{display:block;font-size:14px;line-height:20px}.ch-h span{font-size:12px;line-height:16px;color:var(--t2)}
+.ch-h .x{margin-left:auto;width:28px;height:28px;color:var(--t2)}
+.ch-ad{display:flex;gap:8px;padding:12px 16px;font-size:14px;line-height:20px;background:var(--surf)}
+.ch-ad img{width:48px;height:36px;object-fit:cover;border-radius:4px}
+.ch-b{padding:16px;min-height:160px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px}
+.bub{align-self:flex-end;max-width:85%;background:var(--sec);border-radius:12px 12px 2px 12px;padding:8px 12px;font-size:14px;line-height:20px;white-space:pre-line}
+.ch-in{display:flex;gap:8px;padding:12px 16px 16px;border-top:1px solid #e1e5ee;align-items:flex-end}
+.ch-in textarea{flex:1;border:1px solid var(--line);border-radius:4px;padding:10px 12px;font:inherit;font-size:14px;line-height:20px;color:var(--t1);resize:none;min-height:44px;max-height:200px}
+.ch-in button{height:44px;padding:0 16px;border-radius:4px;background:var(--blue);color:#fff;font-weight:700;font-size:14px}
+.sug{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 12px}.sug button{height:32px;padding:0 12px;border-radius:16px 16px 16px 2px;background:var(--sec);color:var(--blue);font-weight:700;font-size:14px}
+.hint-d{font-size:12px;line-height:16px;color:var(--t2);padding:0 16px 12px;margin-top:-4px}
+/* Тост */
+.toast{position:fixed;left:50%;bottom:32px;transform:translate(-50%,20px);background:#152242;color:#fff;border-radius:8px;padding:12px 20px;font-size:14px;line-height:20px;opacity:0;transition:.2s;pointer-events:none;z-index:30}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+/* Панель прототипа */
+.pnl{position:fixed;left:16px;bottom:16px;width:300px;background:#fff;border-radius:12px;box-shadow:0 0 0 1px #ef44a855,0 8px 24px #0003;z-index:12;font-size:13px;line-height:18px}
+.pnl summary{list-style:none;cursor:pointer;padding:10px 14px;font-weight:700;display:flex;justify-content:space-between;color:#b0137a}
+.pnl summary::-webkit-details-marker{display:none}
+.pnl[open] summary span:last-child{transform:rotate(180deg)}
+.pnl .in{padding:0 14px 14px;display:flex;flex-direction:column;gap:10px}
+.pnl p{color:var(--t2);font-size:12px;line-height:16px;margin-bottom:4px}
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.chips button{border:1px solid var(--line);border-radius:6px;padding:3px 8px;font-size:12px;line-height:16px}
+.chips button[aria-pressed=true]{background:#ef44a81a;border-color:#ef44a8;color:#b0137a}
+.pnl label{display:flex;gap:6px;align-items:center;font-size:12px}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hdr"><img src="img/hdr.png" width="1440" height="68" alt="Циан: Аренда, Продажа, Новостройки, Коммерческая, Оценка, Ипотека"></header>
+<nav class="crumbs" aria-label="Навигация"><span>Недвижимость в Москве</span><i>›</i><span>Продажа</span><i>›</i><span>Продажа 2-комнатных квартир в Москве</span><i>›</i><span>САО</span><i>›</i><span>Левобережный</span><i>›</i><span>метро Беломорская</span></nav>
+<div class="upd"><span>Обновлено: сегодня, 12:30</span><span>217 просмотров</span></div>
+
+<div class="page">
+<main class="main">
+ <span class="badge"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1 2 3v5c0 3.3 2.6 6.2 6 7 3.4-.8 6-3.7 6-7V3L8 1Zm-1 10L4.3 8.3l1.4-1.4L7 8.2l3.3-3.3 1.4 1.4L7 11Z"/></svg>Сделка на Циане</span>
+ <h1>1-комн. квартира, 50,3 м²<br>в <a href="#">ЖК «Преображение»</a></h1>
+ <p class="addr">Москва, СВАО, р-н Покровское-Стрешнево, Волоколамское шоссе, 81.<a href="#">На карте</a></p>
+ <div class="metro"><span><b class="m">М</b>Сокольники <em>4 мин. пешком</em></span><span><b class="m">М</b>Бульвар Рокоссовского <em>15 мин. пешком</em></span><span><b class="m">М</b>Преображенская пл. <em>12 мин. на машине</em></span></div>
+ <div class="btns"><button class="sb" data-toast="Добавлено в избранное">♡ В избранное</button><button class="sb" data-toast="Добавлено к сравнению">Сравнить</button><button class="sb" data-toast="Ссылка скопирована">Поделиться</button><button class="sb" data-toast="Откроется печать">Печать</button><button class="sb" data-toast="Жалоба отправлена">Пожаловаться</button></div>
+ <div class="gal"><img src="img/gal.jpg" width="848" height="572" alt="Фото квартиры"></div>
+ <div class="fact"><img src="img/fact.png" width="848" height="104" alt="Срок сдачи корпуса 2 кв. 2025, общая площадь 50,3 м², жилая 47,8 м², кухня 17 м², этаж 8 из 22, ремонт косметический"></div>
+ <div class="desc" data-anchor="desc">
+  <p>Продаются 2-комнатные апартаменты в сданном доме 15, общей площадью 66,6 м², на 21 этаже. The Book — один из самых узнаваемых архитектурных объектов в стиле модернизм в Москве. Апартаменты The Book Apartments вводятся в эксплуатацию полностью готовыми для жизни.</p>
+  <p>Встроенный гардероб в прихожей. В апартаментах-студиях также установлен второй гардероб в жилой зоне. Интерьерное решение входной группы и общественных пространств The Book повторяет архитектурный стиль здания и формирует светлое и гибкое к модификациям пространство.</p>
+  <button class="more" data-toast="Описание раскроется полностью">Узнать больше ⌄</button>
+ </div>
+ <div class="tiles" data-anchor="tiles"><img src="img/tiles.png" width="848" height="120" alt="Объект в Сделке, Надёжный эксперт, Жильё настоящее"><button class="tdoc" id="tdoc"><span></span></button></div>
+
+ <section class="sec cols" data-anchor="about">
+  <div><div class="fhead"><h2>О квартире</h2></div><div class="list">
+   <div class="fi"><span>Тип жилья</span><span>Вторичка</span></div><div class="fi"><span>Площадь комнат</span><span>47,8 м²</span></div><div class="fi"><span>Высота потолков</span><span>3,3 м</span></div><div class="fi"><span>Санузел</span><span>1 совмещённый</span></div><div class="fi"><span>Балкон/лоджия</span><span>1 лоджия</span></div><div class="fi"><span>Вид из окон</span><span>На улицу</span></div></div></div>
+  <div><div class="fhead"><h2>О доме</h2><button class="fill28" data-toast="Вы подписаны на новости дома">Подписаться на дом</button></div><div class="list">
+   <div class="fi"><span>Корпус</span><span>1</span></div><div class="fi"><span>Год постройки</span><span>1999</span></div><div class="fi"><span>Мусоропровод</span><span>Есть</span></div><div class="fi"><span>Количество лифтов</span><span>2 грузовых, 2 пассажирских</span></div><div class="fi"><span>Тип недвижимости</span><span>Вторичка</span></div><div class="fi"><span>Тип дома</span><span>Кирпично-монолитный</span></div><div class="fi"><span>Парковка</span><span>Подземная, гостевая</span></div><div class="fi"><span>Двор</span><span>Закрытый</span></div></div></div>
+ </section>
+
+ <section class="sec" id="legal" aria-labelledby="lg-title"></section>
+
+ <section class="sec" data-anchor="infra"><h2>Инфраструктура</h2><img src="img/map.jpg" width="848" height="501" alt="Карта" style="margin-top:40px;border-radius:4px"></section>
+ <section class="sec"><img src="img/heat.png" width="848" height="58" alt="В этом доме зимой будет тепло. Дома такой же серии обычно хорошо сохраняют тепло."></section>
+</main>
+
+<aside class="side">
+ <div class="card">
+  <div class="price"><b>13 000 000 ₽</b><span class="dyn" aria-hidden="true">▮▮</span><button class="heart" data-toast="Добавлено в избранное" aria-label="В избранное">♡</button></div>
+  <a class="lnk" href="#" data-toast="Будем присылать изменения цены">Следить за изменением цены</a>
+  <p class="bidl">Предложите свою цену</p>
+  <form class="bid" id="bid"><input placeholder="Например, 10 550 000" inputmode="numeric"><button aria-label="Отправить">➤</button></form>
+  <img class="rows" src="img/rows.png" width="376" height="140" alt="Ипотека. Эксперт от Циана: помощь с поиском и сделкой">
+  <div class="par">
+   <div class="pr"><span>Цена за метр</span><i></i><span>258 449 ₽/м²</span></div>
+   <div class="pr"><span>Условия сделки</span><i></i><span>свободная продажа</span></div>
+   <div class="pr"><span>Ипотека</span><i></i><span>возможна</span></div>
+   <button class="pr lg" id="sideLg"><span>Юридическая чистота</span><i></i><b></b></button>
+  </div>
+  <div class="cta"><button class="bp" data-toast="+7 495 000-00-00">Показать телефон</button><button class="bs" id="write">Написать</button></div>
+ </div>
+ <div class="card" style="padding:0;overflow:hidden"><img class="author" src="img/author.png" width="456" height="396" alt="Агентство Neva Towers, документы проверены. Риелтор Константинопольская, рейтинг 4,2"></div>
+ <img src="img/ipo.png" width="424" height="156" alt="Циан.Ипотека: один запрос в 8 банков, ставки от 5,72%">
+</aside>
+</div>
+</div>
+
+<!-- Все пункты -->
+<div class="ov" id="ov"><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-t">
+ <button class="x" id="dlgx" aria-label="Закрыть"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M14.7 2.7 13.3 1.3 8 6.6 2.7 1.3 1.3 2.7 6.6 8l-5.3 5.3 1.4 1.4L8 9.4l5.3 5.3 1.4-1.4L9.4 8z"/></svg></button>
+ <div id="dlgb"></div>
+</div></div>
+
+<!-- Чат -->
+<div class="chat" id="chat" role="dialog" aria-label="Чат с риелтором">
+ <div class="ch-h"><span class="av"></span><div><b>Констанция Константинопольская</b><span>Neva Towers · обычно отвечает за час</span></div><button class="x" id="chx" aria-label="Закрыть чат">✕</button></div>
+ <div class="ch-ad"><img src="img/gal.jpg" alt=""><div><b>13 000 000 ₽</b><br><span style="color:var(--t2)">1-комн. квартира, 50,3 м²</span></div></div>
+ <div class="ch-b" id="chb"></div>
+ <div class="sug" id="chsug"></div>
+ <p class="hint-d" id="chd">Черновик можно поправить перед отправкой</p>
+ <form class="ch-in" id="chf"><textarea id="cht" rows="1" placeholder="Сообщение"></textarea><button>Отправить</button></form>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<details class="pnl" open><summary><span>Прототип · десктоп</span><span>⌃</span></summary><div class="in">
+ <div><p>Сценарий</p><div class="chips" id="pScn"></div></div>
+ <div><p>Место блока</p><div class="chips" id="pPos"></div></div>
+ <label><input type="checkbox" id="pSide" checked> Строка в карточке цены</label>
+</div></details>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2400)};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-toast]');if(t){e.preventDefault();toast(t.dataset.toast)}});
+$('#bid').onsubmit=e=>{e.preventDefault();const i=e.target.querySelector('input');if(i.value){toast('Предложение отправлено риелтору');i.value=''}};
+
+const ICO={"ok": "<svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M0 8C0 3.6 3.6 0 8 0C12.4 0 16 3.6 16 8C16 12.4 12.4 16 8 16C3.6 16 0 12.4 0 8ZM12.7071 5.70711L11.2929 4.29289L7 8.58579L4.70711 6.29289L3.29289 7.70711L7 11.4142L12.7071 5.70711Z\" fill-rule=\"evenodd\" clip-rule=\"evenodd\"/></svg>", "warn": "<svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M0 8C0 3.6 3.6 0 8 0C12.4 0 16 3.6 16 8C16 12.4 12.4 16 8 16C3.6 16 0 12.4 0 8ZM7 4L7 9H9L9 4H7ZM9 11C9 10.4477 8.55229 10 8 10C7.44772 10 7 10.4477 7 11C7 11.5523 7.44772 12 8 12C8.55229 12 9 11.5523 9 11Z\" fill-rule=\"evenodd\" clip-rule=\"evenodd\"/></svg>", "err": "<svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M0 8C0 3.6 3.6 0 8 0C12.4 0 16 3.6 16 8C16 12.4 12.4 16 8 16C3.6 16 0 12.4 0 8ZM4.29297 5.70718L6.58586 8.00008L4.29297 10.293L5.70718 11.7072L8.00008 9.41429L10.293 11.7072L11.7072 10.293L9.41429 8.00008L11.7072 5.70718L10.293 4.29297L8.00008 6.58586L5.70718 4.29297L4.29297 5.70718Z\" fill-rule=\"evenodd\" clip-rule=\"evenodd\"/></svg>", "help": "<svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M0 8C0 3.6 3.6 0 8 0C12.4 0 16 3.6 16 8C16 12.4 12.4 16 8 16C3.6 16 0 12.4 0 8ZM7.00039 12C7.00039 12.6 7.40039 13 8.00039 13C8.60039 13 9.00039 12.6 9.00039 12C9.00039 11.4 8.60039 11 8.00039 11C7.40039 11 7.00039 11.4 7.00039 12ZM9.00039 9C9.00039 8.8 9.00039 8.7 9.50039 8.4C10.1004 8 11.0004 7.4 11.0004 6C11.0004 4.3 9.70039 3 8.00039 3C6.90039 3 5.90039 3.6 5.40039 4.5L4.90039 5.4L6.60039 6.4L7.10039 5.5C7.30039 5.2 7.60039 5 8.00039 5C8.60039 5 9.00039 5.4 9.00039 6C9.00039 6.3 8.90039 6.4 8.40039 6.7C7.80039 7.1 7.00039 7.7 7.00039 9V10H9.00039V9Z\" fill-rule=\"evenodd\" clip-rule=\"evenodd\"/></svg>", "info": "<svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M0 8C0 3.6 3.6 0 8 0C12.4 0 16 3.6 16 8C16 12.4 12.4 16 8 16C3.6 16 0 12.4 0 8ZM9 5C9 5.55228 8.55229 6 8 6C7.44772 6 7 5.55228 7 5C7 4.44772 7.44772 4 8 4C8.55229 4 9 4.44772 9 5ZM7 12L7 7H9L9 12H7Z\" fill-rule=\"evenodd\" clip-rule=\"evenodd\"/></svg>", "docv": "<svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M10.085 2.51284L8.00004 0.241211L5.91509 2.51284L2.85774 2.11286L2.72075 5.19321L0.121582 6.85203L1.99666 9.29977L1.07184 12.2412L4.08161 12.911L5.26388 15.7588L8.00004 14.3372L10.7362 15.7588L11.9185 12.911L14.9282 12.2412L14.0034 9.29977L15.8785 6.85203L13.1248 5.10035L7.80376 12.9581L4.12431 8.22816L5.80434 6.73275L7.80376 9.58193L12.8489 2.15124L10.085 2.51284Z\"/></svg>", "chevd": "<svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M8.00007 12.5607L15.7072 4.85356L14.293 3.43935L8.00007 9.73224L1.70718 3.43935L0.292969 4.85356L8.00007 12.5607Z\" fill-rule=\"evenodd\" clip-rule=\"evenodd\"/></svg>"};
+const ST={ok:'ok',info:'info',warn:'warn',err:'err',ask:'help'};
+const ASK_ALWAYS=[
+ ['x','ask','Долги и банкротство продавца','Перед задатком проверьте продавца по ФИО на сайтах ФССП и ЕФРСБ, это бесплатно'],
+ ['x','ask','Продаёт сам собственник или по доверенности','Если продаёт представитель, встретьтесь с самим собственником до задатка'],
+ ['x','ask','Прописанные','Попросите у продавца выписку из домовой книги'],
+ ['x','ask','Перепланировка','Сверьте квартиру с техпаспортом: за незаконную перепланировку отвечает новый собственник'],
+];
+const LEGAL={
+ simple:{name:'Простая сделка',src:'14 нояб.',mk:['1 собственник','Без обременений','1','Нет','Не использовался'],
+  v:['ok','Простая сделка','Редкость для вторички: такие квартиры обычно оформляют быстро и без сюрпризов'],
+  rows:[['egrn','ok','Один собственник','Вся квартира, а не доля'],
+   ['egrn','ok','В собственности 9 лет','Основание: договор купли-продажи от 2017 года'],
+   ['egrn','ok','Без обременений и арестов'],
+   ['egrn','ok','Жилое помещение','Квартира, а не апартаменты: можно прописаться'],
+   ['ad','ok','Прямая продажа','Без цепочки сделок: сроки зависят только от вас и продавца'],
+   ['ad','ok','Продавец согласен на ипотеку','Если возьмёте ипотеку, банк тоже проверит квартиру'],
+   ['ad','ok','Без маткапитала'],['ad','ok','Все собственники взрослые']]},
+ mortgage:{name:'Ипотека продавца и альтернатива',src:'14 нояб.',mk:['1 собственник','В ипотеке у банка','1','Ипотека','Не использовался'],
+  v:['info','Обычная сделка','Банк сам закроет ипотеку продавца на сделке — квартира перейдёт к вам без долга'],
+  rows:[['egrn','info','В залоге у банка: ипотека','Залог оформлен в день покупки: это обычная ипотека, а не кредит под залог квартиры','Как проходит такая сделка'],
+   ['egrn','ok','Один собственник','Вся квартира, а не доля'],
+   ['egrn','ok','В собственности 5 лет','Основание: договор купли-продажи от 2021 года'],
+   ['egrn','ok','Без других обременений и арестов'],
+   ['egrn','ok','Жилое помещение','Квартира, а не апартаменты: можно прописаться'],
+   ['ad','info','Альтернативная сделка','Продавец одновременно покупает другое жильё. Сроки зависят от всей цепочки, заложите запас по времени.'],
+   ['ad','ok','Продавец согласен на ипотеку'],
+   ['ad','ok','Без маткапитала'],['ad','ok','Все собственники взрослые']]},
+ check:{name:'Есть что уточнить',src:'14 нояб.',mk:['2 собственника','Без обременений','2','Нет','Использовался'],
+  v:['warn','Есть вопросы','До задатка обсудите с продавцом 4 пункта: дарение, маткапитал, расчёт наличными и низкую цену'],
+  rows:[['egrn','warn','Получена в дар 2 года назад','Если дарил не близкий родственник, дарение могут оспорить'],
+   ['egrn','info','Совместная собственность','Обычно это супруги. Для продажи нужно согласие обоих.'],
+   ['egrn','ok','Без обременений и арестов'],
+   ['egrn','ok','Жилое помещение','Квартира, а не апартаменты: можно прописаться'],
+   ['ad','warn','Продавец просит только наличные','Так бывает, когда квартира не пройдёт проверку банка'],
+   ['ad','warn','Покупали с маткапиталом','Детям должны выделить доли, иначе сделку могут оспорить'],
+   ['ad','ok','Все собственники взрослые'],
+   ['ad','warn','Цена заметно ниже рынка','На 18% ниже оценки Циана. Так бывает при срочной продаже, а бывает при скрытой проблеме.'],
+   ['ad','ok','Прямая продажа']]},
+ share:{name:'Продаётся доля',src:'14 нояб.',mk:['3 собственника','Без обременений','3','Нет','Не использовался'],
+  v:['warn','Есть вопросы','Продаётся доля, а не квартира. Жить в ней смогут и другие владельцы.'],
+  rows:[['egrn','err','Доля 1/3','Общая собственность, всего 3 собственника'],
+   ['egrn','warn','Получена по наследству в 2025 году','В первые 3 года могут появиться другие наследники'],
+   ['egrn','ok','Без обременений и арестов'],
+   ['egrn','ok','Жилое помещение','Квартира, а не апартаменты: можно прописаться'],
+   ['ad','warn','Продавец просит только наличные','Банки редко дают ипотеку на долю'],
+   ['ad','ok','Прямая продажа'],
+   ['ad','ok','Без маткапитала'],['ad','ok','Все собственники взрослые']]},
+ privat:{name:'Приватизация',src:'14 нояб.',mk:['1 собственник','Без обременений','1','Нет','Не использовался'],
+  v:['warn','Есть вопросы','Квартиру получили по приватизации: уточните, кто от неё отказался. Остальное в порядке.'],
+  rows:[['egrn','warn','Получена по приватизации в 1997 году','Те, кто отказался от приватизации, могут жить в квартире и после продажи'],
+   ['egrn','ok','Один собственник','Вся квартира, а не доля'],
+   ['egrn','ok','Без обременений и арестов'],
+   ['egrn','ok','Жилое помещение','Квартира, а не апартаменты: можно прописаться'],
+   ['ad','ok','Прямая продажа'],
+   ['ad','ok','Продавец согласен на ипотеку'],
+   ['ad','ok','Без маткапитала'],['ad','ok','Все собственники взрослые']]},
+ nodata:{name:'Нет данных Росреестра',src:null,mk:null,
+  v:['none','Нет данных Росреестра','Росреестр ещё не прислал выписку по этой квартире. Главное уточните у продавца'],
+  ask:[['x','ask','Собственники и обременения','Всё это видно в свежей выписке из ЕГРН: попросите её у продавца']],
+  rows:[['ad','ok','Прямая продажа'],['ad','ok','Продавец согласен на ипотеку'],['ad','ok','Без маткапитала'],['ad','ok','Все собственники взрослые']]},
+};
+const K4=[/собственник|совместная|^доля/i,/в собственности|получена/i,/обременен|арест|залог/i,/прямая|альтернатив/i];
+
+const key4=rows=>{const bad=rows.filter(x=>x[0]==='ad'&&(x[1]==='warn'||x[1]==='err')).sort((a,b)=>ord[a[1]]-ord[b[1]])[0];const r=K4.map((re,i)=>i===3&&bad?bad:rows.find(x=>re.test(x[2]))).filter((x,i,a)=>x&&a.indexOf(x)===i);return r.length?r:rows.slice(0,3)};
+
+const typo=s=>String(s).replace(/(^|[\s«(])(в|во|с|со|на|и|а|но|не|ни|по|от|до|из|к|ко|о|об|у|за|для|без|при|это|вы|их|её|его|нет|ещё) /gi,'$1$2\u00a0').replace(/(^|[\s«(])(в|во|с|со|на|и|а|но|не|ни|по|от|до|из|к|ко|о|об|у|за|для|без|при|это|вы|их|её|его|нет|ещё) /gi,'$1$2\u00a0').replace(/(\d) (?=\S)/g,'$1\u00a0').replace(/ —/g,'\u00a0—').replace(/(\d)–(\d)/g,'$1\u2060–\u2060$2');
+
+const esc=s=>typo(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const ord={err:0,warn:1,info:2,ask:3,ok:4};
+
+const QMAP=[[/^Долги/,'ext','Проверить на сайте ФССП'],[/доверенност/,'q','Собственник будет на сделке сам?'],[/^Среди собственников есть дети/,'q','Опека уже дала разрешение на продажу?'],[/^Прописанные/,'q','Есть ли прописанные?'],[/^Собственники и обременения/,'q','Сколько собственников и есть ли обременения?'],[/^Перепланировка/,'q','Была ли перепланировка?'],
+ [/в дар/,'q','Кто подарил квартиру?'],[/маткапитал/i,'q','Выделены ли доли детям?'],[/наличные/,'q','Почему только наличные?'],[/^Совместная/,'q','Второй собственник согласен на продажу?'],[/^В залоге/,'q','Какой банк и сколько осталось по ипотеке?'],[/^Альтернатив/,'q','На каком этапе ваша покупка?'],[/^Доля/,'q','Другие собственники отказались покупать долю?'],[/наследств/,'q','Кто ещё вступал в наследство?'],[/приватизац/,'q','Кто отказался от приватизации?']];
+const PILL={simple:'Простая сделка',mortgage:'Обычная сделка',check:'Есть вопросы',share:'Есть вопросы',privat:'Есть вопросы',nodata:'Нет данных Росреестра'};
+const S={scn:'simple',pos:'about',side:true};
+
+// ---------- Чат с черновиком ----------
+const chat=$('#chat'),cht=$('#cht');
+const grow=()=>{cht.style.height='auto';cht.style.height=Math.min(cht.scrollHeight+2,200)+'px'};
+cht.oninput=grow;
+let DRAFT='';
+const chSug=()=>{$('#chsug').innerHTML=(DRAFT?'<button type="button" data-d="1">Спросить про документы</button>':'')+['Ещё продаёте?','Могу посмотреть?','Свяжитесь со мной'].map(t=>`<button type="button">${t}</button>`).join('');
+ $('#chsug').querySelectorAll('button').forEach(b=>b.onclick=()=>{cht.value=b.dataset.d?DRAFT:b.textContent;$('#chd').classList.toggle('hide',!b.dataset.d);grow();cht.focus()})};
+const openChat=draft=>{chSug();chat.classList.add('on');$('#chb').innerHTML='';cht.value=draft||'';$('#chd').classList.toggle('hide',!draft);grow();cht.focus();cht.setSelectionRange(cht.value.length,cht.value.length)};
+$('#write').onclick=()=>openChat('');
+$('#chx').onclick=()=>chat.classList.remove('on');
+$('#chf').onsubmit=e=>{e.preventDefault();if(!cht.value.trim())return;const b=document.createElement('div');b.className='bub';b.textContent=cht.value;$('#chb').append(b);cht.value='';grow();$('#chd').classList.add('hide');toast('Сообщение отправлено')};
+cht.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('#chf').requestSubmit()}};
+
+// ---------- Модальное окно ----------
+const ov=$('#ov');let lastFocus=null;
+const openDlg=()=>{lastFocus=document.activeElement;ov.classList.add('on');ov.scrollTop=0;document.body.style.overflow='hidden';$('#dlgx').focus()};
+const closeDlg=()=>{ov.classList.remove('on');document.body.style.overflow='';lastFocus&&lastFocus.focus()};
+$('#dlgx').onclick=closeDlg;ov.onclick=e=>{if(e.target===ov)closeDlg()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(ov.classList.contains('on'))closeDlg();else if(chat.classList.contains('on'))chat.classList.remove('on')}});
+
+// ---------- Блок ----------
+const item=(r,hint=true)=>{const[,s,t,h,l]=r;const m=QMAP.find(x=>x[0].test(t));
+ const ext=s!=='ok'&&m&&m[1]==='ext'?`<button class="ext" data-toast="Откроется сайт ФССП">${m[2]}</button>`:'';
+ return `<div class="it"><span class="st ${s}">${ICO[ST[s]]}</span><div><p>${esc(t)}</p>${hint&&h?`<p class="h">${esc(h)}${l?` <button data-toast="Статья: ${esc(l)}">${esc(l)}</button>`:''}</p>`:''}${hint?ext:''}</div></div>`};
+function render(){
+ const key=S.scn,d0=LEGAL[key];
+ const d={...d0,rows:[...d0.rows]};
+ const v=d.v,eg=d.rows.filter(r=>r[0]==='egrn'),ad=d.rows.filter(r=>r[0]==='ad');
+ const asks=[...(d.ask||[]),...ASK_ALWAYS];
+ const qs=[...d.rows,...asks].filter(r=>r[1]!=='ok').sort((x,y)=>ord[x[1]]-ord[y[1]]).map(r=>QMAP.find(m=>m[0].test(r[2]))).filter(m=>m&&m[1]==='q').map(m=>m[2]).slice(0,3);
+ const draft=qs.length?'Здравствуйте! '+qs.join(' '):'';DRAFT=draft;
+ const top=d.src?key4(d.rows):[...(d.ask||[]),...d.rows].slice(0,4);
+ const src=d.src?typo(`По данным Росреестра на ${d.src}`):'';
+ const info=`<button class="ibtn" aria-label="Как мы проверяем" aria-expanded="false">i<span class="pop" role="tooltip"><p>${esc('Циан проверил квартиру по выписке из Росреестра и данным объявления. Так видно, сколько собственников, давно ли они владеют квартирой и есть ли обременения.')}</p><p>${esc('Прописанных и долги продавца по выписке не проверить. Их стоит уточнить у продавца.')}</p></span></button>`;
+ const box=$('#legal');
+ box.innerHTML=`<div class="lg-h"><h2 id="lg-title">Юридическая чистота${d.src?info:""}</h2><span class="label l-${v[0]}">${PILL[key]}</span></div>
+  ${src?`<p class="lg-src">${src}</p>`:''}
+  <p class="lg-v">${esc(v[2])}</p>
+  <div class="lg-grid">${top.map(r=>item(r)).join('')}</div>
+  <div class="lg-f"><button class="lnk" id="lgall" aria-haspopup="dialog">Смотреть всё</button></div>`;
+ const grp=(t,n,rows)=>rows.length?`<p class="grp">${t}<small>${n}</small></p>${rows.map(r=>item(r)).join('')}`:'';
+ $('#dlgb').innerHTML=`<h2 id="dlg-t">Юридическая чистота</h2>
+  <div style="display:flex;gap:12px;align-items:center;margin-top:16px"><span class="label l-${v[0]}">${PILL[key]}</span>${src?`<span class="lg-src" style="margin:0">${src}</span>`:''}</div>
+  <p class="lg-v" style="margin-top:16px">${esc(v[2])}</p>
+  ${grp('По данным Росреестра','',eg)}${grp('Продавец указал в объявлении','',ad)}${grp('Уточните у продавца','',asks)}
+  <div class="dfoot"><p>${esc('Отправим продавцу черновик с главными вопросами, его можно поправить')}</p>${draft?`<button class="bs lq"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M16 7.02005C16 10.8971 12.4183 14.0401 8 14.0401C7.19913 14.0401 6.42575 13.9368 5.6962 13.7446L3.28668e-05 16L1.39465 10.9816C0.514736 9.85409 0 8.48982 0 7.02005C0 3.14298 3.58172 0 8 0C12.4183 0 16 3.14298 16 7.02005ZM4.29289 6.31091C4.68342 5.91927 5.31658 5.91927 5.70711 6.31091C6.09763 6.70256 6.09763 7.33753 5.70711 7.72918C5.31658 8.12082 4.68342 8.12082 4.29289 7.72918C3.90237 7.33753 3.90237 6.70256 4.29289 6.31091ZM10.2929 7.72918C10.6834 8.12082 11.3166 8.12082 11.7071 7.72918C12.0976 7.33753 12.0976 6.70256 11.7071 6.31091C11.3166 5.91927 10.6834 5.91927 10.2929 6.31091C9.90237 6.70256 9.90237 7.33753 10.2929 7.72918ZM8.70711 7.72918C9.09763 7.33753 9.09763 6.70256 8.70711 6.31091C8.31658 5.91927 7.68342 5.91927 7.29289 6.31091C6.90237 6.70256 6.90237 7.33753 7.29289 7.72918C7.68342 8.12082 8.31658 8.12082 8.70711 7.72918Z"/></svg>Уточнить у продавца</button>`:''}</div>`;
+ $$('.lq').forEach(b=>b.onclick=()=>{if(ov.classList.contains('on'))closeDlg();openChat(draft)});
+ $('#lgall').onclick=openDlg;
+ $$('.ibtn').forEach(b=>b.onclick=e=>{e.stopPropagation();b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true')});
+ // Строка в карточке цены: короткий итог, клик ведёт к блоку
+ $('#sideLg b').innerHTML=`<span class="dot d-${v[0]}"></span>${PILL[key].toLowerCase()}`;
+ $('#sideLg').classList.toggle('hide',!S.side);
+ // Плитка Сделки: «Документы в порядке» только при простой сделке, иначе зовём к проверке
+ $('#tdoc span').textContent=v[0]==='ok'?'Документы в порядке':'Проверьте документы';
+ $('#tdoc').setAttribute('aria-label',$('#tdoc span').textContent+': к блоку «Юридическая чистота»');
+ // Место блока
+ const a=$(`[data-anchor="${S.pos}"]`);a.after(box);
+}
+document.addEventListener('click',()=>$$('.ibtn[aria-expanded=true]').forEach(b=>b.setAttribute('aria-expanded','false')));
+const toLegal=()=>{const y=$('#legal').getBoundingClientRect().top+scrollY-24;scrollTo({top:y,behavior:'smooth'})};
+$('#sideLg').onclick=toLegal;$('#tdoc').onclick=toLegal;
+
+// ---------- Панель ----------
+const chips=(el,opts,k)=>{el.innerHTML=opts.map(([v,t])=>`<button data-v="${v}" aria-pressed="${S[k]===v}">${t}</button>`).join('');
+ el.onclick=e=>{const b=e.target.closest('button');if(!b)return;S[k]=b.dataset.v;el.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()}};
+chips($('#pScn'),Object.entries(LEGAL).map(([k,v])=>[k,v.name]),'scn');
+chips($('#pPos'),[['about','После «О квартире»'],['desc','После описания'],['tiles','После плиток Сделки']],'pos');
+$('#pSide').onchange=e=>{S.side=e.target.checked;render()};
+render();
+}
+</script>
+</body>
+</html>
