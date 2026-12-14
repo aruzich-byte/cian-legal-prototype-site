@@ -216,25 +216,25 @@ h2{font-size:22px;line-height:27px;font-weight:600;letter-spacing:.07px;margin:0
 .sheet.on{opacity:1;pointer-events:auto}
 .sheet>div{background:#fff;width:100%;border-radius:16px 16px 0 0;padding:20px 20px 34px;display:flex;flex-direction:column;gap:12px}
 /* ---------- Панель прототипа ---------- */
-.panel{position:fixed;left:0;top:0;bottom:0;width:320px;overflow-y:auto;padding:24px 16px;background:light-dark(#f6f7f9,#1a1d23);display:flex;flex-direction:column;gap:16px;font-size:14px;line-height:1.45;z-index:20;box-shadow:1px 0 0 light-dark(#e1e5ee,#2a2e36)}
+.panel{position:fixed;left:0;top:0;bottom:0;width:420px;overflow-y:auto;padding:24px 16px;background:light-dark(#f6f7f9,#1a1d23);display:flex;flex-direction:column;gap:16px;font-size:14px;line-height:1.45;z-index:20;box-shadow:1px 0 0 light-dark(#e1e5ee,#2a2e36)}
 .pclose{display:none}
-@media (min-width:761px) and (max-width:1120px){.stage{justify-content:flex-start;padding-left:352px}}
-.panel h1{font-size:28px;line-height:1.1;margin:0}
-.panel section{background:light-dark(#fff,#1f2229);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}
+@media (min-width:761px) and (max-width:1240px){.stage{justify-content:flex-start;padding-left:452px}}
+.panel h1{font-size:22px;line-height:1.2;margin:0}
+.panel section{background:light-dark(#fff,#1f2229);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:6px}
 .panel h3{margin:0;font-size:15px}
 .panel label{display:flex;gap:10px;align-items:flex-start;min-height:32px;line-height:22px}
 .panel select{font:inherit;font-size:16px;padding:8px;border-radius:8px;border:1px solid light-dark(#cfd5df,#3a3f4a);background:light-dark(#fff,#15171c);color:inherit;width:100%}
-.panel .pl{font-size:14px;opacity:.7;margin-top:4px}
-.pchips{display:flex;flex-wrap:wrap;gap:8px}
-.pchips button{min-height:36px;padding:6px 14px;border-radius:99px;border:1px solid light-dark(#cfd5df,#3a3f4a);background:light-dark(#fff,#15171c);color:inherit;font:inherit;font-size:14px;cursor:pointer}
-.pchips button[aria-pressed=true]{background:#0054fd;border-color:#0054fd;color:#fff}
+.panel .pl{font-size:13px;opacity:.65;margin-top:12px}
+.pchips{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:2px;padding:2px;border-radius:10px;background:light-dark(#eef0f4,#15171c)}
+.pchips button{min-width:0;min-height:34px;padding:6px 4px;border-radius:8px;border:0;background:none;color:inherit;font:inherit;font-size:13px;line-height:1.2;text-align:center;cursor:pointer;white-space:normal}
+.pchips button[aria-pressed=true]{background:light-dark(#fff,#2a2e36);color:#0054fd;font-weight:600;box-shadow:0 1px 3px #0d162e26}
 .panel input[type=checkbox]{width:20px;height:20px;flex:none;margin:1px 0 0;accent-color:#0054fd}
 .panel ul{margin:0;padding-left:18px}
 .muted{opacity:.7;font-size:13px}
 @media (max-width:760px){
  .stage{display:block;padding:0}
  .phone{width:100%;max-width:none;height:100dvh;border-radius:0;box-shadow:none;margin:0}
- .panel{width:min(340px,88vw);transform:translateX(-100%);transition:transform .25s ease;z-index:60;box-shadow:none}
+ .panel{width:100vw;padding:16px 12px;transform:translateX(-100%);transition:transform .25s ease;z-index:60;box-shadow:none}
  .panel.on{transform:none;box-shadow:0 0 40px #0005}
  .pclose{display:block;align-self:flex-end;width:36px;height:36px;border-radius:99px;background:light-dark(#e4e7ec,#2a2e36);font-size:18px;line-height:36px;text-align:center;margin-bottom:-8px}
  .slide{width:calc(100vw - 40px);max-width:390px;height:auto;aspect-ratio:1}
@@ -539,15 +539,15 @@ h2{font-size:22px;line-height:27px;font-weight:600;letter-spacing:.07px;margin:0
  <section>
   <h3>Блок «Юридическая чистота»</h3>
   <p class="pl">Заголовок</p>
-  <select id="lgTitle" class="hide"><option>Юридическая чистота</option><option selected>Юридическая чистота квартиры</option><option>Циан проверил квартиру</option></select>
+  <select id="lgTitle" class="hide"><option data-s="Юр. чистота">Юридическая чистота</option><option data-s="Юр. чистота квартиры" selected>Юридическая чистота квартиры</option><option data-s="Циан проверил">Циан проверил квартиру</option></select>
   <p class="pl">Полный список</p>
-  <select id="lgFull" class="hide"><option value="page">Раскрывается на странице</option><option value="sheet" selected>Открывается отдельным экраном</option></select>
+  <select id="lgFull" class="hide"><option value="page" data-s="На странице">Раскрывается на странице</option><option value="sheet" data-s="Отдельный экран" selected>Открывается отдельным экраном</option></select>
   <p class="pl">Тип сделки</p>
-  <select id="lgType" class="hide"><option value="pill" selected>Значком</option><option value="banner">Плашкой с объяснением</option></select>
+  <select id="lgType" class="hide"><option value="pill" data-s="Значок" selected>Значком</option><option value="banner" data-s="Плашка с текстом">Плашкой с объяснением</option></select>
   <p class="pl">Состояние</p>
   <select id="scn" class="hide"></select>
   <p class="pl">Фактоиды</p>
-  <select id="lgFacts" class="hide"><option value="dots">Точки</option><option value="icons">Иконки</option><option value="tiles" selected>Иконки на плашках</option></select>
+  <select id="lgFacts" class="hide"><option value="dots" data-s="Точки">Точки</option><option value="icons" data-s="Иконки">Иконки</option><option value="tiles" data-s="Плашки" selected>Иконки на плашках</option></select>
   <button class="sbtn" id="goslot" style="min-height:40px;padding:8px">Прокрутить к блоку</button>
  </section>
 </aside>
@@ -744,12 +744,13 @@ document.addEventListener('click',e=>{const m=e.target.closest('.bar .bigbtn');i
 new MutationObserver(()=>{const mb=MSG();if(!mb||!mb.dataset.orig)return;if($('#lsheet').classList.contains('on')){$('#lsbody')._upd&&$('#lsbody')._upd()}else mb.innerHTML=mb.dataset.orig}).observe($('#lsheet'),{attributes:true,attributeFilter:['class']});
 document.addEventListener('click',e=>{const b=e.target.closest('.hdr .ib[aria-label="Назад"]');if(b&&$('#lsheet').classList.contains('on')){e.stopPropagation();e.preventDefault();$('#lsheet').classList.remove('on')}},true);
 $('#lsheet').onclick=e=>{if(e.target.id==='lsheet')e.target.classList.remove('on')};
-$('#scn').innerHTML=Object.entries(LEGAL).map(([k,v])=>`<option value="${k}">${v.name}</option>`).join('');
+const SHORT={simple:'Простая',mortgage:'Ипотека',check:'Нюансы',share:'Доля',nodata:'Нет данных'};
+$('#scn').innerHTML=Object.entries(LEGAL).map(([k,v])=>`<option value="${k}" data-s="${SHORT[k]||v.name}">${v.name}</option>`).join('');
 $('#scn').value='simple';$('#scn').onchange=()=>{lgOpen=false;renderLegal()};
 renderLegal();
 // Селекторы панели → чипсы (селект остаётся скрытым источником значения)
 $$('.panel select').forEach(sel=>{const box=document.createElement('div');box.className='pchips';
- [...sel.options].forEach(o=>{const b=document.createElement('button');b.type='button';b.textContent=o.text;b.dataset.v=o.value;
+ [...sel.options].forEach(o=>{const b=document.createElement('button');b.type='button';b.textContent=o.dataset.s||o.text;b.title=o.text;b.dataset.v=o.value;
   b.onclick=()=>{sel.value=o.value;sel.dispatchEvent(new Event('change'));sync()};box.append(b)});
  const sync=()=>box.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===sel.value));
  sel.after(box);sync()});
