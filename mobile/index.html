@@ -263,7 +263,7 @@ h2{font-size:22px;line-height:27px;font-weight:600;letter-spacing:.07px;margin:0
 .soft .pts .d-warn:before{background:#a3abb9}
 .soft .st.warn{color:#a3abb9}
 .soft .v-warn{background:#f3f5f8}
-.soft .ck-warn{background:#f3f5f8;color:#6f7888}
+.soft .ck-warn{background:#f3f5f8;color:#6f7888}.calm .ck-ok{background:var(--surf);color:#6f7888}.calm .st.ok{color:#6f7888}.calm .ck-warn{background:#e4f1ff;color:#0054fd}.calm .st.warn{color:#0054fd}
 </style>
 </head>
 <body>
@@ -689,6 +689,8 @@ function renderLegal(){
  // Палитра всегда мягкая (Катя 14.12): риски серым, значок «Есть нюансы»
  const soft=true;
  box.classList.toggle('nodata',!d0.src);$('#phone').classList.toggle('soft',soft);
+ // Зелёный — только в «Простой сделке» (Катя 14.12). В остальных: в порядке — серая плашка, нюанс — синяя с «i»
+ const calm=!!d0.src&&d0.v[0]!=='ok';$('#phone').classList.toggle('calm',calm);
  // Синхронизируем факты из макета (хайлайты, «Проверено в Росреестре», «Юр. особенности») со сценарием
  const m=d.mk;$('#hl-own').classList.toggle('hide',!m);$('#hl-enc').classList.toggle('hide',!m);
  if(m){$('#hl-own p').textContent=m[0];$('#hl-enc p').textContent=m[1];$('#mk-own').textContent=m[2];$('#mk-enc').textContent=m[3];$('#mk-mat').textContent=m[4]}
@@ -697,7 +699,7 @@ function renderLegal(){
  const v=d.v,label=v[0]==='warn'?'Есть нюансы':v[1];
  // Иконка статуса: в серой палитре риски (warn) получают вопросик
  const sIco=s=>ICO[s==='warn'&&soft?'info':ST[s]];
- const tIco=(s,t)=>s==='ask'?ICO.help:s==='warn'&&soft?ICO.info:s==='warn'||s==='err'?ICO.warn:themeIco(t);
+ const tIco=(s,t)=>s==='ask'?ICO.help:(s==='warn'&&soft)||(s==='info'&&calm)?ICO.info:s==='warn'||s==='err'?ICO.warn:themeIco(t);
  const hint=(r,on)=>on&&r[3]?`<p class="h">${esc(r[3])}${r[4]?` <button data-toast="Статья: ${esc(r[4])}">${esc(r[4])}</button>`:''}</p>`:'';
  // Фактоиды в трёх видах: точки, иконки статуса, иконки на плашках
  const list=(rows,h)=>{if(!rows.length)return '';

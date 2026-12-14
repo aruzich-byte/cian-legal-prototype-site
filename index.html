@@ -79,7 +79,7 @@ h2{font-size:28px;line-height:36px;font-weight:700;letter-spacing:-.5px}
 .lg-grid{margin-top:24px;display:grid;grid-template-columns:1fr 1fr;column-gap:40px}
 .it{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
 .it .st{flex:none;padding-top:4px;display:flex}
-.st.ok{color:var(--ok)}.st.info{color:var(--info)}.st.warn{color:var(--warn)}.st.err{color:var(--err)}.st.ask{color:var(--ask)}
+.st.ok{color:var(--ok)}.st.info{color:var(--info)}.st.warn{color:var(--warn)}.st.err{color:var(--err)}.st.ask{color:var(--ask)}.calm .st.ok{color:#6f7888}.calm .st.warn{color:var(--info)}
 .it .h{font-size:14px;line-height:20px;color:var(--t2);margin-top:2px}
 .it .h button{color:var(--blue)}
 .lg-f{margin-top:24px;display:flex;align-items:center;gap:24px}
@@ -219,7 +219,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-toast]');i
 $('#bid').onsubmit=e=>{e.preventDefault();const i=e.target.querySelector('input');if(i.value){toast('Предложение отправлено риелтору');i.value=''}};
 
 const ICO={"ok": "<svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M0 8C0 3.6 3.6 0 8 0C12.4 0 16 3.6 16 8C16 12.4 12.4 16 8 16C3.6 16 0 12.4 0 8ZM12.7071 5.70711L11.2929 4.29289L7 8.58579L4.70711 6.29289L3.29289 7.70711L7 11.4142L12.7071 5.70711Z\" fill-rule=\"evenodd\" clip-rule=\"evenodd\"/></svg>", "warn": "<svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M0 8C0 3.6 3.6 0 8 0C12.4 0 16 3.6 16 8C16 12.4 12.4 16 8 16C3.6 16 0 12.4 0 8ZM7 4L7 9H9L9 4H7ZM9 11C9 10.4477 8.55229 10 8 10C7.44772 10 7 10.4477 7 11C7 11.5523 7.44772 12 8 12C8.55229 12 9 11.5523 9 11Z\" fill-rule=\"evenodd\" clip-rule=\"evenodd\"/></svg>", "err": "<svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M0 8C0 3.6 3.6 0 8 0C12.4 0 16 3.6 16 8C16 12.4 12.4 16 8 16C3.6 16 0 12.4 0 8ZM4.29297 5.70718L6.58586 8.00008L4.29297 10.293L5.70718 11.7072L8.00008 9.41429L10.293 11.7072L11.7072 10.293L9.41429 8.00008L11.7072 5.70718L10.293 4.29297L8.00008 6.58586L5.70718 4.29297L4.29297 5.70718Z\" fill-rule=\"evenodd\" clip-rule=\"evenodd\"/></svg>", "help": "<svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M0 8C0 3.6 3.6 0 8 0C12.4 0 16 3.6 16 8C16 12.4 12.4 16 8 16C3.6 16 0 12.4 0 8ZM7.00039 12C7.00039 12.6 7.40039 13 8.00039 13C8.60039 13 9.00039 12.6 9.00039 12C9.00039 11.4 8.60039 11 8.00039 11C7.40039 11 7.00039 11.4 7.00039 12ZM9.00039 9C9.00039 8.8 9.00039 8.7 9.50039 8.4C10.1004 8 11.0004 7.4 11.0004 6C11.0004 4.3 9.70039 3 8.00039 3C6.90039 3 5.90039 3.6 5.40039 4.5L4.90039 5.4L6.60039 6.4L7.10039 5.5C7.30039 5.2 7.60039 5 8.00039 5C8.60039 5 9.00039 5.4 9.00039 6C9.00039 6.3 8.90039 6.4 8.40039 6.7C7.80039 7.1 7.00039 7.7 7.00039 9V10H9.00039V9Z\" fill-rule=\"evenodd\" clip-rule=\"evenodd\"/></svg>", "info": "<svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M0 8C0 3.6 3.6 0 8 0C12.4 0 16 3.6 16 8C16 12.4 12.4 16 8 16C3.6 16 0 12.4 0 8ZM9 5C9 5.55228 8.55229 6 8 6C7.44772 6 7 5.55228 7 5C7 4.44772 7.44772 4 8 4C8.55229 4 9 4.44772 9 5ZM7 12L7 7H9L9 12H7Z\" fill-rule=\"evenodd\" clip-rule=\"evenodd\"/></svg>", "docv": "<svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M10.085 2.51284L8.00004 0.241211L5.91509 2.51284L2.85774 2.11286L2.72075 5.19321L0.121582 6.85203L1.99666 9.29977L1.07184 12.2412L4.08161 12.911L5.26388 15.7588L8.00004 14.3372L10.7362 15.7588L11.9185 12.911L14.9282 12.2412L14.0034 9.29977L15.8785 6.85203L13.1248 5.10035L7.80376 12.9581L4.12431 8.22816L5.80434 6.73275L7.80376 9.58193L12.8489 2.15124L10.085 2.51284Z\"/></svg>", "chevd": "<svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M8.00007 12.5607L15.7072 4.85356L14.293 3.43935L8.00007 9.73224L1.70718 3.43935L0.292969 4.85356L8.00007 12.5607Z\" fill-rule=\"evenodd\" clip-rule=\"evenodd\"/></svg>"};
-const ST={ok:'ok',info:'info',warn:'warn',err:'err',ask:'help'};
+const ST={ok:'ok',info:'info',warn:'warn',err:'err',ask:'help'};let CALM=false;
 const ASK_ALWAYS=[
  ['x','ask','Долги и банкротство продавца','Перед задатком проверьте продавца по ФИО на сайтах ФССП и ЕФРСБ, это бесплатно'],
  ['x','ask','Продаёт сам собственник или по доверенности','Если продаёт представитель, встретьтесь с самим собственником до задатка'],
@@ -309,11 +309,12 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(ov.classList.con
 // ---------- Блок ----------
 const item=(r,hint=true)=>{const[,s,t,h,l]=r;const m=QMAP.find(x=>x[0].test(t));
  const ext=s!=='ok'&&m&&m[1]==='ext'?`<button class="ext" data-toast="Откроется сайт ФССП">${m[2]}</button>`:'';
- return `<div class="it"><span class="st ${s}">${ICO[ST[s]]}</span><div><p>${esc(t)}</p>${hint&&h?`<p class="h">${esc(h)}${l?` <button data-toast="Статья: ${esc(l)}">${esc(l)}</button>`:''}</p>`:''}${hint?ext:''}</div></div>`};
+ return `<div class="it"><span class="st ${s}">${ICO[s==='warn'&&CALM?'info':ST[s]]}</span><div><p>${esc(t)}</p>${hint&&h?`<p class="h">${esc(h)}${l?` <button data-toast="Статья: ${esc(l)}">${esc(l)}</button>`:''}</p>`:''}${hint?ext:''}</div></div>`};
 function render(){
  const key=S.scn,d0=LEGAL[key];
  const d={...d0,rows:[...d0.rows]};
  const v=d.v,eg=d.rows.filter(r=>r[0]==='egrn'),ad=d.rows.filter(r=>r[0]==='ad');
+ CALM=!!d.src&&v[0]!=='ok';document.body.classList.toggle('calm',CALM);
  const asks=[...(d.ask||[]),...ASK_ALWAYS];
  const qs=[...d.rows,...asks].filter(r=>r[1]!=='ok').sort((x,y)=>ord[x[1]]-ord[y[1]]).map(r=>QMAP.find(m=>m[0].test(r[2]))).filter(m=>m&&m[1]==='q').map(m=>m[2]).slice(0,3);
  const draft=qs.length?'Здравствуйте! '+qs.join(' '):'';DRAFT=draft;
