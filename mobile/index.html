@@ -157,7 +157,7 @@ h2{font-size:22px;line-height:27px;font-weight:600;letter-spacing:.07px;margin:0
 .lg .src svg,.lsheet .src svg{color:#2d960c}.lg .src.none svg,.lsheet .src.none svg{color:#a3abb9}
 /* Service Banner из макета 150:21037 */
 .verdict{border-radius:12px;padding:16px;margin-bottom:8px;display:flex;flex-direction:column;gap:8px;color:#0d162e}
-.lg .src{margin-bottom:12px}.lg.nodata .lgh{margin-bottom:12px}.lg.nodata .ck .ico{background:var(--surf);color:#6f7888}.lg.nodata .st{color:#6f7888}.lg .lgpill{margin:0 0 12px}.lg .verdict{margin-bottom:12px}.lg>.cks{gap:6px}.lg #lgopen{margin-top:8px}
+.lg .src{margin-bottom:12px}.lg.nodata .ck .ico{background:var(--surf);color:#6f7888}.lg.nodata .st{color:#6f7888}.lg .lgpill{margin:0 0 12px}.lg .verdict{margin-bottom:12px}.lg>.cks{gap:6px}.lg #lgopen{margin-top:8px}
 .verdict b{font-weight:600;font-size:16px;line-height:20px;letter-spacing:-.32px}
 .verdict p{font-size:14px;line-height:17px;letter-spacing:-.24px}
 .v-ok{background:#ebf9e6}.v-info{background:#e4f1ff}.v-warn{background:#fff0d9}.v-err{background:#ffe9eb}.v-none{background:#f3f5f8}
@@ -713,16 +713,16 @@ function renderLegal(){
  const bindQ=root=>root.querySelectorAll('.lqsend').forEach(btn=>btn.onclick=e=>{e.stopPropagation();openChat(DRAFT)});
  // Шапка блока
  const title=!d.src&&S.title==='Циан проверил квартиру'?'Юридическая чистота':S.title;
- const srcTxt=d.src?typo(`По данным Росреестра на ${d.src}`):'';
+ const srcTxt=typo(d.src?`По данным Росреестра на ${d.src}`:'По данным объявления');
  const srcP=srcTxt?`<p class="src">${srcTxt}</p>`:'';
  const vbox=`<div class="verdict v-${v[0]}"><b>${esc(label)}</b><p>${esc(v[2])}</p></div>`;
  const pill=`<span class="pill p-${v[0]}">${esc(label)}</span>`;
  const head=`<h2 class="lgh">${esc(title)}<button class="info i12" data-info aria-label="О проверке"><svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M6 4C6.55229 4 7 3.55228 7 3C7 2.44772 6.55229 2 6 2C5.44772 2 5 2.44772 5 3C5 3.55228 5.44772 4 6 4Z"/><path d="M5 5L5 10H7L7 5H5Z"/></svg></button></h2>`+
-  (S.type==='pill'?(d.src?`${srcP}<div class="lgpill">${pill}</div>`:''):`${srcP}${vbox}`);
+  (S.type==='pill'?(d.src?`${srcP}<div class="lgpill">${pill}</div>`:srcP):`${srcP}${vbox}`);
  // Компактный список: 4 проверяемых критерия (риск из объявления вместо «Прямая продажа»), без данных — «Собственники и обременения» первым
  const nd=!d.src;
  const top=nd?ad:key4([...(d.ask||[]),...d.rows]);
- const moreLbl=nd?'Какие вопросы задать продавцу':'Смотреть всё';
+ const moreLbl=nd?'Вопросы для продавца':'Смотреть всё';
  const compactHints=S.facts==='icons';
  if(S.full==='sheet'){
   box.innerHTML=`${head}${list(top,compactHints)}<button class="lnk" id="lgopen" aria-haspopup="dialog" style="margin-top:8px">${moreLbl}</button>`;
@@ -735,7 +735,7 @@ function renderLegal(){
   box.innerHTML=`${head}${list(top,lgOpen||compactHints)}${lgOpen?more:''}${qs.length&&lgOpen?tail:''}<button class="lnk" aria-expanded="${lgOpen}" id="lgmore" style="margin-top:${lgOpen?16:8}px">${lgOpen?'Свернуть':moreLbl}</button>`;
   $('#lgmore').onclick=()=>{lgOpen=!lgOpen;renderLegal()};
  }
- $('#lsheet .lhd h2').textContent=nd?'Вопросы продавцу':title;
+ $('#lsheet .lhd h2').textContent=nd?'Вопросы для продавца':title;
  box.classList.add('lg');bindQ(box);
 }
 document.addEventListener('click',e=>{if(e.target.closest('[data-info]')){e.stopPropagation();$('#isheet').classList.add('on')}},true);
