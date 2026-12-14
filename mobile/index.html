@@ -718,11 +718,11 @@ function renderLegal(){
  const vbox=`<div class="verdict v-${v[0]}"><b>${esc(label)}</b><p>${esc(v[2])}</p></div>`;
  const pill=`<span class="pill p-${v[0]}">${esc(label)}</span>`;
  const head=`<h2 class="lgh">${esc(title)}<button class="info i12" data-info aria-label="О проверке"><svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M6 4C6.55229 4 7 3.55228 7 3C7 2.44772 6.55229 2 6 2C5.44772 2 5 2.44772 5 3C5 3.55228 5.44772 4 6 4Z"/><path d="M5 5L5 10H7L7 5H5Z"/></svg></button></h2>`+
-  (S.type==='pill'?`${srcP}<div class="lgpill">${pill}</div>`:`${srcP}${vbox}`);
+  (S.type==='pill'?(d.src?`${srcP}<div class="lgpill">${pill}</div>`:''):`${srcP}${vbox}`);
  // Компактный список: 4 проверяемых критерия (риск из объявления вместо «Прямая продажа»), без данных — «Собственники и обременения» первым
  const nd=!d.src;
  const top=nd?ad:key4([...(d.ask||[]),...d.rows]);
- const moreLbl=nd?'Вопросы продавцу':'Смотреть всё';
+ const moreLbl=nd?'Какие вопросы задать продавцу':'Смотреть всё';
  const compactHints=S.facts==='icons';
  if(S.full==='sheet'){
   box.innerHTML=`${head}${list(top,compactHints)}<button class="lnk" id="lgopen" aria-haspopup="dialog" style="margin-top:12px">${moreLbl}</button>`;
