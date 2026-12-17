@@ -76,6 +76,7 @@ h2{font-size:28px;line-height:36px;font-weight:700;letter-spacing:-.5px}
 .l-ok{background:var(--ok)}.l-info{background:var(--info)}.l-warn{background:var(--info)}.l-err{background:var(--err)}.l-none{background:#707a95}
 .lg-src{margin-top:8px;font-size:14px;line-height:20px;color:var(--t2)}
 .lg-v{margin-top:24px;font-size:16px;line-height:24px}
+.lg-gt{margin-top:24px;font-size:16px;line-height:24px;font-weight:700}.lg-gt+.lg-grid{margin-top:8px}
 .lg-grid{margin-top:24px;display:grid;grid-template-columns:1fr 1fr;column-gap:40px}
 .it{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
 .it .st{flex:none;padding-top:4px;display:flex}
@@ -320,20 +321,24 @@ function render(){
  const draft=qs.length?'Здравствуйте! '+qs.join(' '):'';DRAFT=draft;
  const nd=!d.src;document.body.classList.toggle('nd',nd);
  const top=nd?ad:key4(d.rows);
- const src=typo(nd?'По данным объявления':`По данным Росреестра на ${d.src}`);
+ const src=nd?typo('По данным объявления'):'';
+ // Дата выписки — у группы Росреестра: часть пунктов заполнил продавец (Катя 17.12)
+ const EGT=typo(`По данным Росреестра на ${d.src}`),ADT='Продавец указал в объявлении';
+ const tgrid=rows=>rows.length?`<div class="lg-grid">${rows.map(r=>item(r)).join('')}</div>`:'';
+ const topEg=top.filter(r=>r[0]==='egrn'),topAd=top.filter(r=>r[0]!=='egrn');
  const info=`<button class="ibtn" aria-label="Как мы проверяем" aria-expanded="false">i<span class="pop" role="tooltip"><p>${esc('Циан проверил квартиру по выписке из Росреестра и данным объявления. Так видно, сколько собственников, давно ли они владеют квартирой и есть ли обременения.')}</p><p>${esc('Прописанных и долги продавца по выписке не проверить. Их стоит уточнить у продавца.')}</p></span></button>`;
  const box=$('#legal');
  box.innerHTML=`<div class="lg-h"><h2 id="lg-title">Юридическая чистота${d.src?info:""}</h2>${nd?'':`<span class="label l-${v[0]}">${PILL[key]}</span>`}</div>
   ${src?`<p class="lg-src">${src}</p>`:''}
   ${nd?'':`<p class="lg-v">${esc(v[2])}</p>`}
-  <div class="lg-grid">${top.map(r=>item(r)).join('')}</div>
+  ${nd?tgrid(top):`<p class="lg-gt">${EGT}</p>${tgrid(topEg)}${topAd.length?`<p class="lg-gt">${ADT}</p>${tgrid(topAd)}`:''}`}
   <div class="lg-f"><button class="lnk" id="lgall" aria-haspopup="dialog">${nd?'Вопросы для продавца':'Смотреть всё'}</button></div>`;
  const grp=(t,n,rows)=>rows.length?`<p class="grp">${t}<small>${n}</small></p>${rows.map(r=>item(r)).join('')}`:'';
  $('#dlgb').innerHTML=(nd?`<h2 id="dlg-t">Вопросы для продавца</h2><div style="margin-top:16px"></div>${asks.map(r=>item(r)).join('')}
   `:`<h2 id="dlg-t">Юридическая чистота</h2>
-  <div style="display:flex;gap:12px;align-items:center;margin-top:16px"><span class="label l-${v[0]}">${PILL[key]}</span>${src?`<span class="lg-src" style="margin:0">${src}</span>`:''}</div>
+  <div style="display:flex;gap:12px;align-items:center;margin-top:16px"><span class="label l-${v[0]}">${PILL[key]}</span></div>
   <p class="lg-v" style="margin-top:16px">${esc(v[2])}</p>
-  ${grp('По данным Росреестра','',eg)}${grp('Продавец указал в объявлении','',ad)}${grp('Уточните у продавца','',asks)}
+  ${grp(EGT,'',eg)}${grp(ADT,'',ad)}${grp('Уточните у продавца','',asks)}
   `)+`<div class="dfoot"><p>${esc('Отправим продавцу черновик с главными вопросами, его можно поправить')}</p>${draft?`<button class="bs lq"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M16 7.02005C16 10.8971 12.4183 14.0401 8 14.0401C7.19913 14.0401 6.42575 13.9368 5.6962 13.7446L3.28668e-05 16L1.39465 10.9816C0.514736 9.85409 0 8.48982 0 7.02005C0 3.14298 3.58172 0 8 0C12.4183 0 16 3.14298 16 7.02005ZM4.29289 6.31091C4.68342 5.91927 5.31658 5.91927 5.70711 6.31091C6.09763 6.70256 6.09763 7.33753 5.70711 7.72918C5.31658 8.12082 4.68342 8.12082 4.29289 7.72918C3.90237 7.33753 3.90237 6.70256 4.29289 6.31091ZM10.2929 7.72918C10.6834 8.12082 11.3166 8.12082 11.7071 7.72918C12.0976 7.33753 12.0976 6.70256 11.7071 6.31091C11.3166 5.91927 10.6834 5.91927 10.2929 6.31091C9.90237 6.70256 9.90237 7.33753 10.2929 7.72918ZM8.70711 7.72918C9.09763 7.33753 9.09763 6.70256 8.70711 6.31091C8.31658 5.91927 7.68342 5.91927 7.29289 6.31091C6.90237 6.70256 6.90237 7.33753 7.29289 7.72918C7.68342 8.12082 8.31658 8.12082 8.70711 7.72918Z"/></svg>Уточнить у продавца</button>`:''}</div>`;
  $$('.lq').forEach(b=>b.onclick=()=>{if(ov.classList.contains('on'))closeDlg();openChat(draft)});
  $('#lgall').onclick=openDlg;

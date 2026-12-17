@@ -521,7 +521,7 @@ h2{font-size:22px;line-height:27px;font-weight:600;letter-spacing:.07px;margin:0
  <div class="sheet" id="isheet" role="dialog" aria-label="О проверке"><div>
   <h2 style="margin:0">О проверке</h2>
   <p style="line-height:22px">Перед задатком попросите документ-основание и свежую выписку ЕГРН. Если продавец торопит или обещает «документы потом», насторожитесь.</p>
-  <p style="line-height:22px">Циан проверил квартиру по данным Росреестра, чтобы вы были готовы к разговору с продавцом. Перед сделкой документы всё равно стоит показать юристу или риелтору.</p>
+  <p style="line-height:22px">Циан проверил квартиру по выписке из Росреестра и данным объявления, чтобы вы были готовы к разговору с продавцом. Перед сделкой документы всё равно стоит показать юристу или риелтору.</p>
   <button class="bigbtn" id="iclose">Понятно</button>
  </div></div>
  <div class="sheet" id="sheet"><div>
@@ -707,7 +707,11 @@ function renderLegal(){
   if(S.facts==='icons')return rows.map(r=>`<div class="lrow"><span class="st ${r[1]}">${sIco(r[1])}</span><div><p>${esc(r[2])}</p>${hint(r,h)}${h?act(r):''}</div></div>`).join('');
   return `<div class="cks">${rows.map(r=>`<div class="ck${h&&(r[3]||act(r))?' top':''}"><span class="ico ck-${r[1]}">${tIco(r[1],r[2])}</span><div><p>${esc(r[2])}</p>${hint(r,h)}${h?act(r):''}</div></div>`).join('')}</div>`};
  const grp=(t,rows)=>rows.length?`<p class="lgrp">${t}</p>${list(rows,true)}`:'';
- const groups=grp('По данным Росреестра',eg)+grp('Продавец указал в объявлении',ad)+grp('Уточните у продавца',asks);
+ // Источник у каждой группы свой: дата выписки — в заголовке группы Росреестра, а не под заголовком блока (Катя 17.12)
+ const EGT=typo(`По данным Росреестра на ${d.src}`),ADT='Продавец указал в объявлении',ASKT='Уточните у продавца';
+ const groups=grp(EGT,eg)+grp(ADT,ad)+grp(ASKT,asks);
+ // Пункты по группам источника; показанные в компактном виде идут первыми в своей группе
+ const bySrc=(sel,all,h)=>{const g=(t,k,rows)=>{const r=[...sel.filter(x=>(x[0]==='egrn'||x[0]==='ad'?x[0]:'x')===k),...rows.filter(x=>!sel.includes(x))];return r.length?`<p class="lgrp">${t}</p>${list(r,h)}`:''};return g(EGT,'egrn',all?eg:[])+g(ADT,'ad',all?ad:[])+g(ASKT,'x',all?asks:[])};
  const tail=`<button class="lqsend"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M16 7.02005C16 10.8971 12.4183 14.0401 8 14.0401C7.19913 14.0401 6.42575 13.9368 5.6962 13.7446L3.28668e-05 16L1.39465 10.9816C0.514736 9.85409 0 8.48982 0 7.02005C0 3.14298 3.58172 0 8 0C12.4183 0 16 3.14298 16 7.02005ZM4.29289 6.31091C4.68342 5.91927 5.31658 5.91927 5.70711 6.31091C6.09763 6.70256 6.09763 7.33753 5.70711 7.72918C5.31658 8.12082 4.68342 8.12082 4.29289 7.72918C3.90237 7.33753 3.90237 6.70256 4.29289 6.31091ZM10.2929 7.72918C10.6834 8.12082 11.3166 8.12082 11.7071 7.72918C12.0976 7.33753 12.0976 6.70256 11.7071 6.31091C11.3166 5.91927 10.6834 5.91927 10.2929 6.31091C9.90237 6.70256 9.90237 7.33753 10.2929 7.72918ZM8.70711 7.72918C9.09763 7.33753 9.09763 6.70256 8.70711 6.31091C8.31658 5.91927 7.68342 5.91927 7.29289 6.31091C6.90237 6.70256 6.90237 7.33753 7.29289 7.72918C7.68342 8.12082 8.31658 8.12082 8.70711 7.72918Z" fill-rule="evenodd" clip-rule="evenodd"/></svg>Уточнить у продавца</button>`;
  // Черновик первого сообщения: до 3 главных вопросов по сценарию, сначала риски, потом «уточните»
  const qs=[...d.rows,...asks].filter(r=>r[1]!=='ok').sort((x,y)=>ord[x[1]]-ord[y[1]]).map(r=>QMAP.find(m=>m[0].test(r[2]))).filter(m=>m&&m[1]==='q').map(m=>m[2]);qs.splice(3);
@@ -715,7 +719,7 @@ function renderLegal(){
  const bindQ=root=>root.querySelectorAll('.lqsend').forEach(btn=>btn.onclick=e=>{e.stopPropagation();openChat(DRAFT)});
  // Шапка блока
  const title=!d.src&&S.title==='Циан проверил квартиру'?'Юридическая чистота':S.title;
- const srcTxt=typo(d.src?`По данным Росреестра на ${d.src}`:'По данным объявления');
+ const srcTxt=d.src?'':typo('По данным объявления');
  const srcP=srcTxt?`<p class="src">${srcTxt}</p>`:'';
  const vbox=`<div class="verdict v-${v[0]}"><b>${esc(label)}</b><p>${esc(v[2])}</p></div>`;
  const pill=`<span class="pill p-${v[0]}">${esc(label)}</span>`;
@@ -727,14 +731,14 @@ function renderLegal(){
  const moreLbl=nd?'Вопросы для продавца':'Смотреть всё';
  const compactHints=S.facts==='icons';
  if(S.full==='sheet'){
-  box.innerHTML=`${head}${list(top,compactHints)}<button class="lnk" id="lgopen" aria-haspopup="dialog" style="margin-top:8px">${moreLbl}</button>`;
-  $('#lsbody').innerHTML=nd?list(asks,true)+tail:srcP+vbox+groups+tail;bindQ($('#lsbody'));
+  box.innerHTML=`${head}${nd?list(top,compactHints):bySrc(top,false,compactHints)}<button class="lnk" id="lgopen" aria-haspopup="dialog" style="margin-top:8px">${moreLbl}</button>`;
+  $('#lsbody').innerHTML=nd?list(asks,true)+tail:vbox+groups+tail;bindQ($('#lsbody'));
   $('#lgopen').onclick=()=>{$('#lsheet').scrollTop=0;$('#lsheet').classList.add('on')};
  }else{
   // Раскрытие на странице: показанные пункты остаются на месте, остальное дописывается ниже группами
-  const rEg=eg.filter(r=>!top.includes(r)),rAd=ad.filter(r=>!top.includes(r)),rAsk=asks.filter(r=>!top.includes(r));
-  const more=nd?grp('Уточните у продавца',asks):grp(top.some(r=>r[0]==='egrn')?'Ещё по данным Росреестра':'По данным Росреестра',rEg)+grp(top.some(r=>r[0]==='ad')?'Ещё в объявлении':'Продавец указал в объявлении',rAd)+grp('Уточните у продавца',rAsk);
-  box.innerHTML=`${head}${list(top,lgOpen||compactHints)}${lgOpen?more:''}${qs.length&&lgOpen?tail:''}<button class="lnk" aria-expanded="${lgOpen}" id="lgmore" style="margin-top:${lgOpen?16:8}px">${lgOpen?'Свернуть':moreLbl}</button>`;
+  // Раскрытие: группы источника дополняются, показанные пункты остаются первыми в своей группе
+  const body=nd?list(top,lgOpen||compactHints)+(lgOpen?grp(ASKT,asks):''):bySrc(top,lgOpen,lgOpen||compactHints);
+  box.innerHTML=`${head}${body}${qs.length&&lgOpen?tail:''}<button class="lnk" aria-expanded="${lgOpen}" id="lgmore" style="margin-top:${lgOpen?16:8}px">${lgOpen?'Свернуть':moreLbl}</button>`;
   $('#lgmore').onclick=()=>{lgOpen=!lgOpen;renderLegal()};
  }
  $('#lsheet .lhd h2').textContent=nd?'Вопросы для продавца':title;
