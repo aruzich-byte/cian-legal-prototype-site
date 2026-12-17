@@ -719,10 +719,12 @@ function renderLegal(){
  const bindQ=root=>root.querySelectorAll('.lqsend').forEach(btn=>btn.onclick=e=>{e.stopPropagation();openChat(DRAFT)});
  // Шапка блока
  const title=!d.src&&S.title==='Циан проверил квартиру'?'Юридическая чистота':S.title;
- const srcTxt=d.src?'':typo('По данным объявления');
+ // Свёрнутый вид — как было до 17.12: строка источника под заголовком и пункты без групп (Катя 17.12). В раскрытом — группы по источнику
+ const srcTxt=typo(d.src?`По данным Росреестра на ${d.src}`:'По данным объявления');
  const srcP=srcTxt?`<p class="src">${srcTxt}</p>`:'';
  const vbox=`<div class="verdict v-${v[0]}"><b>${esc(label)}</b><p>${esc(v[2])}</p></div>`;
  const pill=`<span class="pill p-${v[0]}">${esc(label)}</span>`;
+ const headF=(c)=>{const sp=c||!d.src?srcP:'';return `<h2 class="lgh">${esc(title)}<button class="info i12" data-info aria-label="О проверке"><svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M6 4C6.55229 4 7 3.55228 7 3C7 2.44772 6.55229 2 6 2C5.44772 2 5 2.44772 5 3C5 3.55228 5.44772 4 6 4Z"/><path d="M5 5L5 10H7L7 5H5Z"/></svg></button></h2>`+(!d.src?sp:S.type==='pill'?`${sp}<div class="lgpill">${pill}</div>`:`${sp}${vbox}`)};
  const head=`<h2 class="lgh">${esc(title)}<button class="info i12" data-info aria-label="О проверке"><svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M6 4C6.55229 4 7 3.55228 7 3C7 2.44772 6.55229 2 6 2C5.44772 2 5 2.44772 5 3C5 3.55228 5.44772 4 6 4Z"/><path d="M5 5L5 10H7L7 5H5Z"/></svg></button></h2>`+
   (!d.src?srcP:S.type==='pill'?`${srcP}<div class="lgpill">${pill}</div>`:`${srcP}${vbox}`);
  // Компактный список: 4 проверяемых критерия (риск из объявления вместо «Прямая продажа»), без данных — «Собственники и обременения» первым
@@ -731,14 +733,14 @@ function renderLegal(){
  const moreLbl=nd?'Вопросы для продавца':'Смотреть всё';
  const compactHints=S.facts==='icons';
  if(S.full==='sheet'){
-  box.innerHTML=`${head}${nd?list(top,compactHints):bySrc(top,false,compactHints)}<button class="lnk" id="lgopen" aria-haspopup="dialog" style="margin-top:8px">${moreLbl}</button>`;
+  box.innerHTML=`${headF(true)}${list(top,compactHints)}<button class="lnk" id="lgopen" aria-haspopup="dialog" style="margin-top:8px">${moreLbl}</button>`;
   $('#lsbody').innerHTML=nd?list(asks,true)+tail:vbox+groups+tail;bindQ($('#lsbody'));
   $('#lgopen').onclick=()=>{$('#lsheet').scrollTop=0;$('#lsheet').classList.add('on')};
  }else{
   // Раскрытие на странице: показанные пункты остаются на месте, остальное дописывается ниже группами
   // Раскрытие: группы источника дополняются, показанные пункты остаются первыми в своей группе
-  const body=nd?list(top,lgOpen||compactHints)+(lgOpen?grp(ASKT,asks):''):bySrc(top,lgOpen,lgOpen||compactHints);
-  box.innerHTML=`${head}${body}${qs.length&&lgOpen?tail:''}<button class="lnk" aria-expanded="${lgOpen}" id="lgmore" style="margin-top:${lgOpen?16:8}px">${lgOpen?'Свернуть':moreLbl}</button>`;
+  const body=nd?list(top,lgOpen||compactHints)+(lgOpen?grp(ASKT,asks):''):lgOpen?bySrc(top,true,true):list(top,compactHints);
+  box.innerHTML=`${headF(!lgOpen)}${body}${qs.length&&lgOpen?tail:''}<button class="lnk" aria-expanded="${lgOpen}" id="lgmore" style="margin-top:${lgOpen?16:8}px">${lgOpen?'Свернуть':moreLbl}</button>`;
   $('#lgmore').onclick=()=>{lgOpen=!lgOpen;renderLegal()};
  }
  $('#lsheet .lhd h2').textContent=nd?'Вопросы для продавца':title;
