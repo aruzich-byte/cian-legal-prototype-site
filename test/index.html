@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Поиск квартиры · прототип для теста</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="snip/css/tokens.css">
+<link rel="stylesheet" href="snip/css/card.css">
+<style>
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:#e9ecf1;color:#0d162e;font:16px/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;letter-spacing:-.2px;touch-action:manipulation}
+button,input,select{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer;text-align:left}
+p,h1,h2,h3{margin:0}
+svg{flex:none}
+.stage{display:flex;justify-content:center;align-items:flex-start;padding:24px 16px}
+.phone{position:relative;width:375px;height:min(812px,calc(100dvh - 48px));border-radius:44px;overflow:hidden;background:#fff;box-shadow:0 0 0 10px #111,0 20px 60px #0004;flex:none}
+@media (max-width:760px){.stage{display:block;padding:0}.phone{width:100%;height:100dvh;border-radius:0;box-shadow:none}}
+.sb{height:44px;display:flex;justify-content:space-between;align-items:center;padding:6px 26px 0 34px;font-weight:600;font-size:15px;letter-spacing:0;flex:none;background:#fff}
+@media (max-width:760px){.sb{display:none}}
+.scr{position:absolute;inset:0;display:flex;flex-direction:column;background:#fff}
+.scr[hidden]{display:none}
+/* ---------- Фильтры ---------- */
+.fh{height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 12px 0 8px;border-bottom:1px solid #e7eaf0;flex:none;position:relative}
+.fh h1{position:absolute;left:0;right:0;text-align:center;font-size:17px;font-weight:600;pointer-events:none}
+.fh .x{width:40px;height:40px;display:grid;place-items:center;color:#0468ff;position:relative;z-index:1}
+.fh .rs{color:#0468ff;font-size:17px;position:relative;z-index:1;padding:8px 4px}
+.fb{flex:1;overflow-y:auto;background:#f3f5f8;scrollbar-width:none}
+.fb::-webkit-scrollbar{display:none}
+.grp{background:#fff;padding:0 16px}
+.grp.first{border-radius:0 0 20px 20px;padding-bottom:24px}
+.sec{background:#fff;border-radius:20px;margin-top:8px;padding:24px 16px}
+.sec h2{font-size:22px;line-height:28px;font-weight:700;margin-bottom:16px}
+.sec h3{font-size:16px;line-height:20px;font-weight:600;margin:20px 0 10px}
+.sec h2+h3{margin-top:0}
+.sec .note{font-size:14px;color:#6f7888;margin:-10px 0 14px}
+.lbl{font-size:15px;color:#0d162e;margin:20px 0 10px}
+.ach{display:flex;flex-wrap:wrap;gap:8px;padding:14px 0 16px;border-bottom:1px solid #e7eaf0}
+.ach button{display:flex;gap:8px;align-items:center;height:32px;padding:0 10px 0 12px;border-radius:99px;background:#e6f0ff;font-size:15px}
+.ach button svg{color:#5b6b8c}
+.chs{display:flex;flex-wrap:wrap;gap:8px}
+.chs.row{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-16px;padding-right:16px}
+.chs.row::-webkit-scrollbar{display:none}
+.ch{flex:none;height:44px;padding:0 15px;border-radius:10px;box-shadow:inset 0 0 0 1px #d0d8e9;font-size:16px;display:flex;align-items:center;justify-content:center;background:#fff}
+.ch.sq{min-width:44px;padding:0 12px}
+.ch[aria-pressed=true]{background:#e6f0ff;box-shadow:inset 0 0 0 1.5px #0468ff}
+.two{display:flex;gap:8px}
+.inp{flex:1;height:44px;border-radius:10px;background:#f3f5f8;display:flex;align-items:center;padding:0 12px;gap:6px}
+.inp input{flex:1;border:0;background:none;outline:none;font-size:16px;width:100%;color:#0d162e}
+.inp input::placeholder{color:#8f99ab}
+.inp i{font-style:normal;color:#0d162e}
+.inp:focus-within{box-shadow:inset 0 0 0 1.5px #2178fd;background:#fff}
+.mt8{margin-top:8px}
+.rowl{display:flex;align-items:center;gap:14px;padding:12px 0;width:100%}
+.rowl .ic{width:28px;height:28px;border-radius:6px;background:#0468ff;color:#fff;display:grid;place-items:center}
+.rowl b{display:block;font-weight:400;font-size:17px}
+.rowl span{display:block;font-size:14px;color:#6f7888;margin-top:2px}
+.rowl .ch2{margin-left:auto;color:#8f99ab}
+.rowl+.rowl{border-top:1px solid #e7eaf0}
+.tg{display:flex;align-items:center;gap:12px;padding:12px 0;min-height:56px}
+.tg div{flex:1}
+.tg b{display:block;font-weight:400;font-size:16px;line-height:21px}
+.tg span{display:block;font-size:14px;line-height:18px;color:#6f7888;margin-top:2px}
+.sw{appearance:none;-webkit-appearance:none;width:51px;height:31px;border-radius:99px;background:#e6f0ff;position:relative;flex:none;cursor:pointer;margin:0;transition:background .2s}
+.sw::after{content:"";position:absolute;left:2px;top:2px;width:27px;height:27px;border-radius:99px;background:#fff;box-shadow:0 2px 6px #0003;transition:transform .2s}
+.sw:checked{background:#0468ff}.sw:checked::after{transform:translateX(20px)}
+.addw{display:flex;gap:8px}
+.addw .plus{width:44px;height:44px;border-radius:10px;background:#e3e6ed;color:#8f99ab;display:grid;place-items:center;font-size:24px;line-height:1}
+.addw .plus.on{background:#0468ff;color:#fff}
+.words{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.words:empty{display:none}
+.words button{height:30px;padding:0 10px;border-radius:99px;background:#e6f0ff;font-size:14px;display:flex;gap:6px;align-items:center}
+.sel{width:100%;height:44px;border-radius:10px;background:#f3f5f8;border:0;padding:0 12px;font-size:16px;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%230468ff' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+.ff{flex:none;padding:12px 16px 8px;background:#fff;box-shadow:0 -1px 0 #e7eaf0}
+.big{width:100%;height:52px;border-radius:12px;background:#0468ff;color:#fff;font-weight:600;font-size:17px;display:flex;align-items:center;justify-content:center}
+.big[disabled]{background:#e3e6ed;color:#8f99ab;cursor:default}
+.big2{width:100%;height:48px;border-radius:12px;background:#e6f0ff;color:#0661ec;font-weight:600;font-size:17px;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:8px}
+.home{height:22px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px}
+.home i{width:134px;height:5px;border-radius:9px;background:#0d162e}
+@media (max-width:760px){.home{display:none}.ff{padding-bottom:calc(8px + env(safe-area-inset-bottom))}}
+/* под-экраны: расположение, время в пути */
+.sub .fb{background:#fff;padding:8px 16px 24px}
+.sub .srch{margin:8px 0 16px}
+/* ---------- Выдача ---------- */
+.rh{flex:none;background:#fff;padding:4px 12px 10px;display:flex;gap:8px;align-items:center;box-shadow:0 1px 0 #eef1f7;position:relative;z-index:2}
+.rh .bk{width:36px;height:40px;display:grid;place-items:center;color:#0468ff}
+.rh .q{flex:1;height:44px;border-radius:12px;background:#f3f5f8;padding:4px 12px;display:flex;flex-direction:column;justify-content:center}
+.rh .q b{font-size:15px;line-height:19px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rh .q span{font-size:13px;line-height:16px;color:#697797;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rh .fl{width:44px;height:44px;border-radius:12px;background:#f3f5f8;display:grid;place-items:center;color:#0468ff;position:relative}
+.rh .fl em{position:absolute;top:4px;right:4px;min-width:16px;height:16px;border-radius:9px;background:#0468ff;color:#fff;font:600 11px/16px system-ui;font-style:normal;text-align:center;padding:0 4px}
+.rb{flex:1;overflow-y:auto;background:#fff;scrollbar-width:none}
+.rb::-webkit-scrollbar{display:none}
+.rcnt{padding:16px 16px 0;font-size:15px;font-weight:600}
+.empty{padding:60px 24px;text-align:center}
+.empty b{display:block;font-size:20px;margin-bottom:8px}
+.empty p{color:#697797;margin-bottom:20px}
+.empty .big{max-width:260px;margin:0 auto}
+/* значок «Простая сделка» в сниппете */
+.asis__chip.asis__chip--simple{background:#d8f3cc;color:#229a02}
+.asis__chip--simple svg{width:16px;height:16px}
+.toast{position:absolute;left:16px;right:16px;bottom:120px;background:#212c46;color:#fff;border-radius:12px;padding:12px 16px;font-size:15px;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none;z-index:50}
+.toast.on{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<div class="stage"><div class="phone" id="phone">
+
+<!-- ================= ФИЛЬТРЫ ================= -->
+<section class="scr" id="filters" aria-label="Фильтры">
+ <div class="sb"><span>9:41</span><span style="display:flex"><svg width="68" height="12" viewBox="0 0 68 12" aria-hidden="true"><g fill="#000"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/><path d="M30 3.2a9 9 0 0 1 11 0l-1.3 1.4a7 7 0 0 0-8.4 0zM32.4 5.8a5.5 5.5 0 0 1 6.2 0l-1.3 1.4a3.6 3.6 0 0 0-3.6 0zM35.5 11 34 9.4a2.2 2.2 0 0 1 3 0z"/><rect x="45.5" y=".5" width="20" height="11" rx="3" fill="none" stroke="#000" opacity=".4"/><rect x="47.5" y="2.5" width="16" height="7" rx="1.5"/></g></svg></span></div>
+ <header class="fh"><button class="x" id="fclose" aria-label="Закрыть"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M3 3l16 16M19 3L3 19" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><h1>Фильтры</h1><button class="rs" id="freset">Сбросить</button></header>
+ <div class="fb" id="fbody">
+  <div class="grp first">
+   <div class="ach" id="ach"></div>
+   <div class="chs" style="padding-top:20px" data-one="deal"><button class="ch" data-v="buy">Купить</button><button class="ch" data-v="rent">Снять</button><button class="ch" data-v="build">Построить дом</button></div>
+   <p class="lbl">Тип недвижимости</p>
+   <div class="chs" data-one="type"><button class="ch" data-v="flat">Квартира</button><button class="ch" data-v="room">Комната</button><button class="ch" data-v="house">Дом, участок, таунхаус</button><button class="ch" data-v="garage">Гараж</button><button class="ch" data-v="commercial">Коммерческая</button></div>
+   <p class="lbl">Тип жилья</p>
+   <div class="chs" data-many="kind"><button class="ch" data-v="new">Новостройки</button><button class="ch" data-v="sec">Вторичка</button></div>
+   <div style="height:1px;background:#e7eaf0;margin:24px 0 4px"></div>
+   <p class="lbl" style="margin-top:16px;margin-bottom:0">Расположение</p>
+   <button class="rowl" id="openLoc"><span class="ic"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0a6 6 0 0 0-6 6c0 4.5 6 10 6 10s6-5.5 6-10a6 6 0 0 0-6-6Zm0 8.5A2.5 2.5 0 1 1 8 3.5a2.5 2.5 0 0 1 0 5Z"/></svg></span><div><b>Санкт-Петербург</b><span id="locSub">Метро, район, адрес, шоссе, ЖК</span></div><svg class="ch2" width="10" height="16" viewBox="0 0 10 16" fill="none"><path d="M2 2l6 6-6 6" stroke="currentColor" stroke-width="2"/></svg></button>
+   <button class="rowl" id="openTime"><span class="ic"><svg width="18" height="16" viewBox="0 0 18 16" fill="none"><rect x="1" y="1" width="16" height="5" rx="2.5" stroke="#fff" stroke-width="1.8"/><rect x="1" y="10" width="16" height="5" rx="2.5" stroke="#fff" stroke-width="1.8"/></svg></span><div><b>Время в пути</b><span id="timeSub" hidden></span></div><svg class="ch2" width="10" height="16" viewBox="0 0 10 16" fill="none"><path d="M2 2l6 6-6 6" stroke="currentColor" stroke-width="2"/></svg></button>
+   <div class="two" style="margin-top:12px"><label class="inp"><input data-num="priceFrom" inputmode="numeric" placeholder="Цена от" aria-label="Цена от"><i>₽</i></label><label class="inp"><input data-num="priceTo" inputmode="numeric" placeholder="до" aria-label="Цена до"><i>₽</i></label></div>
+   <div class="chs mt8" style="margin-top:12px" data-one="priceMode"><button class="ch" data-v="total">За всё</button><button class="ch" data-v="sqm">За м²</button></div>
+   <p class="lbl">Комнат в квартире</p>
+   <div class="chs row" data-many="rooms"><button class="ch" data-v="0">Студия</button><button class="ch sq" data-v="1">1</button><button class="ch sq" data-v="2">2</button><button class="ch sq" data-v="3">3</button><button class="ch sq" data-v="4">4</button><button class="ch sq" data-v="5">5</button><button class="ch sq" data-v="6">6+</button></div>
+   <label class="tg" style="margin-top:12px"><div><b>Только от собственника</b></div><input type="checkbox" class="sw" data-bool="owner"></label>
+   <label class="tg" id="simpleRow"><div><b>Только простые сделки</b><span>Один собственник 5 лет и дольше, прямая продажа без обременений</span></div><input type="checkbox" class="sw" data-bool="simple"></label>
+  </div>
+
+  <div class="sec"><h2>Ремонт</h2>
+   <h3>Определим по фото</h3><div class="chs" data-many="repPhoto"><button class="ch" data-v="good">Хороший</button><button class="ch" data-v="grandma">Бабушкин</button></div>
+   <h3>Указан в объявлении</h3><div class="chs" data-many="repDecl"><button class="ch" data-v="Косметический">Косметический</button><button class="ch" data-v="Евроремонт">Евроремонт</button><button class="ch" data-v="Дизайнерский">Дизайнерский</button><button class="ch" data-v="Без ремонта">Без ремонта</button></div>
+  </div>
+  <div class="sec"><h2>Площадь</h2>
+   <h3>Общая</h3><div class="two"><label class="inp"><input data-num="areaFrom" inputmode="decimal" placeholder="от"><i>м²</i></label><label class="inp"><input data-num="areaTo" inputmode="decimal" placeholder="до"><i>м²</i></label></div>
+   <h3>Кухня</h3><div class="two"><label class="inp"><input data-num="kitFrom" inputmode="decimal" placeholder="от"><i>м²</i></label><label class="inp"><input data-num="kitTo" inputmode="decimal" placeholder="до"><i>м²</i></label></div>
+   <h3>Жилая</h3><div class="two"><label class="inp"><input data-num="livFrom" inputmode="decimal" placeholder="от"><i>м²</i></label><label class="inp"><input data-num="livTo" inputmode="decimal" placeholder="до"><i>м²</i></label></div>
+  </div>
+  <div class="sec"><h2>Условия продажи</h2>
+   <div class="chs" data-many="sale"><button class="ch" data-v="free">Свободная продажа</button><button class="ch" data-v="alt">Альтернативная продажа</button></div>
+  </div>
+  <div class="sec"><h2>Планировка</h2>
+   <label class="tg"><div><b>Только с кухней-гостиной</b></div><input type="checkbox" class="sw" data-bool="kl"></label>
+   <label class="tg"><div><b>Только изолированные комнаты</b></div><input type="checkbox" class="sw" data-bool="iso"></label>
+   <label class="tg"><div><b>Есть схема планировки</b></div><input type="checkbox" class="sw" data-bool="layout"></label>
+  </div>
+  <div class="sec"><h2>Апартаменты</h2><p class="note">Юридически это нежилое помещение: прописаться не получится</p>
+   <div class="chs" data-opt="apart"><button class="ch" data-v="hide">Не показывать</button><button class="ch" data-v="only">Только апартаменты</button></div>
+  </div>
+  <div class="sec"><h2>Этаж</h2>
+   <div class="two"><label class="inp"><input data-num="floorFrom" inputmode="numeric" placeholder="от"></label><label class="inp"><input data-num="floorTo" inputmode="numeric" placeholder="до"></label></div>
+   <div class="chs mt8" style="margin-top:12px" data-many="floorOpt"><button class="ch" data-v="notFirst">Не первый</button><button class="ch" data-v="notLast">Не последний</button><button class="ch" data-v="onlyLast">Только последний</button></div>
+   <h3>Сколько этажей в доме</h3><div class="two"><label class="inp"><input data-num="floorsFrom" inputmode="numeric" placeholder="от"></label><label class="inp"><input data-num="floorsTo" inputmode="numeric" placeholder="до"></label></div>
+  </div>
+  <div class="sec"><h2>Высота потолков</h2>
+   <div class="chs" data-opt="ceil"><button class="ch" data-v="2.5">от 2,5 м</button><button class="ch" data-v="2.7">от 2,7 м</button><button class="ch" data-v="3">от 3 м</button><button class="ch" data-v="3.5">от 3,5 м</button><button class="ch" data-v="4">от 4 м</button></div>
+  </div>
+  <div class="sec"><h2>Комфорт</h2>
+   <h3>Балкон</h3><div class="chs" data-many="balcony"><button class="ch" data-v="Балкон">Обычный</button><button class="ch" data-v="Лоджия">Лоджия</button></div>
+   <h3>Кухонная плита</h3><div class="chs" data-many="stove"><button class="ch" data-v="Газовая">Газовая</button><button class="ch" data-v="Электрическая">Электрическая</button></div>
+   <h3>Санузел</h3><div class="chs" data-many="bath"><button class="ch" data-v="Совмещённый">Совмещённый</button><button class="ch" data-v="Раздельный">Раздельный</button><button class="ch" data-v="Несколько">Несколько</button></div>
+   <h3>Вид из окна</h3><div class="chs" data-many="view"><button class="ch" data-v="двор">Во двор</button><button class="ch" data-v="улицу">На улицу</button></div>
+   <h3>Лифт</h3><div class="chs" data-many="lift"><button class="ch" data-v="any">Обычный</button><button class="ch" data-v="freight">Грузовой</button></div>
+   <h3>Парковка</h3><div class="chs" data-many="parking"><button class="ch" data-v="Подземная">Подземная</button><button class="ch" data-v="Наземная">Наземная</button><button class="ch" data-v="На крыше">На крыше</button><button class="ch" data-v="Многоуровневая">Многоуровневая</button></div>
+  </div>
+  <div class="sec"><h2>Доступная среда</h2>
+   <div class="chs" data-many="access"><button class="ch" data-v="ramp">Есть пандус</button><button class="ch" data-v="wheel">Доступно для людей на колясках</button></div>
+  </div>
+  <div class="sec"><h2>Дом</h2>
+   <h3>Год постройки</h3><div class="two"><label class="inp"><input data-num="yearFrom" inputmode="numeric" placeholder="от"></label><label class="inp"><input data-num="yearTo" inputmode="numeric" placeholder="до"></label></div>
+   <h3>Дома под снос</h3><div class="chs" data-opt="demol"><button class="ch" data-v="hide">Не показывать</button><button class="ch" data-v="only">Только под снос</button></div>
+   <h3>Материал дома</h3><div class="chs" data-many="material"><button class="ch" data-v="Панельный">Панельный</button><button class="ch" data-v="Кирпичный">Кирпичный</button><button class="ch" data-v="Монолитный">Монолитный</button><button class="ch" data-v="Блочный">Блочный</button><button class="ch" data-v="Кирпично-монолитный">Кирпично-монолитный</button></div>
+  </div>
+  <div class="sec"><h2>Доли</h2>
+   <div class="chs" data-opt="share"><button class="ch" data-v="hide">Не показывать</button><button class="ch" data-v="only">Только доли</button></div>
+  </div>
+  <div class="sec"><h2>Торги и залоговая недвижимость</h2>
+   <div class="chs" data-opt="auction"><button class="ch" data-v="hide">Не показывать</button><button class="ch" data-v="only">Только торги и залоговая</button></div>
+  </div>
+  <div class="sec"><h2>Поиск по описанию</h2>
+   <h3 style="font-weight:400;font-size:15px">Включить в поиск</h3>
+   <div class="addw"><label class="inp"><input id="inclIn" placeholder="Например: срочно" enterkeyhint="done"></label><button class="plus" id="inclAdd" aria-label="Добавить слово">+</button></div><div class="words" id="inclW"></div>
+   <h3 style="font-weight:400;font-size:15px">Исключить из поиска</h3>
+   <div class="addw"><label class="inp"><input id="exclIn" placeholder="Например: переуступка" enterkeyhint="done"></label><button class="plus" id="exclAdd" aria-label="Добавить слово">+</button></div><div class="words" id="exclW"></div>
+  </div>
+  <div class="sec" style="margin-bottom:8px"><h2>Время публикации</h2>
+   <select class="sel" id="pub" aria-label="Время публикации"><option value="any">Любое</option><option value="1">За сутки</option><option value="7">За неделю</option><option value="30">За месяц</option></select>
+  </div>
+ </div>
+ <footer class="ff"><button class="big" id="show"></button><button class="big2" id="save"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M9 3.5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11Z" stroke="currentColor" stroke-width="2"/><path d="m13 13 4 4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M6.2 7.4c0-.8.6-1.4 1.4-1.4.6 0 1 .3 1.4.8.4-.5.8-.8 1.4-.8.8 0 1.4.6 1.4 1.4 0 1.5-2.8 3.2-2.8 3.2S6.2 8.9 6.2 7.4Z" fill="currentColor"/></svg>Сохранить поиск</button><div class="home"><i></i></div></footer>
+</section>
+
+<!-- ================= РАСПОЛОЖЕНИЕ ================= -->
+<section class="scr sub" id="loc" hidden aria-label="Расположение">
+ <div class="sb"><span>9:41</span><span style="display:flex"><svg width="68" height="12" viewBox="0 0 68 12" aria-hidden="true"><g fill="#000"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/><path d="M30 3.2a9 9 0 0 1 11 0l-1.3 1.4a7 7 0 0 0-8.4 0zM32.4 5.8a5.5 5.5 0 0 1 6.2 0l-1.3 1.4a3.6 3.6 0 0 0-3.6 0zM35.5 11 34 9.4a2.2 2.2 0 0 1 3 0z"/><rect x="45.5" y=".5" width="20" height="11" rx="3" fill="none" stroke="#000" opacity=".4"/><rect x="47.5" y="2.5" width="16" height="7" rx="1.5"/></g></svg></span></div>
+ <header class="fh"><button class="x" data-back aria-label="Назад"><svg width="12" height="20" viewBox="0 0 12 20" fill="none"><path d="M10 2 2 10l8 8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h1>Санкт-Петербург</h1><button class="rs" id="locReset">Сбросить</button></header>
+ <div class="fb">
+  <label class="inp srch"><input id="locQ" placeholder="Метро или район"></label>
+  <p class="lbl" style="margin-top:0">Районы</p><div class="chs" id="dists"></div>
+  <p class="lbl">Метро</p><div class="chs" id="metros"></div>
+ </div>
+ <footer class="ff"><button class="big" data-back>Готово</button><div class="home"><i></i></div></footer>
+</section>
+
+<!-- ================= ВРЕМЯ В ПУТИ ================= -->
+<section class="scr sub" id="time" hidden aria-label="Время в пути">
+ <div class="sb"><span>9:41</span><span style="display:flex"><svg width="68" height="12" viewBox="0 0 68 12" aria-hidden="true"><g fill="#000"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/><path d="M30 3.2a9 9 0 0 1 11 0l-1.3 1.4a7 7 0 0 0-8.4 0zM32.4 5.8a5.5 5.5 0 0 1 6.2 0l-1.3 1.4a3.6 3.6 0 0 0-3.6 0zM35.5 11 34 9.4a2.2 2.2 0 0 1 3 0z"/><rect x="45.5" y=".5" width="20" height="11" rx="3" fill="none" stroke="#000" opacity=".4"/><rect x="47.5" y="2.5" width="16" height="7" rx="1.5"/></g></svg></span></div>
+ <header class="fh"><button class="x" data-back aria-label="Назад"><svg width="12" height="20" viewBox="0 0 12 20" fill="none"><path d="M10 2 2 10l8 8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h1>Время в пути</h1><button class="rs" id="timeReset">Сбросить</button></header>
+ <div class="fb">
+  <p class="lbl" style="margin-top:8px">До метро</p>
+  <div class="chs" data-opt="metroMax"><button class="ch" data-v="5">До 5 мин.</button><button class="ch" data-v="10">До 10 мин.</button><button class="ch" data-v="15">До 15 мин.</button><button class="ch" data-v="20">До 20 мин.</button></div>
+  <p class="lbl">Как добираться</p>
+  <div class="chs" data-opt="metroHow"><button class="ch" data-v="walk">Пешком</button><button class="ch" data-v="any">На транспорте</button></div>
+ </div>
+ <footer class="ff"><button class="big" data-back>Готово</button><div class="home"><i></i></div></footer>
+</section>
+
+<!-- ================= ВЫДАЧА ================= -->
+<section class="scr" id="results" hidden aria-label="Выдача">
+ <div class="sb"><span>9:41</span><span style="display:flex"><svg width="68" height="12" viewBox="0 0 68 12" aria-hidden="true"><g fill="#000"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/><path d="M30 3.2a9 9 0 0 1 11 0l-1.3 1.4a7 7 0 0 0-8.4 0zM32.4 5.8a5.5 5.5 0 0 1 6.2 0l-1.3 1.4a3.6 3.6 0 0 0-3.6 0zM35.5 11 34 9.4a2.2 2.2 0 0 1 3 0z"/><rect x="45.5" y=".5" width="20" height="11" rx="3" fill="none" stroke="#000" opacity=".4"/><rect x="47.5" y="2.5" width="16" height="7" rx="1.5"/></g></svg></span></div>
+ <header class="rh"><button class="bk" id="rback" aria-label="К фильтрам"><svg width="12" height="20" viewBox="0 0 12 20" fill="none"><path d="M10 2 2 10l8 8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button class="q" id="rq"><b>Санкт-Петербург</b><span id="rsum"></span></button>
+  <button class="fl" id="rfl" aria-label="Фильтры"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 5h9M16 5h1M3 15h1M8 15h9M3 10h5M12 10h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="14" cy="5" r="2" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="15" r="2" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="10" r="2" stroke="currentColor" stroke-width="2"/></svg><em id="rbadge" hidden></em></button></header>
+ <div class="rb" id="rscroll"><p class="rcnt" id="rcount"></p><div id="results-list"></div></div>
+</section>
+<div class="toast" id="toast" role="status"></div>
+</div></div>
+
+<script src="data.js"></script>
+<script src="legal.js"></script>
+<script src="common.js"></script>
+<script>window.App={session:{variant:'asis'},track:null};</script>
+<script src="snip/js/format.js"></script>
+<script src="snip/js/icons.js"></script>
+<script>
+// cards.js берёт из App ещё и priceMetric, computeResults, pinSheetRef — для as is они не нужны
+Object.assign(window.App,{priceMetric:()=>0,computeResults:()=>[],pinSheetRef:null,openCardStub:(item)=>openCard(item.id)});
+</script>
+<script src="snip/js/cards.js"></script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const {pl,num}=window.U;
+const toastEl=$('#toast');let tt;
+const toast=m=>{toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('on'),2200)};
+
+// ---------- Данные ----------
+const ALL=window.LISTINGS.map(x=>({...x,simple:window.Legal.isSimple(x),desc:window.U.describe(x),ppsqm:Math.round(x.price/x.area)}));
+
+// ---------- Состояние фильтров ----------
+const EMPTY={deal:'buy',type:'flat',kind:[],districts:[],metros:[],metroMax:null,metroHow:null,priceFrom:null,priceTo:null,priceMode:'total',rooms:[],owner:false,simple:false,
+ repPhoto:[],repDecl:[],areaFrom:null,areaTo:null,kitFrom:null,kitTo:null,livFrom:null,livTo:null,sale:[],kl:false,iso:false,layout:false,apart:null,
+ floorFrom:null,floorTo:null,floorOpt:[],floorsFrom:null,floorsTo:null,ceil:null,balcony:[],stove:[],bath:[],view:[],lift:[],parking:[],access:[],
+ yearFrom:null,yearTo:null,demol:null,material:[],share:null,auction:null,incl:[],excl:[],pub:'any'};
+// Пресет теста — как на скринах: Купить · Квартира · Вторичка · СПб · до 15 млн · 2 комнаты
+const PRESET={...EMPTY,kind:['sec'],priceTo:15000000,rooms:['2']};
+const clone=o=>JSON.parse(JSON.stringify(o));
+let F=clone(PRESET);
+try{const s=sessionStorage.getItem('legalTestF');if(s)F={...clone(EMPTY),...JSON.parse(s)}}catch(e){}
+const persist=()=>{try{sessionStorage.setItem('legalTestF',JSON.stringify(F))}catch(e){}};
+
+// ---------- Фильтрация ----------
+const inR=(v,a,b)=>(a==null||v>=a)&&(b==null||v<=b);
+function match(x){
+ if(F.deal!=='buy'||F.type!=='flat')return false;
+ if(F.kind.length&&!F.kind.includes('sec'))return false;
+ if(F.districts.length||F.metros.length){if(!(F.districts.includes(x.district)||F.metros.includes(x.metro)))return false}
+ if(F.metroMax&&x.metroMin>+F.metroMax)return false;
+ if(F.metroHow==='walk'&&x.metroTransport!=='walk')return false;
+ if(!inR(F.priceMode==='sqm'?x.ppsqm:x.price,F.priceFrom,F.priceTo))return false;
+ if(F.rooms.length){const r=x.rooms==null?'0':x.rooms>=6?'6':String(x.rooms);if(!F.rooms.includes(r))return false}
+ if(F.owner&&!x.isByHomeowner)return false;
+ if(F.simple&&!x.simple)return false;
+ if(F.repPhoto.length&&!F.repPhoto.includes(x.repairPhoto))return false;
+ if(F.repDecl.length&&!F.repDecl.includes(x.repair))return false;
+ if(!inR(x.area,F.areaFrom,F.areaTo)||!inR(x.kitchen,F.kitFrom,F.kitTo)||!inR(x.living,F.livFrom,F.livTo))return false;
+ if(F.sale.length&&!F.sale.includes(x.legal.sale))return false;
+ if(F.kl&&!x.kitchenLiving)return false;if(F.iso&&!x.isolated)return false;if(F.layout&&!x.hasLayout)return false;
+ if(F.apart==='hide'&&x.isApartments)return false;if(F.apart==='only'&&!x.isApartments)return false;
+ if(!inR(x.floor,F.floorFrom,F.floorTo))return false;
+ if(F.floorOpt.includes('notFirst')&&x.floor===1)return false;
+ if(F.floorOpt.includes('notLast')&&x.floor===x.floorsTotal)return false;
+ if(F.floorOpt.includes('onlyLast')&&x.floor!==x.floorsTotal)return false;
+ if(!inR(x.floorsTotal,F.floorsFrom,F.floorsTo))return false;
+ if(F.ceil&&x.ceiling<+F.ceil)return false;
+ if(F.balcony.length&&!F.balcony.includes(x.balcony))return false;
+ if(F.stove.length&&!F.stove.includes(x.stove))return false;
+ if(F.bath.length&&!F.bath.includes(x.bathroom))return false;
+ if(F.view.length&&!F.view.some(v=>x.view.includes(v)))return false;
+ if(F.lift.includes('any')&&x.lift==='Нет')return false;
+ if(F.lift.includes('freight')&&!/груз/.test(x.lift))return false;
+ if(F.parking.length&&!F.parking.includes(x.parking))return false;
+ if(F.access.includes('ramp')&&!x.ramp)return false;if(F.access.includes('wheel')&&!x.wheelchair)return false;
+ if(!inR(x.buildYear,F.yearFrom,F.yearTo))return false;
+ if(F.demol==='only'&&!x.demolition)return false;
+ if(F.material.length&&!F.material.includes(x.material))return false;
+ if(F.share==='hide'&&x.isShare)return false;if(F.share==='only'&&!x.isShare)return false;
+ if(F.auction==='only'&&!x.auction)return false;
+ const d=x.desc.toLowerCase();
+ if(F.incl.length&&!F.incl.every(w=>d.includes(w.toLowerCase())))return false;
+ if(F.excl.some(w=>d.includes(w.toLowerCase())))return false;
+ if(F.pub!=='any'&&x.addedDaysAgo>=+F.pub)return false;
+ return true;
+}
+const results=()=>ALL.filter(match);
+
+// ---------- Подписи активных фильтров (чипсы сверху) ----------
+const mln=n=>{const m=n/1e6;return (Number.isInteger(m)?m:m.toFixed(1).replace('.',','))+' млн'};
+const money=n=>F.priceMode==='sqm'?num(n)+' ₽/м²':n>=1e6?mln(n):num(n)+' ₽';
+function chips(){
+ const c=[];
+ if(F.priceFrom!=null||F.priceTo!=null)c.push(['price',F.priceFrom!=null&&F.priceTo!=null?`${money(F.priceFrom)}–${money(F.priceTo)}`:F.priceTo!=null?`До ${money(F.priceTo)}`:`От ${money(F.priceFrom)}`]);
+ if(F.rooms.length){const r=F.rooms.filter(v=>v!=='0').map(v=>v==='6'?'6+':v);const s=(F.rooms.includes('0')?['Студия']:[]).concat(r.length?[r.join(', ')+' '+(r.length===1&&r[0]!=='6+'?pl(+r[0],'комната','комнаты','комнат'):'комн.')]:[]);c.push(['rooms',s.join(', ')])}
+ if(F.districts.length||F.metros.length)c.push(['loc',[...F.districts.map(d=>d+' р-н'),...F.metros].slice(0,2).join(', ')+(F.districts.length+F.metros.length>2?' и ещё '+(F.districts.length+F.metros.length-2):'')]);
+ if(F.metroMax||F.metroHow)c.push(['time',(F.metroMax?`До ${F.metroMax} мин.`:'До метро')+(F.metroHow==='walk'?' пешком':F.metroHow?' на транспорте':'')]);
+ if(F.owner)c.push(['owner','От собственника']);
+ if(F.simple)c.push(['simple','Простая сделка']);
+ const G=[['repPhoto','Ремонт по фото'],['repDecl','Ремонт'],['sale','Условия продажи'],['floorOpt','Этаж'],['balcony','Балкон'],['stove','Плита'],['bath','Санузел'],['view','Вид из окна'],['lift','Лифт'],['parking','Парковка'],['access','Доступная среда'],['material','Материал дома']];
+ G.forEach(([k,t])=>{if(F[k].length)c.push([k,t])});
+ if(F.areaFrom!=null||F.areaTo!=null||F.kitFrom!=null||F.kitTo!=null||F.livFrom!=null||F.livTo!=null)c.push(['area','Площадь']);
+ if(F.floorFrom!=null||F.floorTo!=null||F.floorsFrom!=null||F.floorsTo!=null)c.push(['floors','Этажность']);
+ if(F.yearFrom!=null||F.yearTo!=null)c.push(['year','Год постройки']);
+ if(F.kl||F.iso||F.layout)c.push(['plan','Планировка']);
+ [['apart','Апартаменты'],['ceil','Потолки'],['demol','Дома под снос'],['share','Доли'],['auction','Торги']].forEach(([k,t])=>{if(F[k])c.push([k,t])});
+ if(F.incl.length||F.excl.length)c.push(['words','Поиск по описанию']);
+ if(F.pub!=='any')c.push(['pub',$('#pub').selectedOptions[0].text]);
+ if(F.kind.length)c.push(['kind',F.kind.map(k=>k==='sec'?'Вторичка':'Новостройки').join(', ')]);
+ return c;
+}
+function clearGroup(k){
+ const m={price:['priceFrom','priceTo'],area:['areaFrom','areaTo','kitFrom','kitTo','livFrom','livTo'],floors:['floorFrom','floorTo','floorsFrom','floorsTo'],year:['yearFrom','yearTo'],plan:['kl','iso','layout'],words:['incl','excl'],loc:['districts','metros'],time:['metroMax','metroHow']};
+ (m[k]||[k]).forEach(f=>F[f]=clone(EMPTY[f]));
+}
+
+// ---------- Отрисовка фильтров ----------
+const XI='<svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M1.5 1.5l9 9M10.5 1.5l-9 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+function sync(){
+ $$('[data-one]').forEach(g=>g.querySelectorAll('.ch').forEach(b=>b.setAttribute('aria-pressed',F[g.dataset.one]===b.dataset.v)));
+ $$('[data-opt]').forEach(g=>g.querySelectorAll('.ch').forEach(b=>b.setAttribute('aria-pressed',F[g.dataset.opt]===b.dataset.v)));
+ $$('[data-many]').forEach(g=>g.querySelectorAll('.ch').forEach(b=>b.setAttribute('aria-pressed',F[g.dataset.many].includes(b.dataset.v))));
+ $$('[data-bool]').forEach(i=>i.checked=!!F[i.dataset.bool]);
+ $$('[data-num]').forEach(i=>{if(document.activeElement!==i)i.value=F[i.dataset.num]==null?'':(i.dataset.num.startsWith('price')?num(F[i.dataset.num]):String(F[i.dataset.num]).replace('.',','))});
+ $('#pub').value=F.pub;
+ const c=chips().filter(([k])=>k!=='kind');
+ $('#ach').innerHTML=c.map(([k,t])=>`<button data-k="${k}">${t}${XI}</button>`).join('');$('#ach').hidden=!c.length;
+ $('#ach').querySelectorAll('button').forEach(b=>b.onclick=()=>{clearGroup(b.dataset.k);update()});
+ const w=(id,arr,key)=>{$(id).innerHTML=arr.map((x,i)=>`<button data-i="${i}">${x}${XI}</button>`).join('');$(id).querySelectorAll('button').forEach(b=>b.onclick=()=>{F[key].splice(+b.dataset.i,1);update()})};
+ w('#inclW',F.incl,'incl');w('#exclW',F.excl,'excl');
+ const n=results().length;const sb=$('#show');
+ sb.disabled=!n;sb.textContent=n?`Смотреть ${n} ${pl(n,'объявление','объявления','объявлений')}`:'Нет подходящих объявлений';
+ const ls=[...F.districts.map(d=>d+' р-н'),...F.metros];$('#locSub').textContent=ls.length?ls.join(', '):'Метро, район, адрес, шоссе, ЖК';
+ const ts=chips().find(c=>c[0]==='time');$('#timeSub').hidden=!ts;$('#timeSub').textContent=ts?ts[1]:'';
+ renderLoc();
+}
+function update(){persist();sync()}
+$$('[data-one]').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('.ch');if(!b)return;F[g.dataset.one]=b.dataset.v;update()}));
+$$('[data-opt]').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('.ch');if(!b)return;F[g.dataset.opt]=F[g.dataset.opt]===b.dataset.v?null:b.dataset.v;update()}));
+$$('[data-many]').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('.ch');if(!b)return;const k=g.dataset.many,a=F[k],v=b.dataset.v;
+ const i=a.indexOf(v);if(i>=0)a.splice(i,1);else{a.push(v);if(k==='floorOpt'){if(v==='onlyLast')F[k]=a.filter(x=>x!=='notLast');if(v==='notLast')F[k]=a.filter(x=>x!=='onlyLast')}}update()}));
+$$('[data-bool]').forEach(i=>i.onchange=()=>{F[i.dataset.bool]=i.checked;update()});
+$$('[data-num]').forEach(i=>{const isP=i.dataset.num.startsWith('price');
+ i.oninput=()=>{let v=i.value.replace(isP?/\D/g:/[^\d,.]/g,'');if(isP){i.value=v?num(+v):''}const n=parseFloat(v.replace(',','.'));F[i.dataset.num]=isNaN(n)?null:n;update()};
+ i.onblur=()=>sync()});
+$('#pub').onchange=()=>{F.pub=$('#pub').value;update()};
+const addWord=(inp,btn,key)=>{const go=()=>{const v=$(inp).value.trim();if(!v)return;F[key].push(v);$(inp).value='';$(btn).classList.remove('on');update()};
+ $(btn).onclick=go;$(inp).onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();go()}};$(inp).oninput=()=>$(btn).classList.toggle('on',!!$(inp).value.trim())};
+addWord('#inclIn','#inclAdd','incl');addWord('#exclIn','#exclAdd','excl');
+$('#freset').onclick=()=>{F=clone(EMPTY);update();toast('Фильтры сброшены')};
+$('#save').onclick=()=>toast('Поиск сохранён. Пришлём уведомление о новых объявлениях');
+
+// ---------- Расположение ----------
+const DISTS=['Адмиралтейский','Василеостровский','Выборгский','Калининский','Кировский','Красногвардейский','Красносельский','Московский','Невский','Петроградский','Приморский','Фрунзенский','Центральный'];
+const METROS=[...new Set(ALL.map(x=>x.metro))].sort((a,b)=>a.localeCompare(b,'ru'));
+function renderLoc(){
+ const q=($('#locQ').value||'').trim().toLowerCase();
+ const mk=(arr,key)=>arr.filter(v=>!q||v.toLowerCase().includes(q)).map(v=>`<button class="ch" data-k="${key}" data-v="${v}" aria-pressed="${F[key].includes(v)}">${v}</button>`).join('');
+ $('#dists').innerHTML=mk(DISTS,'districts');$('#metros').innerHTML=mk(METROS,'metros');
+}
+$('#loc').addEventListener('click',e=>{const b=e.target.closest('.ch');if(!b)return;const a=F[b.dataset.k],i=a.indexOf(b.dataset.v);i>=0?a.splice(i,1):a.push(b.dataset.v);update()});
+$('#locQ').oninput=renderLoc;
+$('#locReset').onclick=()=>{clearGroup('loc');update()};
+$('#timeReset').onclick=()=>{clearGroup('time');update()};
+
+// ---------- Экраны ----------
+const show=id=>{$$('.scr').forEach(s=>s.hidden=s.id!==id)};
+$('#openLoc').onclick=()=>{show('loc');$('#loc .fb').scrollTop=0};
+$('#openTime').onclick=()=>show('time');
+$$('[data-back]').forEach(b=>b.onclick=()=>show('filters'));
+function openResults(){renderResults();show('results');$('#rscroll').scrollTop=0;history.replaceState(null,'','#results')}
+$('#show').onclick=()=>{if(!$('#show').disabled)openResults()};
+$('#fclose').onclick=openResults;
+const toFilters=()=>{show('filters');history.replaceState(null,'',location.pathname+location.search)};
+$('#rback').onclick=toFilters;$('#rfl').onclick=toFilters;$('#rq').onclick=toFilters;
+
+// ---------- Выдача ----------
+function toSnippet(x){
+ return {...x,dealType:'sale',propertyType:'flat',jk:null,agency:x.seller,isSuperAgent:x.superAgent,hasFurniture:false,avatar:null,
+  photos:x.photos.map(src=>({src,caption:null})),promoLabel:x.title,labels:x.goodPrice?['Хорошая цена']:[]};
+}
+const SHIELD='<svg viewBox="0 0 16 16" fill="none"><path d="M8 1 2.5 3v4.6c0 3.3 2.3 6.1 5.5 7.4 3.2-1.3 5.5-4.1 5.5-7.4V3L8 1Z" fill="currentColor"/><path d="m5.4 8 1.8 1.8 3.4-3.6" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function renderResults(){
+ const list=$('#results-list');list.innerHTML='';
+ const R=results();
+ $('#rcount').textContent=R.length?`Найдено ${R.length} ${pl(R.length,'объявление','объявления','объявлений')}`:'';
+ const c=chips();
+ const sum=[F.deal==='buy'?'Купить':'Снять',...c.filter(([k])=>['rooms','price'].includes(k)).map(([,t])=>t.toLowerCase())];
+ $('#rsum').textContent=sum.join(' · ');
+ const nb=c.filter(([k])=>k!=='kind').length;$('#rbadge').hidden=!nb;$('#rbadge').textContent=nb;
+ if(!R.length){list.innerHTML='<div class="empty"><b>Ничего не нашлось</b><p>Попробуйте изменить параметры поиска</p><button class="big" id="efix">Изменить фильтры</button></div>';$('#efix').onclick=toFilters;return}
+ R.forEach(x=>{
+  const card=window.App.createCardEl(toSnippet(x));
+  // Значок «Простая сделка» — только у простых сделок, первым в ряду значков
+  if(x.simple){
+   let row=card.querySelector('.asis__labels');
+   if(!row){row=document.createElement('div');row.className='card__labels asis__labels';card.querySelector('.asis__media').after(row)}
+   row.insertAdjacentHTML('afterbegin',`<span class="asis__chip asis__chip--simple">${SHIELD}Простая сделка</span>`);
+  }
+  card.querySelectorAll('.asis__btn--call').forEach(b=>b.onclick=e=>{e.stopPropagation();toast('Номер-заглушка: +7 900 000-00-00')});
+  card.querySelectorAll('.asis__btn--message').forEach(b=>b.onclick=e=>{e.stopPropagation();openCard(x.id)});
+  card.querySelectorAll('.card__gallery-btn').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();if(b.getAttribute('aria-label')==='В избранное')toast('Добавлено в избранное')}));
+  list.append(card);
+ });
+}
+function openCard(id){
+ try{sessionStorage.setItem('legalTestScroll',$('#rscroll').scrollTop)}catch(e){}
+ const ids=results().map(x=>x.id);
+ try{sessionStorage.setItem('legalTestIds',JSON.stringify(ids))}catch(e){}
+ location.href='card.html?id='+id;
+}
+
+// ---------- Старт: экран фильтров, а при возврате с карточки — выдача на том же месте ----------
+sync();
+if(location.hash==='#results'){renderResults();show('results');const s=+sessionStorage.getItem('legalTestScroll')||0;requestAnimationFrame(()=>$('#rscroll').scrollTop=s)}
+else show('filters');
+</script>
+</body>
+</html>
