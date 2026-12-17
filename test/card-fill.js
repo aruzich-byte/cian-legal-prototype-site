@@ -27,7 +27,11 @@
   if (!x.hasLayout) $('.galw .plan').remove();
   // Значок продавца
   const bdg = $('[data-module="badges"]');
-  if (!x.superAgent) bdg.remove();
+  // Значок «Простая сделка» под фото — как на выдаче, только у простых сделок
+  const simple = window.Legal.build(x).kind === 'simple';
+  if (!x.superAgent) bdg.innerHTML = '';
+  if (simple) bdg.insertAdjacentHTML('afterbegin', '<span class="badge">Простая сделка</span>');
+  if (!bdg.children.length) bdg.remove();
   // Цена
   const pr = $('[data-module="price"]');
   const ttl = pr.querySelector('p');
