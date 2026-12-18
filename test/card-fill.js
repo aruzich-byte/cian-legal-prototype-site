@@ -31,6 +31,8 @@
   const simple = window.Legal.build(x).kind === 'simple';
   if (!x.superAgent) bdg.innerHTML = '';
   if (simple) bdg.insertAdjacentHTML('afterbegin', '<span class="badge">Простая сделка</span>');
+  let typOn = false; try { typOn = sessionStorage.getItem('legalTestTypical') === '1' } catch (e) {}
+  if (typOn && window.Legal.build(x).kind === 'typical') bdg.insertAdjacentHTML('afterbegin', '<span class="badge b">Типовая сделка</span>');
   if (!bdg.children.length) bdg.remove();
   // Цена
   const pr = $('[data-module="price"]');
@@ -57,7 +59,7 @@
   routes[0].querySelector('svg').setAttribute('fill', color);
   routes[0].childNodes[1].textContent = x.metro;
   routes[0].querySelector('.t').lastChild.textContent = `${x.metroMin} мин`;
-  routes.slice(1).forEach((e) => e.remove());
+  routes.slice(x.metro ? 1 : 0).forEach((e) => e.remove());
   // Важно знать: собственники и обременения подставит блок, остальное — из объявления
   const hl = $$('[data-module="highlights"] .hl > div');
   hl[2].querySelector('p').textContent = x.material;
@@ -143,6 +145,6 @@
   const back = $('.hdr .ib[aria-label="Назад"]'); back.removeAttribute('data-toast');
   back.addEventListener('click', (e) => {
     if ($('#lsheet').classList.contains('on') || $('#chat').classList.contains('on')) { if ($('#chat').classList.contains('on')) $('#chat').classList.remove('on'); return; }
-    location.href = 'index.html#results';
+    location.href = 'search.html#results';
   });
 })();
