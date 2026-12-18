@@ -121,8 +121,13 @@
   $$('.sell p', cont)[0].textContent = isOwner ? 'Объект продаёт собственник' : 'Объект продаёт';
   // Чат и шторка контактов
   $('.chd b').textContent = x.seller;
-  $('.cad b').textContent = num(x.price) + ' ₽';
-  $('.cad .t2').textContent = `${x.rooms ? x.rooms + '-комн. ' + kind : 'Студия'}, ${area(x.area)}`;
+  const mln = x.price >= 1e6 ? String(Math.round(x.price / 1e5) / 10).replace('.', ',') + '\u00a0млн\u00a0₽' : num(x.price) + '\u00a0₽';
+  $('.cad b').textContent = `${x.rooms ? x.rooms + '-комн. ' + (x.isApartments ? 'апарт.' : 'кв.') : 'Студия'} · ${mln} · ${area(x.area)}`;
+  const rt = document.querySelector('.route');
+  if (x.metro && rt) {
+    const w = rt.querySelector('.t svg');
+    $('.cad .cm').innerHTML = rt.querySelector('svg').outerHTML + `<span>${x.metro}</span>` + (w ? w.outerHTML.replace('<svg', '<svg class="w"') : '') + `<span>${x.metroMin}\u00a0мин</span>`;
+  } else $('.cad .cm').textContent = x.street;
   $('#sheet h2').textContent = x.seller;
   $('#sheet .t2').textContent = role + (x.superAgent ? ' · суперагент' : '') + ' · в сети';
   $('#chimg').src = x.photos[0]; $('#chava').src = ava;
