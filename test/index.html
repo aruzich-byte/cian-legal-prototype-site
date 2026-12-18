@@ -148,7 +148,8 @@ svg{flex:none}
   </div>
   <div class="sec"><h2>Условия продажи</h2>
    <div class="chs" data-many="sale"><button class="ch" data-v="free">Свободная продажа</button><button class="ch" data-v="alt">Альтернативная продажа</button></div>
-   <label class="tg" style="margin-top:12px" id="simpleRow"><div><b>Только простые сделки</b><span>Один собственник 5 лет и дольше, прямая продажа без обременений</span></div><input type="checkbox" class="sw" data-bool="simple"></label>
+   <label class="tg" style="margin-top:12px" id="egrnRow"><div><b>Проверено в Росреестре</b><span>Циан проверил собственников и обременения по выписке</span></div><input type="checkbox" class="sw" data-bool="egrn"></label>
+   <label class="tg" id="simpleRow"><div><b>Только простые сделки</b><span>Один собственник 5 лет и дольше, прямая продажа без обременений</span></div><input type="checkbox" class="sw" data-bool="simple"></label>
   </div>
   <div class="sec"><h2>Планировка</h2>
    <label class="tg"><div><b>Только с кухней-гостиной</b></div><input type="checkbox" class="sw" data-bool="kl"></label>
@@ -254,10 +255,10 @@ const toastEl=$('#toast');let tt;
 const toast=m=>{toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('on'),2200)};
 
 // ---------- Данные ----------
-const ALL=window.LISTINGS.map(x=>({...x,simple:window.Legal.isSimple(x),desc:window.U.describe(x),ppsqm:Math.round(x.price/x.area)}));
+const ALL=window.LISTINGS.map(x=>({...x,simple:window.Legal.isSimple(x),egrn:!!(x.legal&&x.legal.src),desc:window.U.describe(x),ppsqm:Math.round(x.price/x.area)}));
 
 // ---------- Состояние фильтров ----------
-const EMPTY={deal:'buy',type:'flat',kind:[],districts:[],metros:[],metroMax:null,metroHow:null,priceFrom:null,priceTo:null,priceMode:'total',rooms:[],owner:false,simple:false,
+const EMPTY={deal:'buy',type:'flat',kind:[],districts:[],metros:[],metroMax:null,metroHow:null,priceFrom:null,priceTo:null,priceMode:'total',rooms:[],owner:false,egrn:false,simple:false,
  repPhoto:[],repDecl:[],areaFrom:null,areaTo:null,kitFrom:null,kitTo:null,livFrom:null,livTo:null,sale:[],kl:false,iso:false,layout:false,apart:null,
  floorFrom:null,floorTo:null,floorOpt:[],floorsFrom:null,floorsTo:null,ceil:null,balcony:[],stove:[],bath:[],view:[],lift:[],parking:[],access:[],
  yearFrom:null,yearTo:null,demol:null,material:[],share:null,auction:null,incl:[],excl:[],pub:'any'};
@@ -279,6 +280,7 @@ function match(x){
  if(!inR(F.priceMode==='sqm'?x.ppsqm:x.price,F.priceFrom,F.priceTo))return false;
  if(F.rooms.length){const r=x.rooms==null?'0':x.rooms>=6?'6':String(x.rooms);if(!F.rooms.includes(r))return false}
  if(F.owner&&!x.isByHomeowner)return false;
+ if(F.egrn&&!x.egrn)return false;
  if(F.simple&&!x.simple)return false;
  if(F.repPhoto.length&&!F.repPhoto.includes(x.repairPhoto))return false;
  if(F.repDecl.length&&!F.repDecl.includes(x.repair))return false;
@@ -323,6 +325,7 @@ function chips(){
  if(F.districts.length||F.metros.length)c.push(['loc',[...F.districts.map(d=>d+' р-н'),...F.metros].slice(0,2).join(', ')+(F.districts.length+F.metros.length>2?' и ещё '+(F.districts.length+F.metros.length-2):'')]);
  if(F.metroMax||F.metroHow)c.push(['time',(F.metroMax?`До ${F.metroMax} мин.`:'До метро')+(F.metroHow==='walk'?' пешком':F.metroHow?' на транспорте':'')]);
  if(F.owner)c.push(['owner','От собственника']);
+ if(F.egrn)c.push(['egrn','Проверено в Росреестре']);
  if(F.simple)c.push(['simple','Простая сделка']);
  const G=[['repPhoto','Ремонт по фото'],['repDecl','Ремонт'],['sale','Условия продажи'],['floorOpt','Этаж'],['balcony','Балкон'],['stove','Плита'],['bath','Санузел'],['view','Вид из окна'],['lift','Лифт'],['parking','Парковка'],['access','Доступная среда'],['material','Материал дома']];
  G.forEach(([k,t])=>{if(F[k].length)c.push([k,t])});
