@@ -285,9 +285,8 @@ function match(x){
  if(F.rooms.length){const r=x.rooms==null?'0':x.rooms>=6?'6':String(x.rooms);if(!F.rooms.includes(r))return false}
  if(F.owner&&!x.isByHomeowner)return false;
  if(F.egrn&&!x.egrn)return false;
- if(TYP&&F.typical&&F.simple){if(!x.simple&&!x.typical)return false}
- else if(F.simple&&!x.simple)return false;
- else if(TYP&&F.typical&&!x.typical)return false;
+ if(F.simple&&!x.simple)return false; // простые — строже типовых: оба тоггла = только простые
+ if(TYP&&F.typical&&!x.simple&&!x.typical)return false; // типовые включают простые
  if(F.repPhoto.length&&!F.repPhoto.includes(x.repairPhoto))return false;
  if(F.repDecl.length&&!F.repDecl.includes(x.repair))return false;
  if(!inR(x.area,F.areaFrom,F.areaTo)||!inR(x.kitchen,F.kitFrom,F.kitTo)||!inR(x.living,F.livFrom,F.livTo))return false;
