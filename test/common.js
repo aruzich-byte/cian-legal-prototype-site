@@ -9,6 +9,7 @@
 
   // Описание объявления — собрано из параметров, по нему работает «Поиск по описанию»
   function describe(x) {
+    if (x.description) return x.description.replace(/\n?(Код пользователя|Номер в базе):[^\n]*/g, '').trim();
     const g = x.legal, p = [];
     p.push(`Продаётся ${roomsWord(x)} ${area(x.area)} на ${x.floor} этаже ${x.floorsTotal}-этажного ${lc(x.material).replace(/ый$/, 'ого')} дома ${x.buildYear} года.`);
     if (g.low) p.push('Продаю срочно, цена ниже рынка.');
