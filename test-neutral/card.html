@@ -281,6 +281,9 @@ h2{font-size:22px;line-height:27px;font-weight:600;letter-spacing:.07px;margin:0
 .nv .lg .lgpill{margin:8px 0 16px}
 .lg .src.nv-src2{margin:16px 0 12px}
 .nv .v-ok{background:#ebf9e6}.nv .v-info,.nv .v-warn{background:var(--surf)}
+/* Акцент один: синяя плашка иконки = пункт, из-за которого квартира получила такой итог */
+.nv .ck .ico.ck-info,.nv .ck .ico.ck-warn,.nv .ck .ico.ck-err{background:#e4f1ff;color:#0054fd}
+.nv .lg>.verdict{margin:12px 0 16px}
 </style>
 </head>
 <body>
@@ -557,7 +560,7 @@ h2{font-size:22px;line-height:27px;font-weight:600;letter-spacing:.07px;margin:0
   <p class="pl">Полный список</p>
   <select id="lgFull" class="hide"><option value="page" data-s="На странице">Раскрывается на странице</option><option value="sheet" data-s="Отдельный экран" selected>Открывается отдельным экраном</option></select>
   <p class="pl">Тип сделки</p>
-  <select id="lgType" class="hide"><option value="pill" data-s="Значок" selected>Значком</option><option value="banner" data-s="Плашка с текстом">Плашкой с объяснением</option></select>
+  <select id="lgType" class="hide"><option value="pill" data-s="Значок">Значком</option><option value="banner" data-s="Плашка с текстом" selected>Плашкой с объяснением</option></select>
   <p class="pl">Фактоиды</p>
   <select id="lgFacts" class="hide"><option value="icons" data-s="Иконки">Иконки</option><option value="tiles" data-s="Плашки" selected>Иконки на плашках</option></select>
  </section>
@@ -699,7 +702,7 @@ const row=r=>{const[,s,t,h,l]=r;return `<div class="lrow"><span class="st ${s}">
 const nvTop=(d,key)=>{const bad=d.rows.filter(r=>r[1]!=='ok').sort((a,b)=>ord[a[1]]-ord[b[1]]).slice(0,3);
  const rest=key.filter(r=>!bad.includes(r)&&r[0]!=='x');const all=[...bad,...rest].slice(0,Math.max(4,bad.length+1));
  const by=k=>all.filter(r=>r[0]===k).sort((a,b)=>(a[1]==='ok')-(b[1]==='ok'));return [by('egrn'),by('ad')]};
-const nvRow=r=>{const h=r[1]!=='ok'&&r[3];return `<div class="ck${h?' top':''}"><span class="ico">${r[1]==='ask'?ICO.help:themeIco(r[2])}</span><div><p>${esc(r[2])}</p>${h?`<p class="h">${esc(r[3])}</p>`:''}</div></div>`};
+const nvRow=r=>{const h=r[1]!=='ok'&&r[3];return `<div class="ck${h?' top':''}"><span class="ico ck-${r[1]}">${r[1]==='ask'?ICO.help:themeIco(r[2])}</span><div><p>${esc(r[2])}</p>${h?`<p class="h">${esc(r[3])}</p>`:''}</div></div>`};
 const nvList=rows=>rows.length?`<div class="cks">${rows.map(nvRow).join('')}</div>`:'';
 function renderLegal(){
  const S={title:$('#lgTitle').value,full:$('#lgFull').value,type:$('#lgType').value,facts:$('#lgFacts').value};
@@ -743,7 +746,7 @@ function renderLegal(){
  const srcP=srcTxt?`<p class="src">${srcTxt}</p>`:'';
  const vbox=v[0]==="warn"?`<div class="verdict v-warn"><b>${esc(v[2])}</b></div>`:`<div class="verdict v-${v[0]}"><b>${esc(label)}</b><p>${esc(v[2])}</p></div>`;
  const pill=v[0]==="warn"?`<p class="nv-lead">${esc(v[2])}</p>`:`<span class="badge${v[0]==="ok"?"":" nv-typ"}">${esc(label)}</span>`;
- const headF=(c)=>{const sp=c||!d.src?srcP:'';return `<h2 class="lgh">${esc(title)}<button class="info i12" data-info aria-label="О проверке"><svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M6 4C6.55229 4 7 3.55228 7 3C7 2.44772 6.55229 2 6 2C5.44772 2 5 2.44772 5 3C5 3.55228 5.44772 4 6 4Z"/><path d="M5 5L5 10H7L7 5H5Z"/></svg></button></h2>`+(!d.src?sp:S.type==='pill'?`<div class="lgpill">${pill}</div>${sp}`:`${sp}${vbox}`)};
+ const headF=(c)=>{const sp=c||!d.src?srcP:'';return `<h2 class="lgh">${esc(title)}<button class="info i12" data-info aria-label="О проверке"><svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M6 4C6.55229 4 7 3.55228 7 3C7 2.44772 6.55229 2 6 2C5.44772 2 5 2.44772 5 3C5 3.55228 5.44772 4 6 4Z"/><path d="M5 5L5 10H7L7 5H5Z"/></svg></button></h2>`+(!d.src?sp:S.type==='pill'?`<div class="lgpill">${pill}</div>${sp}`:`${vbox}${sp}`)};
  const head=`<h2 class="lgh">${esc(title)}<button class="info i12" data-info aria-label="О проверке"><svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M6 4C6.55229 4 7 3.55228 7 3C7 2.44772 6.55229 2 6 2C5.44772 2 5 2.44772 5 3C5 3.55228 5.44772 4 6 4Z"/><path d="M5 5L5 10H7L7 5H5Z"/></svg></button></h2>`+
   (!d.src?srcP:S.type==='pill'?`${srcP}<div class="lgpill">${pill}</div>`:`${srcP}${vbox}`);
  // Компактный список: 4 проверяемых критерия (риск из объявления вместо «Прямая продажа»), без данных — «Собственники и обременения» первым
