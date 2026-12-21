@@ -272,27 +272,15 @@ h2{font-size:22px;line-height:27px;font-weight:600;letter-spacing:.07px;margin:0
 .soft .ck-warn{background:#f3f5f8;color:#7B8394}.calm .ck-ok{background:var(--surf);color:#7B8394}.calm .st.ok{color:#7B8394}.calm .ck-warn{background:#e4f1ff;color:#0054fd}.calm .st.warn{color:#0054fd}
 @media (min-width:761px){.stage{padding-left:16px!important}}
 
-/* Вариант без цветокодирования */
-.badge.b{background:#f3f5f8;color:#14171d}
+/* Вариант без цветокодирования: только элементы прототипа, цвет только у значка «Простая сделка» */
+.badge.b,.nv-typ{background:#f3f5f8;color:#14171d}
 .panel .pgap~*{display:none}
-.nv-pill{display:inline-block;border-radius:99px;padding:4px 12px;font-size:14px;line-height:18px}
-.nv-ok{background:#ddf6d3;color:#2d960c}.nv-typ{background:#f3f5f8;color:#14171d}
-.nv-why{font-size:14px;line-height:18px;color:var(--t2);margin:8px 0 16px}
-.nv-h3{font-size:16px;line-height:20px;font-weight:600;letter-spacing:-.32px;margin:4px 0 4px}
-.nv-chk{margin-bottom:12px}
-.nv-it{display:flex;gap:12px;padding:8px 0;align-items:flex-start}
-.nv-ico{flex:none;width:32px;height:32px;border-radius:50%;background:var(--surf);color:#7B8394;display:flex;align-items:center;justify-content:center}
-.nv-it .t{line-height:20px}.nv-it.key .t{font-weight:600}
-.nv-it .h{font-size:14px;line-height:18px;color:var(--t2);margin-top:2px}
-.nv-it .s{font-size:12px;line-height:16px;color:var(--t2);margin-top:4px}
-.nv-it>div{padding-top:6px}.nv-it.key>div,.nv-it.hh>div{padding-top:0}
-.nv-eg{border:1px solid var(--line);border-radius:12px;padding:12px 12px 4px;margin-bottom:12px}
-.nv-ad{margin-bottom:4px}
-.nv-hd{display:flex;gap:6px;align-items:center;font-size:14px;line-height:18px;color:var(--t2);margin-bottom:4px}
-.nv-hd svg{flex:none;color:#7B8394}
-.nv-none{font-size:14px;line-height:18px;color:var(--t2);padding:4px 0 8px}
-.lsheet .nv-eg,.lsheet .nv-ad,.lsheet .nv-chk{margin-top:20px}
-.lsheet .nv-ask{margin-top:24px}
+.nv .ck .ico{background:var(--surf);color:#7B8394}
+.lg .ck.top{align-items:flex-start}
+.nv-lead{font-size:14px;line-height:18px;color:var(--t1)}
+.nv .lg .lgpill{margin:8px 0 16px}
+.lg .src.nv-src2{margin:16px 0 12px}
+.nv .v-ok{background:#ebf9e6}.nv .v-info,.nv .v-warn{background:var(--surf)}
 </style>
 </head>
 <body>
@@ -708,45 +696,12 @@ const QMAP=[[/^Прямая продажа или/,'q','Вы одновреме�
 const act=r=>{if(r[1]==='ok')return '';const m=QMAP.find(x=>x[0].test(r[2]));return m&&m[1]==='ext'?`<button class="lnk lact" data-toast="Откроется сайт ФССП">${m[2]}</button>`:''};
 const row=r=>{const[,s,t,h,l]=r;return `<div class="lrow"><span class="st ${s}">${ICO[ST[s]]}</span><div><p>${esc(t)}</p>${h?`<p class="h">${esc(h)}${l?` <button data-toast="Статья: ${esc(l)}">${esc(l)}</button>`:''}</p>`:''}${act(r)}</div></div>`};
 
-// ---- Вариант без цветокодирования (21.12): цвет только у значка «Простая сделка»
-function renderNeutral(){
- const d0=LEGAL[$('#scn').value],box=$('#legal-slot'),nd=!d0.src;
- const kind=d0.kind||(nd?'nodata':{ok:'simple',info:'typical',warn:'nuance'}[d0.v[0]]);
- box.classList.toggle('nodata',nd);$('#phone').classList.remove('soft','calm');
- const m=d0.mk;$('#hl-own').classList.toggle('hide',!m);$('#hl-enc').classList.toggle('hide',!m);
- if(m){$('#hl-own p').textContent=m[0];$('#hl-enc p').textContent=m[1];$('#mk-own').textContent=m[2];$('#mk-enc').textContent=m[3];$('#mk-mat').textContent=m[4]}
- else{$('#mk-own').textContent='—';$('#mk-enc').textContent='—'}
- const rows=d0.rows,asks=[...(d0.ask||[]),...ASK_ALWAYS];
- const risk=r=>r[1]==='warn'||r[1]==='err';
- const chk=kind==='nuance'?rows.filter(risk):[];
- const rest=rows.filter(r=>!chk.includes(r));
- const keyFirst=a=>[...a.filter(r=>r[1]!=='ok'),...a.filter(r=>r[1]==='ok')];
- const eg=keyFirst(rest.filter(r=>r[0]==='egrn')),ad=keyFirst(rest.filter(r=>r[0]==='ad'));
- const ICD=TICO.doc,ICU=TICO.user;
- const egT=typo(`По данным Росреестра на ${d0.src}`),adT='Продавец указал в объявлении';
- const item=(r,full,cap)=>{const key=r[1]!=='ok'&&r[1]!=='ask',h=r[3]&&(full||key);
-  return `<div class="nv-it${key?' key':''}${h||cap?' hh':''}"><span class="nv-ico">${r[1]==='ask'?ICO.help:themeIco(r[2])}</span><div><p class="t">${esc(r[2])}</p>${h?`<p class="h">${esc(r[3])}${r[4]&&full?` <button class="lnk" style="display:inline" data-toast="Статья: ${esc(r[4])}">${esc(r[4])}</button>`:''}</p>`:''}${cap?`<p class="s">${cap}</p>`:''}${full?act(r):''}</div></div>`};
- const capOf=r=>r[0]==='egrn'?typo(`По данным Росреестра на ${d0.src}`):'Со слов продавца';
- const head=`<h2 class="lgh">${esc('Юридическая чистота')}<button class="info i12" data-info aria-label="О проверке"><svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M6 4C6.55229 4 7 3.55228 7 3C7 2.44772 6.55229 2 6 2C5.44772 2 5 2.44772 5 3C5 3.55228 5.44772 4 6 4Z"/><path d="M5 5L5 10H7L7 5H5Z"/></svg></button></h2>`;
- const verdict=kind==='simple'?`<span class="nv-pill nv-ok">Простая сделка</span><p class="nv-why">${esc(d0.v[2])}</p>`
-  :kind==='typical'?`<span class="nv-pill nv-typ">Типовая сделка</span><p class="nv-why">${esc(d0.v[2])}</p>`:'';
- const chkB=full=>chk.length?`<div class="nv-chk"><p class="nv-h3">Что проверить до задатка</p>${chk.map(r=>item(r,full,capOf(r))).join('')}</div>`:'';
- const egB=(full,n)=>`<div class="nv-eg"><p class="nv-hd">${ICD}${nd?'Росреестр':egT}</p>${nd?`<p class="nv-none">${typo('Выписка из Росреестра по этой квартире ещё не пришла')}</p>`:(full?eg:eg.slice(0,n)).map(r=>item(r,full)).join('')}</div>`;
- const adB=(full,n)=>ad.length?`<div class="nv-ad"><p class="nv-hd">${ICU}${adT}</p>${(full?ad:ad.slice(0,n)).map(r=>item(r,full)).join('')}</div>`:'';
- const askB=`<div class="nv-ask"><p class="nv-h3">Уточните у продавца</p>${asks.map(r=>item(r,true)).join('')}</div>`;
- const qs=[...rows,...asks].filter(r=>r[1]!=='ok').sort((x,y)=>ord[x[1]]-ord[y[1]]).map(r=>QMAP.find(q=>q[0].test(r[2]))).filter(q=>q&&q[1]==='q').map(q=>q[2]);qs.splice(3);
- DRAFT=qs.length?'Здравствуйте! '+qs.join(' '):'';
- const tail=`<button class="lqsend">Уточнить у продавца</button>`;
- // Компактно: при нюансах — до 2 пунктов Росреестра и 1 продавца, иначе 3 и 2
- const nE=chk.length?2:3,nA=chk.length?1:2;
- box.innerHTML=head+verdict+chkB(false)+egB(false,nE)+adB(false,nA)+`<button class="lnk" id="lgopen" style="margin-top:4px">${nd?'Вопросы для продавца':'Смотреть всё'}</button>`;
- $('#lsbody').innerHTML=verdict+chkB(true)+egB(true)+adB(true)+askB+tail;
- const bindQ=root=>root.querySelectorAll('.lqsend').forEach(btn=>btn.onclick=e=>{e.stopPropagation();openChat(DRAFT)});bindQ($('#lsbody'));
- $('#lgopen').onclick=()=>{$('#lsheet').scrollTop=0;$('#lsheet').classList.add('on')};
- $('#lsheet .lhd h2').textContent='Юридическая чистота';
- box.classList.add('lg');
-}
-function renderLegal(){return renderNeutral();
+const nvTop=(d,key)=>{const bad=d.rows.filter(r=>r[1]!=='ok').sort((a,b)=>ord[a[1]]-ord[b[1]]).slice(0,3);
+ const rest=key.filter(r=>!bad.includes(r)&&r[0]!=='x');const all=[...bad,...rest].slice(0,Math.max(4,bad.length+1));
+ const by=k=>all.filter(r=>r[0]===k).sort((a,b)=>(a[1]==='ok')-(b[1]==='ok'));return [by('egrn'),by('ad')]};
+const nvRow=r=>{const h=r[1]!=='ok'&&r[3];return `<div class="ck${h?' top':''}"><span class="ico">${r[1]==='ask'?ICO.help:themeIco(r[2])}</span><div><p>${esc(r[2])}</p>${h?`<p class="h">${esc(r[3])}</p>`:''}</div></div>`};
+const nvList=rows=>rows.length?`<div class="cks">${rows.map(nvRow).join('')}</div>`:'';
+function renderLegal(){
  const S={title:$('#lgTitle').value,full:$('#lgFull').value,type:$('#lgType').value,facts:$('#lgFacts').value};
  const d0=LEGAL[$('#scn').value],box=$('#legal-slot');
  const d={...d0,rows:[...d0.rows]};
@@ -759,11 +714,11 @@ function renderLegal(){return renderNeutral();
  const m=d.mk;$('#hl-own').classList.toggle('hide',!m);$('#hl-enc').classList.toggle('hide',!m);
  if(m){$('#hl-own p').textContent=m[0];$('#hl-enc p').textContent=m[1];$('#mk-own').textContent=m[2];$('#mk-enc').textContent=m[3];$('#mk-mat').textContent=m[4]}
  else{$('#mk-own').textContent='—';$('#mk-enc').textContent='—'}
- const eg=d.rows.filter(r=>r[0]==='egrn'),ad=d.rows.filter(r=>r[0]==='ad'),asks=[...(d.ask||[]),...ASK_ALWAYS];
+ const nvS=a=>a.sort((x,y)=>ord[x[1]]-ord[y[1]]),eg=nvS(d.rows.filter(r=>r[0]==='egrn')),ad=nvS(d.rows.filter(r=>r[0]==='ad')),asks=[...(d.ask||[]),...ASK_ALWAYS];
  const v=d.v,label=v[0]==='warn'?'Есть нюансы':v[1];
  // Иконка статуса: в серой палитре риски (warn) получают вопросик
  const sIco=s=>ICO[s==='warn'&&soft?'info':ST[s]];
- const tIco=(s,t)=>s==='ask'?ICO.help:(s==='warn'&&soft)||(s==='info'&&calm)?ICO.info:s==='warn'||s==='err'?ICO.warn:themeIco(t);
+ const tIco=(s,t)=>s==='ask'?ICO.help:themeIco(t);$('#phone').classList.add('nv');
  const hint=(r,on)=>on&&r[3]?`<p class="h">${esc(r[3])}${r[4]?` <button data-toast="Статья: ${esc(r[4])}">${esc(r[4])}</button>`:''}</p>`:'';
  // Фактоиды в трёх видах: точки, иконки статуса, иконки на плашках
  const list=(rows,h)=>{if(!rows.length)return '';
@@ -786,9 +741,9 @@ function renderLegal(){return renderNeutral();
  // Свёрнутый вид — как было до 17.12: строка источника под заголовком и пункты без групп (Катя 17.12). В раскрытом — группы по источнику
  const srcTxt=typo(d.src?`По данным Росреестра на ${d.src}`:'По данным объявления');
  const srcP=srcTxt?`<p class="src">${srcTxt}</p>`:'';
- const vbox=`<div class="verdict v-${v[0]}"><b>${esc(label)}</b><p>${esc(v[2])}</p></div>`;
- const pill=`<span class="pill p-${v[0]}">${esc(label)}</span>`;
- const headF=(c)=>{const sp=c||!d.src?srcP:'';return `<h2 class="lgh">${esc(title)}<button class="info i12" data-info aria-label="О проверке"><svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M6 4C6.55229 4 7 3.55228 7 3C7 2.44772 6.55229 2 6 2C5.44772 2 5 2.44772 5 3C5 3.55228 5.44772 4 6 4Z"/><path d="M5 5L5 10H7L7 5H5Z"/></svg></button></h2>`+(!d.src?sp:S.type==='pill'?`${sp}<div class="lgpill">${pill}</div>`:`${sp}${vbox}`)};
+ const vbox=v[0]==="warn"?`<div class="verdict v-warn"><b>${esc(v[2])}</b></div>`:`<div class="verdict v-${v[0]}"><b>${esc(label)}</b><p>${esc(v[2])}</p></div>`;
+ const pill=v[0]==="warn"?`<p class="nv-lead">${esc(v[2])}</p>`:`<span class="badge${v[0]==="ok"?"":" nv-typ"}">${esc(label)}</span>`;
+ const headF=(c)=>{const sp=c||!d.src?srcP:'';return `<h2 class="lgh">${esc(title)}<button class="info i12" data-info aria-label="О проверке"><svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M6 4C6.55229 4 7 3.55228 7 3C7 2.44772 6.55229 2 6 2C5.44772 2 5 2.44772 5 3C5 3.55228 5.44772 4 6 4Z"/><path d="M5 5L5 10H7L7 5H5Z"/></svg></button></h2>`+(!d.src?sp:S.type==='pill'?`<div class="lgpill">${pill}</div>${sp}`:`${sp}${vbox}`)};
  const head=`<h2 class="lgh">${esc(title)}<button class="info i12" data-info aria-label="О проверке"><svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M6 4C6.55229 4 7 3.55228 7 3C7 2.44772 6.55229 2 6 2C5.44772 2 5 2.44772 5 3C5 3.55228 5.44772 4 6 4Z"/><path d="M5 5L5 10H7L7 5H5Z"/></svg></button></h2>`+
   (!d.src?srcP:S.type==='pill'?`${srcP}<div class="lgpill">${pill}</div>`:`${srcP}${vbox}`);
  // Компактный список: 4 проверяемых критерия (риск из объявления вместо «Прямая продажа»), без данных — «Собственники и обременения» первым
@@ -797,7 +752,7 @@ function renderLegal(){return renderNeutral();
  const moreLbl=nd?'Вопросы для продавца':'Смотреть всё';
  const compactHints=S.facts==='icons';
  if(S.full==='sheet'){
-  box.innerHTML=`${headF(true)}${list(top,compactHints)}<button class="lnk" id="lgopen" aria-haspopup="dialog" style="margin-top:8px">${moreLbl}</button>`;
+  const [nvE,nvA]=nd?[[],top]:nvTop(d,top);box.innerHTML=`${headF(true)}${nd?list(top,compactHints):nvList(nvE)+(nvA.length?`<p class="src nv-src2">Продавец указал в объявлении</p>`+nvList(nvA):"")}<button class="lnk" id="lgopen" aria-haspopup="dialog" style="margin-top:8px">${moreLbl}</button>`;
   $('#lsbody').innerHTML=nd?list(asks,true)+tail:vbox+groups+tail;bindQ($('#lsbody'));
   $('#lgopen').onclick=()=>{$('#lsheet').scrollTop=0;$('#lsheet').classList.add('on')};
  }else{
