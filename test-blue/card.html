@@ -664,8 +664,8 @@ const LEGAL={cur:window.CUR_LEGAL,
    ['ad','info','Альтернативная сделка','Продавец одновременно покупает другое жильё. Сроки зависят от всей цепочки, заложите запас по времени.'],
    ['ad','ok','Продавец согласен на ипотеку'],
    ['ad','ok','Без маткапитала'],['ad','ok','Все собственники взрослые']]},
- check:{name:'Есть нюансы',src:'14 нояб.',mk:['2 собственника','Без обременений','2','Нет','Использовался'],
-  v:['warn','Есть нюансы','До задатка обсудите с продавцом 3 пункта: дарение, маткапитал и низкую цену'],
+ check:{name:'Есть юридические особенности',src:'14 нояб.',mk:['2 собственника','Без обременений','2','Нет','Использовался'],
+  v:['warn','Есть юридические особенности','До задатка обсудите с продавцом 3 пункта: дарение, маткапитал и низкую цену'],
   rows:[['egrn','warn','Получена в дар 2 года назад','Дарение оспаривают чаще, чем покупку. Попросите у продавца договор дарения.'],
    ['egrn','info','Совместная собственность','Обычно это супруги. Для продажи нужно согласие обоих.'],
    ['egrn','ok','Без обременений и арестов'],
@@ -676,7 +676,7 @@ const LEGAL={cur:window.CUR_LEGAL,
    ['ad','warn','Цена заметно ниже рынка','На 18% ниже оценки Циана. Так бывает при срочной продаже, а бывает при скрытой проблеме.'],
    ['ad','ok','Прямая продажа']]},
  share:{name:'Продаётся доля',src:'14 нояб.',mk:['3 собственника','Без обременений','3','Нет','Не использовался'],
-  v:['warn','Есть нюансы','Продаётся доля, а не квартира. Жить в ней смогут и другие владельцы.'],
+  v:['warn','Есть юридические особенности','Продаётся доля, а не квартира. Жить в ней смогут и другие владельцы.'],
   rows:[['egrn','err','Продаётся доля 1/3','Ещё 2 собственника владеют остальной частью квартиры'],
    ['egrn','warn','Получена по наследству в 2025 году','В первые 3 года могут появиться другие наследники'],
    ['egrn','ok','Без обременений и арестов'],
@@ -720,7 +720,7 @@ function renderLegal(){
  if(m){$('#hl-own p').textContent=m[0];$('#hl-enc p').textContent=m[1];$('#mk-own').textContent=m[2];$('#mk-enc').textContent=m[3];$('#mk-mat').textContent=m[4]}
  else{$('#mk-own').textContent='—';$('#mk-enc').textContent='—'}
  const eg=d.rows.filter(r=>r[0]==='egrn'),ad=d.rows.filter(r=>r[0]==='ad'),asks=[...(d.ask||[]),...ASK_ALWAYS];
- const v=d.v,label=v[0]==='warn'?'Есть нюансы':v[1];
+ const v=d.v,label=v[0]==='warn'?'Есть юридические особенности':v[1];
  // Иконка статуса: в серой палитре риски (warn) получают вопросик
  const sIco=s=>ICO[s==='warn'&&soft?'info':ST[s]];
  const blCrit=t=>/^Продаётся доля|^Доля|Арест|запрет на сделки|торг|аукцион/i.test(t);const blCls=(s,t)=>s==='ok'||s==='ask'?'':blCrit(t)||s==='err'?' bl-c':' bl-i';const tIco=(s,t)=>s==='ask'?ICO.help:s==='ok'?themeIco(t):blCrit(t)||s==='err'?ICO.warn:ICO.info;$('#phone').classList.add('bl');
@@ -748,7 +748,7 @@ function renderLegal(){
  const srcP=srcTxt?`<p class="src">${srcTxt}</p>`:'';
  const vbox=v[0]==="ok"?`<div class="verdict v-ok bl-star"><img class="bl-st" src="legal-star.svg" width="24" height="24" alt=""><div><b>${esc(label)}</b><p>${esc(v[2])}</p></div></div>`:`<div class="verdict v-${v[0]}"><b>${esc(label)}</b><p>${esc(v[2])}</p></div>`;
  const pill=`<span class="pill p-${v[0]}">${esc(label)}</span>`;
- const headF=(c)=>{const sp=!d.src?srcP:'';return (d.src?`<span class="badge bl-rr">Проверено в Росреестре</span>`:'')+`<h2 class="lgh">${esc(title)}<button class="info i12" data-info aria-label="О проверке"><svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M6 4C6.55229 4 7 3.55228 7 3C7 2.44772 6.55229 2 6 2C5.44772 2 5 2.44772 5 3C5 3.55228 5.44772 4 6 4Z"/><path d="M5 5L5 10H7L7 5H5Z"/></svg></button></h2>`+(!d.src?sp:S.type==='pill'?`${sp}<div class="lgpill">${pill}</div>`:`${sp}${vbox}`)};
+ const headF=(c)=>{const sp=!d.src?srcP:'';return (d.src?`<span class="badge bl-rr">Есть данные из Росреестра</span>`:'')+`<h2 class="lgh">${esc(title)}<button class="info i12" data-info aria-label="О проверке"><svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M6 4C6.55229 4 7 3.55228 7 3C7 2.44772 6.55229 2 6 2C5.44772 2 5 2.44772 5 3C5 3.55228 5.44772 4 6 4Z"/><path d="M5 5L5 10H7L7 5H5Z"/></svg></button></h2>`+(!d.src?sp:S.type==='pill'?`${sp}<div class="lgpill">${pill}</div>`:`${sp}${vbox}`)};
  const head=`<h2 class="lgh">${esc(title)}<button class="info i12" data-info aria-label="О проверке"><svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M6 4C6.55229 4 7 3.55228 7 3C7 2.44772 6.55229 2 6 2C5.44772 2 5 2.44772 5 3C5 3.55228 5.44772 4 6 4Z"/><path d="M5 5L5 10H7L7 5H5Z"/></svg></button></h2>`+
   (!d.src?srcP:S.type==='pill'?`${srcP}<div class="lgpill">${pill}</div>`:`${srcP}${vbox}`);
  // Компактный список: 4 проверяемых критерия (риск из объявления вместо «Прямая продажа»), без данных — «Собственники и обременения» первым
@@ -780,7 +780,7 @@ document.addEventListener('click',e=>{const m=e.target.closest('.bar .bigbtn');i
 new MutationObserver(()=>{const mb=MSG();if(!mb||!mb.dataset.orig)return;if($('#lsheet').classList.contains('on')){$('#lsbody')._upd&&$('#lsbody')._upd()}else mb.innerHTML=mb.dataset.orig}).observe($('#lsheet'),{attributes:true,attributeFilter:['class']});
 document.addEventListener('click',e=>{const b=e.target.closest('.hdr .ib[aria-label="Назад"]');if(b&&$('#lsheet').classList.contains('on')){e.stopPropagation();e.preventDefault();$('#lsheet').classList.remove('on')}},true);
 $('#lsheet').onclick=e=>{if(e.target.id==='lsheet')e.target.classList.remove('on')};
-const SHORT={simple:'Простая сделка',mortgage:'Ипотека продавца',check:'Есть нюансы',share:'Продаётся доля',nodata:'Нет данных Росреестра'};
+const SHORT={simple:'Простая сделка',mortgage:'Ипотека продавца',check:'Есть юридические особенности',share:'Продаётся доля',nodata:'Нет данных Росреестра'};
 $('#scn').innerHTML=Object.entries(LEGAL).map(([k,v])=>`<option value="${k}" data-s="${SHORT[k]||v.name}">${v.name}</option>`).join('');
 $('#scn').value='cur';$('#scn').onchange=()=>{lgOpen=false;renderLegal()};
 renderLegal();
