@@ -291,6 +291,13 @@ h2{font-size:22px;line-height:27px;font-weight:600;letter-spacing:.07px;margin:0
 .lg .verdict p,.lsheet .verdict p{font-size:14px;line-height:17px;letter-spacing:-.4px}
 .verdict.bl-star{flex-direction:row;gap:12px;align-items:flex-start}
 .bl-star .bl-st{flex:none;display:block;width:24px;height:24px}
+/* 23.12: сверка площади и этажа с Росреестром в «Общей информации» (rr-check.js): чем больше разница, тем заметнее синий; оранжевого и красного нет */
+.rr-v{display:flex;align-items:center;gap:6px}
+.rr{display:flex;align-items:center;gap:6px;position:relative}
+.rr::after{content:"";position:absolute;inset:-12px -12px -12px -72px}
+.rr svg{display:block}
+.rr-same .rr-s{color:#7B8394}.rr-near .rr-s{color:#cfe3ff}.rr-diff .rr-s{color:#0054fd}
+.rr-i{color:#7B8394}
 .bl-star>div{flex:1 0 0;min-width:1px;display:flex;flex-direction:column;gap:8px}
 </style>
 </head>
@@ -579,6 +586,7 @@ h2{font-size:22px;line-height:27px;font-weight:600;letter-spacing:.07px;margin:0
 <script src="legal.js"></script>
 <script src="common.js"></script>
 <script src="card-fill.js"></script>
+<script src="rr-check.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
