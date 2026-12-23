@@ -284,10 +284,14 @@ h2{font-size:22px;line-height:27px;font-weight:600;letter-spacing:.07px;margin:0
 #legal-slot [data-info]{display:none}
 .badge{background:#e3f1ff;color:#0468ff}
 .badge.bl-rr{display:flex;width:fit-content;background:#e6eaf5;color:#14171d;margin-bottom:12px}
-.verdict.bl-star{flex-direction:row;gap:12px;align-items:flex-start}
-.bl-star .bl-st{flex:none;display:flex;color:#0054fd;padding-top:2px}
 .bl-about p{font-size:14px;line-height:18px;color:var(--t2)}.bl-about p+p{margin-top:12px}
-.bl-star>div{display:flex;flex-direction:column;gap:8px}
+/* Плашка итога — Service Banner из Figma 7LPp7XudhaW8eOo52t9QV3, узел 304:25463 */
+.lg .verdict,.lsheet .verdict{padding:16px;gap:8px;color:#14171d}
+.lg .verdict b,.lsheet .verdict b{font-size:16px;line-height:20px;letter-spacing:-.65px}
+.lg .verdict p,.lsheet .verdict p{font-size:14px;line-height:17px;letter-spacing:-.4px}
+.verdict.bl-star{flex-direction:row;gap:12px;align-items:flex-start}
+.bl-star .bl-st{flex:none;display:block;width:24px;height:24px}
+.bl-star>div{flex:1 0 0;min-width:1px;display:flex;flex-direction:column;gap:8px}
 </style>
 </head>
 <body>
@@ -742,7 +746,7 @@ function renderLegal(){
  // Свёрнутый вид — как было до 17.12: строка источника под заголовком и пункты без групп (Катя 17.12). В раскрытом — группы по источнику
  const srcTxt=typo(d.src?`По данным Росреестра на ${d.src}`:'По данным объявления');
  const srcP=srcTxt?`<p class="src">${srcTxt}</p>`:'';
- const vbox=v[0]==="ok"?`<div class="verdict v-ok bl-star"><span class="bl-st"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 .8l2.2 4.6 5 .7-3.6 3.5.9 5L8 12.2 3.5 14.6l.9-5L.8 6.1l5-.7z"/></svg></span><div><b>${esc(label)}</b><p>${esc(v[2])}</p></div></div>`:`<div class="verdict v-${v[0]}"><b>${esc(label)}</b><p>${esc(v[2])}</p></div>`;
+ const vbox=v[0]==="ok"?`<div class="verdict v-ok bl-star"><img class="bl-st" src="legal-star.svg" width="24" height="24" alt=""><div><b>${esc(label)}</b><p>${esc(v[2])}</p></div></div>`:`<div class="verdict v-${v[0]}"><b>${esc(label)}</b><p>${esc(v[2])}</p></div>`;
  const pill=`<span class="pill p-${v[0]}">${esc(label)}</span>`;
  const headF=(c)=>{const sp=!d.src?srcP:'';return (d.src?`<span class="badge bl-rr">Проверено в Росреестре</span>`:'')+`<h2 class="lgh">${esc(title)}<button class="info i12" data-info aria-label="О проверке"><svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M6 4C6.55229 4 7 3.55228 7 3C7 2.44772 6.55229 2 6 2C5.44772 2 5 2.44772 5 3C5 3.55228 5.44772 4 6 4Z"/><path d="M5 5L5 10H7L7 5H5Z"/></svg></button></h2>`+(!d.src?sp:S.type==='pill'?`${sp}<div class="lgpill">${pill}</div>`:`${sp}${vbox}`)};
  const head=`<h2 class="lgh">${esc(title)}<button class="info i12" data-info aria-label="О проверке"><svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M6 4C6.55229 4 7 3.55228 7 3C7 2.44772 6.55229 2 6 2C5.44772 2 5 2.44772 5 3C5 3.55228 5.44772 4 6 4Z"/><path d="M5 5L5 10H7L7 5H5Z"/></svg></button></h2>`+
