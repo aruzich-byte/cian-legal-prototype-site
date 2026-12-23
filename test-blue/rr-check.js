@@ -11,14 +11,11 @@
   };
   const { area } = window.U, x = window.CUR, src = window.CUR_LEGAL.src;
   if (!src) return; // нет данных Росреестра — сверять не с чем
+  // Значок везде «i», смысл несёт цвет: совпало — голубая (InfoButton дизайн-системы), расходится — активная синяя
+  // (InformationCircle из библиотеки Icons). Разница до 5 м² и больше различается только текстом шторки.
   const svg = (d) => `<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">${d}</svg>`;
-  const DISC = '<circle cx="8" cy="8" r="8"/>', LINE = 'fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"';
-  const ICON = {
-    // в порядке — голубая плашка с синей галочкой, расхождение — активный синий; пометка одна, по ней же открывается шторка
-    same: svg(`${DISC}<path d="M4.4 8.2 7 10.7l4.6-5" stroke="#0054fd" ${LINE}/>`),
-    near: svg(`${DISC}<path d="M4.3 6.7c1.2-1.3 2.4-1.3 3.7-.4s2.5.9 3.7-.4M4.3 10.3c1.2-1.3 2.4-1.3 3.7-.4s2.5.9 3.7-.4" stroke="#fff" ${LINE}/>`),
-    diff: svg(`${DISC}<path d="M4.5 6.3h7M4.5 9.7h7M9.7 4 6.3 12" stroke="#fff" ${LINE}/>`),
-  };
+  const SOFT = svg('<circle cx="8" cy="8" r="8" fill="#e4f1ff"/><path d="M9 5a1 1 0 1 1-2 0 1 1 0 0 1 2 0ZM7 7h2v5H7z"/>');
+  const ACTIVE = svg('<path d="M0 8C0 3.6 3.6 0 8 0C12.4 0 16 3.6 16 8C16 12.4 12.4 16 8 16C3.6 16 0 12.4 0 8ZM9 5C9 5.55228 8.55229 6 8 6C7.44772 6 7 5.55228 7 5C7 4.44772 7.44772 4 8 4C8.55229 4 9 4.44772 9 5ZM7 12L7 7H9L9 12H7Z" fill-rule="evenodd" clip-rule="evenodd"/>');
   const real = AREA[x.id] ?? x.area, d = Math.round(Math.abs(x.area - real) * 100) / 100;
   const kind = d === 0 ? 'same' : d <= LIMIT ? 'near' : 'diff';
   const CONTRACT = 'В договоре укажут площадь из Росреестра.';
@@ -54,7 +51,7 @@
     const c = CHECKS[row.firstElementChild.textContent]; if (!c) return;
     const p = row.lastElementChild, b = document.createElement('button');
     b.className = `rr rr-${c.kind}`; b.setAttribute('aria-label', `${c.title}. Подробнее`);
-    b.innerHTML = `<span class="rr-s">${ICON[c.kind]}</span>`;
+    b.innerHTML = `<span class="rr-s">${c.kind === 'same' ? SOFT : ACTIVE}</span>`;
     b.onclick = () => open(c);
     p.classList.add('rr-v'); p.append(b);
   });
