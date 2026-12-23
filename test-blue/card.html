@@ -286,6 +286,7 @@ h2{font-size:22px;line-height:27px;font-weight:600;letter-spacing:.07px;margin:0
 .badge.bl-rr{display:flex;width:fit-content;background:#e6eaf5;color:#14171d;margin-bottom:12px}
 .verdict.bl-star{flex-direction:row;gap:12px;align-items:flex-start}
 .bl-star .bl-st{flex:none;display:flex;color:#0054fd;padding-top:2px}
+.bl-about p{font-size:14px;line-height:18px;color:var(--t2)}.bl-about p+p{margin-top:12px}
 .bl-star>div{display:flex;flex-direction:column;gap:8px}
 </style>
 </head>
@@ -753,7 +754,7 @@ function renderLegal(){
  const compactHints=S.facts==='icons';
  if(S.full==='sheet'){
   box.innerHTML=`${headF(true)}${list(top,compactHints)}<button class="lnk" id="lgopen" aria-haspopup="dialog" style="margin-top:8px">${moreLbl}</button>`;
-  $('#lsbody').innerHTML=nd?list(asks,true)+tail:vbox+groups+tail;bindQ($('#lsbody'));
+  const blAbout=`<p class="lgrp">О проверке</p><div class="bl-about">${[...$('#isheet').querySelectorAll('p')].map((p,i)=>`<p>${nd&&i===1?typo('Перед сделкой документы стоит показать юристу или риелтору.'):p.innerHTML}</p>`).join('')}</div>`;$('#lsbody').innerHTML=(nd?list(asks,true)+tail:vbox+groups+tail)+blAbout;bindQ($('#lsbody'));
   $('#lgopen').onclick=()=>{$('#lsheet').scrollTop=0;$('#lsheet').classList.add('on')};
  }else{
   // Раскрытие на странице: показанные пункты остаются на месте, остальное дописывается ниже группами
