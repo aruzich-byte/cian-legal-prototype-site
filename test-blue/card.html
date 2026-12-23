@@ -279,12 +279,14 @@ h2{font-size:22px;line-height:27px;font-weight:600;letter-spacing:.07px;margin:0
 .bl .ck .ico.bl-c{background:#ffe9eb;color:#e0202f}
 .panel .pgap~*{display:none}
 /* без строки источника заголовок отстоит от плашки на 12, как в остальных блоках КО; в «Нет данных» под заголовком строка источника, там 4 */
-#legal-slot:not(.nodata) h2.lgh{margin-bottom:12px}
+#legal-slot h2.lgh{margin-bottom:12px}
 /* 23.12: без «i» у заголовка в свёрнутом блоке; значок «Проверено в Росреестре» над заголовком (не в «Нет данных»); звезда у простой сделки */
 #legal-slot [data-info]{display:none}
 .badge{background:#e3f1ff;color:#0468ff}
 .badge.bl-rr{display:flex;width:fit-content;background:#e6eaf5;color:#14171d;margin-bottom:12px}
 .bl-about p{font-size:14px;line-height:18px;color:var(--t2)}.bl-about p+p{margin-top:12px}
+/* 23.12: «О проверке» — раскрытие ссылкой, как «Смотреть всё» в «Общей информации»: ссылка, по клику текст и «Свернуть» */
+.lsheet .bl-about{margin-top:16px}.lsheet .bl-abl{display:block;margin-top:16px}.lsheet .bl-about:not(.hide)+.bl-abl{margin-top:8px}
 /* Плашка итога — Service Banner из Figma 7LPp7XudhaW8eOo52t9QV3, узел 304:25463 */
 .lg .verdict,.lsheet .verdict{padding:16px;gap:8px;color:#14171d}
 .lg .verdict b,.lsheet .verdict b{font-size:16px;line-height:20px;letter-spacing:-.65px}
@@ -755,7 +757,7 @@ function renderLegal(){
  const srcP=srcTxt?`<p class="src">${srcTxt}</p>`:'';
  const vbox=v[0]==="ok"?`<div class="verdict v-ok bl-star"><img class="bl-st" src="legal-star.svg" width="24" height="24" alt=""><div><b>${esc(label)}</b><p>${esc(v[2])}</p></div></div>`:`<div class="verdict v-${v[0]}"><b>${esc(label)}</b><p>${esc(v[2])}</p></div>`;
  const pill=`<span class="pill p-${v[0]}">${esc(label)}</span>`;
- const headF=(c)=>{const sp=!d.src?srcP:'';return (d.src?`<span class="badge bl-rr">Есть данные из Росреестра</span>`:'')+`<h2 class="lgh">${esc(title)}<button class="info i12" data-info aria-label="О проверке"><svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M6 4C6.55229 4 7 3.55228 7 3C7 2.44772 6.55229 2 6 2C5.44772 2 5 2.44772 5 3C5 3.55228 5.44772 4 6 4Z"/><path d="M5 5L5 10H7L7 5H5Z"/></svg></button></h2>`+(!d.src?sp:S.type==='pill'?`${sp}<div class="lgpill">${pill}</div>`:`${sp}${vbox}`)};
+ const headF=(c)=>{const sp='';return (d.src?`<span class="badge bl-rr">Есть данные из Росреестра</span>`:'')+`<h2 class="lgh">${esc(title)}<button class="info i12" data-info aria-label="О проверке"><svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M6 4C6.55229 4 7 3.55228 7 3C7 2.44772 6.55229 2 6 2C5.44772 2 5 2.44772 5 3C5 3.55228 5.44772 4 6 4Z"/><path d="M5 5L5 10H7L7 5H5Z"/></svg></button></h2>`+(!d.src?sp:S.type==='pill'?`${sp}<div class="lgpill">${pill}</div>`:`${sp}${vbox}`)};
  const head=`<h2 class="lgh">${esc(title)}<button class="info i12" data-info aria-label="О проверке"><svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M6 4C6.55229 4 7 3.55228 7 3C7 2.44772 6.55229 2 6 2C5.44772 2 5 2.44772 5 3C5 3.55228 5.44772 4 6 4Z"/><path d="M5 5L5 10H7L7 5H5Z"/></svg></button></h2>`+
   (!d.src?srcP:S.type==='pill'?`${srcP}<div class="lgpill">${pill}</div>`:`${srcP}${vbox}`);
  // Компактный список: 4 проверяемых критерия (риск из объявления вместо «Прямая продажа»), без данных — «Собственники и обременения» первым
@@ -765,7 +767,7 @@ function renderLegal(){
  const compactHints=S.facts==='icons';
  if(S.full==='sheet'){
   box.innerHTML=`${headF(true)}${list(top,compactHints)}<button class="lnk" id="lgopen" aria-haspopup="dialog" style="margin-top:8px">${moreLbl}</button>`;
-  const blAbout=`<p class="lgrp">О проверке</p><div class="bl-about">${[...$('#isheet').querySelectorAll('p')].map((p,i)=>`<p>${nd&&i===1?typo('Перед сделкой документы стоит показать юристу или риелтору.'):p.innerHTML}</p>`).join('')}</div>`;$('#lsbody').innerHTML=(nd?list(asks,true)+tail:vbox+groups+tail)+blAbout;bindQ($('#lsbody'));
+  const blAbout=`<div class="bl-about hide">${[...$('#isheet').querySelectorAll('p')].map((p,i)=>`<p>${nd&&i===1?typo('Перед сделкой документы стоит показать юристу или риелтору.'):p.innerHTML}</p>`).join('')}</div><button class="lnk bl-abl" data-tap aria-expanded="false">О проверке</button>`;$('#lsbody').innerHTML=(nd?list(asks,true)+tail:vbox+groups+tail)+blAbout;{const ab=$('#lsbody .bl-abl');ab.onclick=()=>{const t=ab.previousElementSibling;const c=t.classList.toggle('hide');ab.textContent=c?'О проверке':'Свернуть';ab.setAttribute('aria-expanded',String(!c))}}bindQ($('#lsbody'));
   $('#lgopen').onclick=()=>{$('#lsheet').scrollTop=0;$('#lsheet').classList.add('on')};
  }else{
   // Раскрытие на странице: показанные пункты остаются на месте, остальное дописывается ниже группами
