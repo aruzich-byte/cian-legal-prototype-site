@@ -283,7 +283,8 @@ h2{font-size:22px;line-height:27px;font-weight:600;letter-spacing:.07px;margin:0
 /* 23.12: без «i» у заголовка в свёрнутом блоке; значок «Проверено в Росреестре» над заголовком (не в «Нет данных»); звезда у простой сделки */
 #legal-slot [data-info]{display:none}
 .badge{background:#e3f1ff;color:#0468ff}
-.badge.bl-rr{display:flex;width:fit-content;background:#e6eaf5;color:#14171d;margin-bottom:12px}
+/* 23.12 (Катя): значок Росреестра синий, как в макете — Badge Blue Primary из ДС: #0661ec, белый текст 14/17 −0.24, высота 24, поля 8 */
+.badge.bl-rr{display:flex;align-items:center;width:fit-content;height:24px;padding:0 8px;border-radius:99px;background:#0661ec;color:#fff;font-size:14px;line-height:17px;letter-spacing:-.24px;margin-bottom:12px}
 .bl-about p{font-size:14px;line-height:18px;color:var(--t2)}.bl-about p+p{margin-top:12px}
 /* 23.12: «О проверке» — раскрытие ссылкой, как «Смотреть всё» в «Общей информации»: ссылка, по клику текст и «Свернуть» */
 .lsheet .bl-about{margin-top:16px}.lsheet .bl-abl{display:block;margin-top:16px}.lsheet .bl-about:not(.hide)+.bl-abl{margin-top:8px}
