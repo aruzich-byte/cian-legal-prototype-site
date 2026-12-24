@@ -105,11 +105,10 @@ svg{flex:none}
 .empty p{color:#697797;margin-bottom:20px}
 .empty .big{max-width:260px;margin:0 auto}
 /* значок «Простая сделка» в сниппете */
-.asis__chip.asis__chip--simple{background:#d8f3cc;color:#229a02}
+.asis__chip.asis__chip--simple{background:#e3f1ff;color:#0468ff}
 .asis__chip.asis__chip--typical{background:#e3f1ff;color:#0468ff}
 /* 23.12 (Катя): голубой значок «Проверено в Росреестре» у квартир с данными Росреестра, после значка сделки */
 .asis__chip.asis__chip--rr{background:#e3f1ff;color:#0468ff}
-body:not(.typ) #typicalRow{display:none}
 .asis__chip--simple svg{width:16px;height:16px}
 .toast{position:absolute;left:16px;right:16px;bottom:120px;background:#212c46;color:#fff;border-radius:12px;padding:12px 16px;font-size:15px;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none;z-index:50}
 .toast.on{opacity:1;transform:none}
@@ -260,7 +259,6 @@ const toastEl=$('#toast');let tt;
 const toast=m=>{toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('on'),2200)};
 
 // ---------- Данные ----------
-const TYP=(()=>{try{const q=new URLSearchParams(location.search).get('typical');if(q!==null)sessionStorage.setItem('legalTestTypical',q==='1'?'1':'0');return sessionStorage.getItem('legalTestTypical')==='1'}catch(e){return false}})();if(TYP)document.body.classList.add('typ');
 const ALL=window.LISTINGS.map(x=>({...x,simple:window.Legal.isSimple(x),typical:window.Legal.build(x).kind==='typical',egrn:!!(x.legal&&x.legal.src),desc:window.U.describe(x),ppsqm:Math.round(x.price/x.area)}));
 
 // ---------- Состояние фильтров ----------
@@ -288,7 +286,7 @@ function match(x){
  if(F.owner&&!x.isByHomeowner)return false;
  if(F.egrn&&!x.egrn)return false;
  if(F.simple&&!x.simple)return false; // простые — строже типовых: оба тоггла = только простые
- if(TYP&&F.typical&&!x.simple&&!x.typical)return false; // типовые включают простые
+ if(F.typical&&!x.simple&&!x.typical)return false; // типовые включают простые
  if(F.repPhoto.length&&!F.repPhoto.includes(x.repairPhoto))return false;
  if(F.repDecl.length&&!F.repDecl.includes(x.repair))return false;
  if(!inR(x.area,F.areaFrom,F.areaTo)||!inR(x.kitchen,F.kitFrom,F.kitTo)||!inR(x.living,F.livFrom,F.livTo))return false;
@@ -334,7 +332,7 @@ function chips(){
  if(F.owner)c.push(['owner','От собственника']);
  if(F.egrn)c.push(['egrn','Проверено в Росреестре']);
  if(F.simple)c.push(['simple','Простая сделка']);
- if(TYP&&F.typical)c.push(['typical','Типовая сделка']);
+ if(F.typical)c.push(['typical','Типовая сделка']);
  const G=[['repPhoto','Ремонт по фото'],['repDecl','Ремонт'],['sale','Условия продажи'],['floorOpt','Этаж'],['balcony','Балкон'],['stove','Плита'],['bath','Санузел'],['view','Вид из окна'],['lift','Лифт'],['parking','Парковка'],['access','Доступная среда'],['material','Материал дома']];
  G.forEach(([k,t])=>{if(F[k].length)c.push([k,t])});
  if(F.areaFrom!=null||F.areaTo!=null||F.kitFrom!=null||F.kitTo!=null||F.livFrom!=null||F.livTo!=null)c.push(['area','Площадь']);
@@ -437,7 +435,7 @@ function renderResults(){
    if(!row){row=document.createElement('div');row.className='card__labels asis__labels';card.querySelector('.asis__media').after(row)}
    row.insertAdjacentHTML('afterbegin',`<span class="asis__chip asis__chip--simple">Простая сделка</span>`);
   }
-  if(TYP&&x.typical){
+  if(x.typical){
    let row=card.querySelector('.asis__labels');
    if(!row){row=document.createElement('div');row.className='card__labels asis__labels';card.querySelector('.asis__media').after(row)}
    row.insertAdjacentHTML('afterbegin',`<span class="asis__chip asis__chip--typical">Типовая сделка</span>`);
