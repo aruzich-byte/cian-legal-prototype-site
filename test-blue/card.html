@@ -756,7 +756,7 @@ function renderLegal(){
  DRAFT=qs.length?'Здравствуйте! '+qs.join(' '):'';
  const bindQ=root=>root.querySelectorAll('.lqsend').forEach(btn=>btn.onclick=e=>{e.stopPropagation();openChat(DRAFT)});
  // Шапка блока
- const title=S.type==='pill'?'Юридическая безопасность':'Юридическая чистота';
+ const title='Юридическая чистота';
  // Свёрнутый вид — как было до 17.12: строка источника под заголовком и пункты без групп (Катя 17.12). В раскрытом — группы по источнику
  const srcTxt=typo(d.src?`По данным Росреестра на ${d.src}`:'По данным объявления');
  const srcP=srcTxt?`<p class="src">${srcTxt}</p>`:'';
