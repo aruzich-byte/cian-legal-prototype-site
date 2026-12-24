@@ -153,7 +153,7 @@ svg{flex:none}
    <div class="chs" data-many="sale"><button class="ch" data-v="free">Свободная продажа</button><button class="ch" data-v="alt">Альтернативная продажа</button></div>
    <label class="tg" style="margin-top:12px" id="egrnRow"><div><b>Проверено в Росреестре</b><span>Циан проверил собственников и обременения по выписке</span></div><input type="checkbox" class="sw" data-bool="egrn"></label>
    <label class="tg" id="simpleRow"><div><b>Только простые сделки</b><span>Такие сделки проходят быстрее всего: нужен минимум документов</span></div><input type="checkbox" class="sw" data-bool="simple"></label>
-   <label class="tg" id="typicalRow"><div><b>Только типовые сделки</b><span>Такие сделки идут по обычной схеме, просто чуть дольше</span></div><input type="checkbox" class="sw" data-bool="typical"></label>
+   <label class="tg" id="typicalRow"><div><b>Простые и&nbsp;типовые сделки</b><span>Типовые&nbsp;— обычные для&nbsp;рынка, просто чуть дольше: например, у&nbsp;квартиры 2&nbsp;собственника</span></div><input type="checkbox" class="sw" data-bool="typical"></label>
   </div>
   <div class="sec"><h2>Планировка</h2>
    <label class="tg"><div><b>Только с кухней-гостиной</b></div><input type="checkbox" class="sw" data-bool="kl"></label>
@@ -332,7 +332,7 @@ function chips(){
  if(F.owner)c.push(['owner','От собственника']);
  if(F.egrn)c.push(['egrn','Проверено в Росреестре']);
  if(F.simple)c.push(['simple','Простая сделка']);
- if(F.typical)c.push(['typical','Типовая сделка']);
+ if(F.typical)c.push(['typical','Простые и типовые сделки']);
  const G=[['repPhoto','Ремонт по фото'],['repDecl','Ремонт'],['sale','Условия продажи'],['floorOpt','Этаж'],['balcony','Балкон'],['stove','Плита'],['bath','Санузел'],['view','Вид из окна'],['lift','Лифт'],['parking','Парковка'],['access','Доступная среда'],['material','Материал дома']];
  G.forEach(([k,t])=>{if(F[k].length)c.push([k,t])});
  if(F.areaFrom!=null||F.areaTo!=null||F.kitFrom!=null||F.kitTo!=null||F.livFrom!=null||F.livTo!=null)c.push(['area','Площадь']);
@@ -375,7 +375,7 @@ $$('[data-one]').forEach(g=>g.addEventListener('click',e=>{const b=e.target.clos
 $$('[data-opt]').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('.ch');if(!b)return;F[g.dataset.opt]=F[g.dataset.opt]===b.dataset.v?null:b.dataset.v;update()}));
 $$('[data-many]').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('.ch');if(!b)return;const k=g.dataset.many,a=F[k],v=b.dataset.v;
  const i=a.indexOf(v);if(i>=0)a.splice(i,1);else{a.push(v);if(k==='floorOpt'){if(v==='onlyLast')F[k]=a.filter(x=>x!=='notLast');if(v==='notLast')F[k]=a.filter(x=>x!=='onlyLast')}}update()}));
-$$('[data-bool]').forEach(i=>i.onchange=()=>{F[i.dataset.bool]=i.checked;update()});
+$$('[data-bool]').forEach(i=>i.onchange=()=>{F[i.dataset.bool]=i.checked;const o={simple:'typical',typical:'simple'}[i.dataset.bool];/* простые уже входят в «Простые и типовые»: включён только один из двух */if(o&&i.checked){F[o]=false;$(`[data-bool=${o}]`).checked=false}update()});
 $$('[data-num]').forEach(i=>{const isP=i.dataset.num.startsWith('price');
  i.oninput=()=>{let v=i.value.replace(isP?/\D/g:/[^\d,.]/g,'');if(isP){i.value=v?num(+v):''}const n=parseFloat(v.replace(',','.'));F[i.dataset.num]=isNaN(n)?null:n;update()};
  i.onblur=()=>sync()});
