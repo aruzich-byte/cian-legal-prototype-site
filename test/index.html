@@ -37,7 +37,6 @@ body{background:#e9ecf1;font-family:var(--fontfamily);-webkit-tap-highlight-colo
 <div class="toast" id="toast" role="status"></div>
 </div></div>
 <script>
-try{const q=new URLSearchParams(location.search).get('typical');if(q!==null)sessionStorage.setItem('legalTestTypical',q==='1'?'1':'0')}catch(e){}
 const ph=document.getElementById('phone');
 const fit=()=>document.documentElement.style.setProperty('--k',ph.clientWidth/375);
 fit();addEventListener('resize',fit);

@@ -31,8 +31,7 @@
   const simple = window.Legal.build(x).kind === 'simple';
   if (!x.superAgent) bdg.innerHTML = '';
   if (simple) bdg.insertAdjacentHTML('afterbegin', '<span class="badge">Простая сделка</span>');
-  let typOn = false; try { typOn = sessionStorage.getItem('legalTestTypical') === '1' } catch (e) {}
-  if (typOn && window.Legal.build(x).kind === 'typical') bdg.insertAdjacentHTML('afterbegin', '<span class="badge b">Типовая сделка</span>');
+  if (window.Legal.build(x).kind === 'typical') bdg.insertAdjacentHTML('afterbegin', '<span class="badge b">Типовая сделка</span>');
   if (!bdg.children.length) bdg.remove();
   // Цена
   const pr = $('[data-module="price"]');
