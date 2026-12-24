@@ -766,21 +766,19 @@ function renderLegal(){
   (!d.src?srcP:S.type==='pill'?`${srcP}<div class="lgpill">${pill}</div>`:`${srcP}${vbox}`);
  // Компактный список: 4 проверяемых критерия (риск из объявления вместо «Прямая продажа»), без данных — «Собственники и обременения» первым
  const nd=!d.src;
- const blAbout=`<div class="bl-about hide">${[...$('#isheet').querySelectorAll('p')].map((p,i)=>`<p>${nd&&i===1?typo('Перед сделкой документы стоит показать юристу или риелтору.'):p.innerHTML}</p>`).join('')}</div><button class="lnk bl-abl" data-tap aria-expanded="false">О проверке</button>`;
- const bindAbout=root=>{const ab=root.querySelector('.bl-abl');ab.onclick=()=>{const c=ab.previousElementSibling.classList.toggle('hide');ab.textContent=c?'О проверке':'Свернуть';ab.setAttribute('aria-expanded',String(!c))}};
  const top=nd?ad:key4([...(d.ask||[]),...d.rows]);
  const moreLbl=nd?'Вопросы для продавца':'Смотреть всё';
  const compactHints=S.facts==='icons';
  if(S.full==='sheet'){
   box.innerHTML=`${headF(true)}${list(top,compactHints)}<button class="lnk" id="lgopen" aria-haspopup="dialog" style="margin-top:8px">${moreLbl}</button>`;
-  $('#lsbody').innerHTML=(nd?list(asks,true)+tail:vbox+groups+tail)+blAbout;bindAbout($('#lsbody'));bindQ($('#lsbody'));
+  $('#lsbody').innerHTML=nd?list(asks,true)+tail:vbox+groups+tail;bindQ($('#lsbody'));
   $('#lgopen').onclick=()=>{$('#lsheet').scrollTop=0;$('#lsheet').classList.add('on')};
  }else{
   // Раскрытие на странице: показанные пункты остаются на месте, остальное дописывается ниже группами
   // Раскрытие: группы источника дополняются, показанные пункты остаются первыми в своей группе
   const body=nd?list(top,lgOpen||compactHints)+(lgOpen?grp(ASKT,asks):''):lgOpen?bySrc(top,true,true):list(top,compactHints);
-  box.innerHTML=`${headF(!lgOpen)}${body}${qs.length&&lgOpen?tail:''}${lgOpen?blAbout:''}<button class="lnk" aria-expanded="${lgOpen}" id="lgmore" style="margin-top:${lgOpen?16:8}px">${lgOpen?'Свернуть':moreLbl}</button>`;
-  $('#lgmore').onclick=()=>{lgOpen=!lgOpen;renderLegal()};if(lgOpen)bindAbout(box);
+  box.innerHTML=`${headF(!lgOpen)}${body}${qs.length&&lgOpen?tail:''}<button class="lnk" aria-expanded="${lgOpen}" id="lgmore" style="margin-top:${lgOpen?16:8}px">${lgOpen?'Свернуть':moreLbl}</button>`;
+  $('#lgmore').onclick=()=>{lgOpen=!lgOpen;renderLegal()};
  }
  $('#lsheet .lhd h2').textContent=nd?'Вопросы для продавца':title;
  box.classList.add('lg');bindQ(box);
