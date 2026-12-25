@@ -675,7 +675,7 @@ const LEGAL={
    ['ad','info','Альтернативная сделка','Продавец одновременно покупает другое жильё. Сроки зависят от всей цепочки, заложите запас по времени.'],
    ['ad','ok','Продавец согласен на ипотеку'],
    ['ad','ok','Без маткапитала'],['ad','ok','Все собственники взрослые']]},
- check:{name:'Есть нюансы',src:'14 нояб.',mk:['2 собственника','Без обременений','2','Нет','Использовался'],
+ check:{name:'Есть особенности',src:'14 нояб.',mk:['2 собственника','Без обременений','2','Нет','Использовался'],
   v:['warn','Есть нюансы','До задатка обсудите с продавцом 3 пункта: дарение, маткапитал и низкую цену'],
   rows:[['egrn','warn','Получена в дар 2 года назад','Дарение оспаривают чаще, чем покупку. Попросите у продавца договор дарения.'],
    ['egrn','info','Совместная собственность','Обычно это супруги. Для продажи нужно согласие обоих.'],
@@ -733,7 +733,7 @@ function renderLegal(){
  if(m){$('#hl-own p').textContent=m[0];$('#hl-enc p').textContent=m[1];$('#mk-own').textContent=m[2];$('#mk-enc').textContent=m[3];$('#mk-mat').textContent=m[4]}
  else{$('#mk-own').textContent='—';$('#mk-enc').textContent='—'}
  const eg=d.rows.filter(r=>r[0]==='egrn'),ad=d.rows.filter(r=>r[0]==='ad'),asks=[...(d.ask||[]),...ASK_ALWAYS];
- const v=d.v,label=v[0]==='warn'?(S.type==='pill'?'Есть нюансы':'Есть юридические особенности'):v[1];
+ const v=d.v,label=v[0]==='warn'?(S.type==='pill'?'Есть особенности':'Есть юридические особенности'):v[1];
  // Иконка статуса: в серой палитре риски (warn) получают вопросик
  const sIco=s=>ICO[s==='warn'&&soft?'info':ST[s]];
  const blCrit=t=>/^Продаётся доля|^Доля|Арест|запрет на сделки|торг|аукцион/i.test(t);const blCls=(s,t)=>s==='ok'||s==='ask'?'':(s!=='ok'&&blCrit(t))||s==='err'?' bl-c':' bl-i';const tIco=(s,t)=>s==='ask'?ICO.help:s==='ok'?themeIco(t):blCrit(t)||s==='err'?ICO.warn:ICO.info;$('#phone').classList.add('bl');
@@ -796,7 +796,7 @@ document.addEventListener('click',e=>{const m=e.target.closest('.bar .bigbtn');i
 new MutationObserver(()=>{const mb=MSG();if(!mb||!mb.dataset.orig)return;if($('#lsheet').classList.contains('on')){$('#lsbody')._upd&&$('#lsbody')._upd()}else mb.innerHTML=mb.dataset.orig}).observe($('#lsheet'),{attributes:true,attributeFilter:['class']});
 document.addEventListener('click',e=>{const b=e.target.closest('.hdr .ib[aria-label="Назад"]');if(b&&$('#lsheet').classList.contains('on')){e.stopPropagation();e.preventDefault();$('#lsheet').classList.remove('on')}},true);
 $('#lsheet').onclick=e=>{if(e.target.id==='lsheet')e.target.classList.remove('on')};
-const SHORT={simple:'Простая сделка',mortgage:'Ипотека продавца',check:'Есть нюансы',share:'Продаётся доля',nodata:'Нет данных Росреестра'};
+const SHORT={simple:'Простая сделка',mortgage:'Ипотека продавца',check:'Есть особенности',share:'Продаётся доля',nodata:'Нет данных Росреестра'};
 $('#scn').innerHTML=Object.entries(LEGAL).map(([k,v])=>`<option value="${k}" data-s="${SHORT[k]||v.name}">${v.name}</option>`).join('');
 $('#scn').value='simple';$('#scn').onchange=()=>{lgOpen=false;renderLegal()};
 renderLegal();
