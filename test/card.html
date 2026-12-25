@@ -734,7 +734,7 @@ function renderLegal(){
  if(m){$('#hl-own p').textContent=m[0];$('#hl-enc p').textContent=m[1];$('#mk-own').textContent=m[2];$('#mk-enc').textContent=m[3];$('#mk-mat').textContent=m[4]}
  else{$('#mk-own').textContent='—';$('#mk-enc').textContent='—'}
  const eg=d.rows.filter(r=>r[0]==='egrn'),ad=d.rows.filter(r=>r[0]==='ad'),asks=[...(d.ask||[]),...ASK_ALWAYS];
- const v=d.v,label=v[0]==='warn'?(S.type==='pill'?'Есть нюансы':'Есть юридические особенности'):v[1];
+ const v=d.v,label=v[0]==='warn'?(S.type==='pill'?'Есть особенности':'Есть юридические особенности'):v[1];
  // Иконка статуса: в серой палитре риски (warn) получают вопросик
  const sIco=s=>ICO[s==='warn'&&soft?'info':ST[s]];
  const blCrit=t=>/^Продаётся доля|^Доля|Арест|запрет на сделки|торг|аукцион/i.test(t);const blCls=(s,t)=>s==='ok'||s==='ask'?'':(s!=='ok'&&blCrit(t))||s==='err'?' bl-c':' bl-i';const tIco=(s,t)=>s==='ask'?ICO.help:s==='ok'?themeIco(t):blCrit(t)||s==='err'?ICO.warn:ICO.info;$('#phone').classList.add('bl');
